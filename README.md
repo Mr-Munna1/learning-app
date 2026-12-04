@@ -134,3 +134,17 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Purchases, owned items and equipped cosmetics are stored locally; the existing avatar and coin systems are reused.
 - Cosmetic inventory is device-local and is not yet cloud-synced. No real-money purchases are included.
 - Company / publisher: **Play9bit Global**.
+
+
+## Native Android app (Kotlin)
+
+The native Android project is being built alongside the original web prototype. The first Android foundation is now in place:
+- Kotlin + Jetpack Compose app entry point and a mobile-first dark Brainverse interface.
+- Home, five learning worlds, rewards and explorer profile navigation.
+- A starter interactive mission with local XP, coin and completed-lesson persistence.
+- Android Gradle configuration (JDK 17, Android Gradle Plugin 8.7.3, Kotlin 2.0.21).
+- GitHub Actions workflow: **Actions → Android APK → Run workflow** builds a debug APK and uploads it as the `brainverse-debug-apk` artifact.
+
+**Build status:** Native foundation only; the existing web app's full curriculum, stories, creator/community tools, cloud account and customization systems have not yet all been ported. A successful APK build and device test are still required before calling the Android app release-ready. Debug APK is for testing, not Google Play release signing.
+
+**Publisher:** Play9bit Global.
