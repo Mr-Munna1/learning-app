@@ -7,6 +7,8 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -297,7 +299,7 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
     var questionIndex by remember(world.name, topic) { mutableIntStateOf(0) }
     var answer by remember(world.name, topic) { mutableIntStateOf(-1) }
     val question = questions[questionIndex]
-    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
         Text("← Back to topics", color = Cyan, modifier = Modifier.clickable { onBack() })
         Text(world.icon + "  " + world.name, color = Lime, fontWeight = FontWeight.Bold)
         Text(topic.uppercase(), color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
@@ -314,6 +316,7 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
             Text("Progress: ${questionIndex + 1}/${questions.size}", color = Muted, fontSize = 11.sp)
         }
         LinearProgressIndicator(progress = { (questionIndex + 1).toFloat() / questions.size }, modifier = Modifier.fillMaxWidth(), color = Lime, trackColor = Panel)
+        Text("Correct answers: ${questionIndex + if (answer == question.answer) 1 else 0} / ${questions.size}", color = Lime, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         Text(question.question, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         question.options.forEachIndexed { index, option ->
             Card(modifier = Modifier.fillMaxWidth().clickable { if (answer == -1) answer = index }, colors = CardDefaults.cardColors(containerColor = when { answer == index && answer == question.answer -> Color(0xFF285747); answer == index -> Color(0xFF633D50); else -> Panel }), shape = RoundedCornerShape(14.dp)) {
@@ -331,7 +334,6 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
                 ) { Text("Try again") }
             }
         }
-        Spacer(Modifier.weight(1f))
         if (questionIndex < questions.lastIndex) {
             Button(onClick = { questionIndex += 1; answer = -1 }, enabled = answer == question.answer, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Next question  →") }
         } else {
