@@ -13,6 +13,21 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 @media(max-width:480px){.app{padding:17px 14px 35px}.top{align-items:flex-start;flex-direction:column}.stats{width:100%}.pill{flex:1;text-align:center}.welcome,.daily{padding:20px}.world{min-height:145px}.answers{grid-template-columns:1fr}.mission{gap:10px;padding:12px}.mission button{padding:9px}.section-head h2{font-size:19px}}
 
 .arena-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#263653,#1a2140);margin-top:18px}.arena-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.arena-player{border:1px solid var(--line);border-radius:15px;padding:13px;background:#141d38}.arena-player.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}.arena-player strong{display:block;font-size:14px}.arena-player b{font-size:25px;color:var(--lime)}.arena-question{padding:16px;border:1px solid var(--line);border-radius:15px;background:#141d38;margin:12px 0}.arena-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arena-answers button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#202949;color:var(--text);text-align:left}.arena-answers button:disabled{opacity:.7}.arena-answers button.correct{border-color:var(--lime);background:#30452e}.arena-answers button.wrong{border-color:var(--pink);background:#4b2b43}.arena-status{min-height:24px;color:var(--cyan);font-size:13px;margin:10px 0}@media(max-width:480px){.arena-answers{grid-template-columns:1fr}}
+
+.streak-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#263653,#1a2140);margin-top:18px}
+.streak-summary{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.streak-number{background:#141d38;border:1px solid var(--line);border-radius:14px;padding:12px 15px;min-width:115px}
+.streak-number strong{display:block;font-size:25px;color:var(--gold)}
+.streak-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
+.streak-day{text-align:center;border:1px solid var(--line);border-radius:10px;background:#141d38;padding:8px 2px;min-height:55px}
+.streak-day.active{border-color:var(--lime);background:#2b3e3b}
+.streak-day.today{box-shadow:inset 0 0 0 1px var(--cyan)}
+.streak-day small{display:block;font-size:9px;color:var(--muted)}
+.streak-day b{font-size:13px}
+.reminder-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.reminder-controls input{padding:10px;border:1px solid var(--line);border-radius:11px;background:#141d38;color:var(--text);font:inherit}
+.reminder-status{font-size:12px;color:var(--muted);line-height:1.5;min-height:20px;margin-top:10px}
+@media(max-width:480px){.streak-panel{padding:15px}.streak-calendar{gap:4px}.streak-day{min-height:48px}}
 </style>
 </head>
 <body>
@@ -41,6 +56,19 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 
 
 
+
+
+<section class="streak-panel" id="streakCalendar">
+ <div class="eyebrow">Stage 13 · Streak calendar & study reminders</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Your Learning Streak 🔥</h2><p style="color:var(--muted);font-size:12px;margin:0">A little learning every day adds up.</p></div><span class="badge" id="streakStatus">Keep it growing</span></div>
+ <div class="streak-summary"><div class="streak-number"><strong id="streakCurrent">0</strong><small style="color:var(--muted)">Current streak</small></div><div class="streak-number"><strong id="streakBest">0</strong><small style="color:var(--muted)">Best streak</small></div><div class="streak-number"><strong id="streakDays">0</strong><small style="color:var(--muted)">Active days total</small></div></div>
+ <div class="section-head"><div><h2>Last 28 days 📅</h2><p>Complete a lesson to light up a day.</p></div></div>
+ <div class="streak-calendar" id="streakGrid" aria-label="Last 28 days learning calendar"></div>
+ <div class="section-head"><div><h2>Study reminder ⏰</h2><p>Choose a time to get a nudge while Brainverse is open.</p></div></div>
+ <div class="reminder-controls"><label for="reminderTime" style="font-size:12px;font-weight:800">REMIND ME AT</label><input id="reminderTime" type="time" value="19:00"><button class="primary" id="saveReminder" style="margin:0">SAVE REMINDER</button><button class="primary" id="clearReminder" style="margin:0;background:var(--cyan)">TURN OFF</button></div>
+ <p id="reminderStatus" class="reminder-status" role="status" aria-live="polite">Reminder is off. Browser notifications may require permission.</p>
+ <p style="font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0">Reminder checks run only while this page is open. Closing the browser stops reminders; background push notifications are not enabled yet.</p>
+</section>
 
 <section class="arena-panel" id="learningArena">
  <div class="eyebrow">Stage 12 · Learning Arena</div>
@@ -127,4 +155,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 </div>
 <script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="account.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="supabase-config.js"></script>\n<script src="cloud-auth.js"></script>\n<script src="curriculum-data.js"></script>\n<script src="quests.js"></script>\n<script src="lesson-engine.js"></script>\n<script src="audio.js"></script>
 <script src="story-engine.js"></script>\n<script src="arena.js"></script>
+<script src="streak.js"></script>
 </body></html>
