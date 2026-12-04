@@ -28,7 +28,7 @@ const BANK = {
 };
 const ICONS={"Word Woods":"📖","Math Mountain":"🧩","Science Station":"🧪","Code City":"💻","Curious Galaxy":"🪐"};
 const TITLES=["Explorer Mission","Quick Thinker","World Boss"];
-let world="Word Woods", session=[], index=0, correct=0, mistakes=JSON.parse(localStorage.getItem("brainverse-mistakes")||"[]");
+let world="Word Woods", session=[], index=0, correct=0, reviewMode=false, mistakes=JSON.parse(localStorage.getItem("brainverse-mistakes")||"[]");
 let xp=Number(localStorage.getItem("brainverse-xp")||120);
 const $=id=>document.getElementById(id);
 function saveMistakes(){localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));$("mistakeCount").textContent=mistakes.length?mistakes.length+" question(s) waiting for another try.":"Your garden is clear. Great work!";}
@@ -38,7 +38,7 @@ function renderMissions(){
  $("missionsList").innerHTML=cards;
  document.querySelectorAll(".start").forEach(b=>b.addEventListener("click",()=>startMission(Number(b.dataset.index))));
 }
-function startMission(start){session=BANK[world].slice(start===2?0:start, start===2?3:start+3);if(session.length<3)session=BANK[world].slice();index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent=world+" · Question 1 of "+session.length;showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});}
+function startMission(start){reviewMode=false;session=BANK[world].slice();index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent=world+" · Question 1 of "+session.length;showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});}
 function showQuestion(){
  const q=session[index];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML="";$("nextQuestion").style.display="none";
  q.a.forEach((answer,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=answer;btn.addEventListener("click",()=>answerQuestion(i,btn));$("answers").appendChild(btn);});
@@ -47,7 +47,7 @@ function showQuestion(){
 function answerQuestion(choice,btn){
  if($("quiz").dataset.answered==="yes")return;$("quiz").dataset.answered="yes";
  const q=session[index];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");});
- if(choice===q.c){correct++;$("feedback").textContent="Correct! "+q.why;}else{btn.classList.add("wrong");mistakes.push({world,q:q.q,a:q.a,c:q.c,why:q.why});localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();$("feedback").textContent="Not quite. "+q.why;}
+ if(choice===q.c){correct++;if(reviewMode){mistakes.shift();localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();}$("feedback").textContent="Correct! "+q.why;}else{btn.classList.add("wrong");mistakes.push({world,q:q.q,a:q.a,c:q.c,why:q.why});localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();$("feedback").textContent="Not quite. "+q.why;}
  $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?"FINISH MISSION":"NEXT QUESTION";
 }
 function nextQuestion(){
@@ -61,7 +61,7 @@ document.querySelectorAll(".world").forEach(b=>b.addEventListener("click",()=>{w
 $("nextQuestion").addEventListener("click",nextQuestion);
 $("reviewMistakes").addEventListener("click",()=>{
  if(!mistakes.length){$("mistakeCount").textContent="Your garden is empty. Complete a mission first!";return;}
- const m=mistakes[0];world=m.world;session=[{q:m.q,a:m.a,c:m.c,why:m.why}];index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent="Mistake Garden · Review";showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});
+ const m=mistakes[0];world=m.world;reviewMode=true;session=[{q:m.q,a:m.a,c:m.c,why:m.why}];index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent="Mistake Garden · Review";showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});
  const old= $("nextQuestion");old.onclick=null;
 });
 saveMistakes();renderMissions();
