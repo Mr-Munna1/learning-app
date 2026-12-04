@@ -77,6 +77,33 @@ private fun questionFor(world: String, topic: String): QuizQuestion = when (worl
     else -> QuizQuestion("Which invention is used to observe very distant objects in space?", listOf("Microscope", "Telescope", "Periscope", "Thermometer"), 1, "A telescope collects light to observe distant objects.")
 }
 
+private fun questionBankFor(world: String, topic: String): List<QuizQuestion> {
+    val first = questionFor(world, topic)
+    val extras = when (world) {
+        "Science Station" -> listOf(
+            QuizQuestion("Why do scientists repeat an experiment?", listOf("To change the result", "To check that results are reliable", "To make it longer", "To avoid recording data"), 1, "Repeating tests helps check reliability and identify unusual results."),
+            QuizQuestion("Which is the best habit during a science investigation?", listOf("Guess without observing", "Change many variables at once", "Record observations carefully", "Ignore unexpected results"), 2, "Careful records make an investigation easier to understand and repeat.")
+        )
+        "Geography Globe" -> listOf(
+            QuizQuestion("Which tool helps you find direction on a map?", listOf("Thermometer", "Compass", "Microscope", "Stopwatch"), 1, "A compass shows direction and helps orient a map."),
+            QuizQuestion("What is a map scale used for?", listOf("Showing distance on the ground", "Predicting rainfall", "Naming countries", "Measuring temperature"), 0, "A map scale relates map distance to real-world distance.")
+        )
+        "Language World" -> listOf(
+            QuizQuestion("What is a good way to improve a new language?", listOf("Never practise", "Practise a little every day", "Only memorise one word", "Avoid listening"), 1, "Regular reading, listening, speaking and writing build language skills."),
+            QuizQuestion("Which skill helps you understand spoken conversations?", listOf("Listening", "Drawing", "Measuring", "Coding"), 0, "Active listening helps you understand words, meaning and context.")
+        )
+        "Math Mountain" -> listOf(
+            QuizQuestion("What should you do first when solving a word problem?", listOf("Ignore the question", "Understand what is being asked", "Guess an answer", "Skip the units"), 1, "Read carefully and identify the known information and what you need to find."),
+            QuizQuestion("Which is a useful way to check a calculation?", listOf("Estimate or use the inverse operation", "Erase the working", "Change the numbers", "Avoid checking"), 0, "Estimation and inverse operations can help verify an answer.")
+        )
+        else -> listOf(
+            QuizQuestion("What is the first step in solving a problem?", listOf("Understand the problem", "Skip the instructions", "Guess randomly", "Stop immediately"), 0, "Understand the goal before choosing a solution."),
+            QuizQuestion("Why is practice useful when learning a new skill?", listOf("It builds understanding", "It removes all effort", "It replaces curiosity", "It prevents questions"), 0, "Practice strengthens memory and helps you apply what you learn.")
+        )
+    }
+    return listOf(first) + extras
+}
+
 @Composable
 private fun BrainverseApp(prefs: android.content.SharedPreferences) {
     var tab by remember { mutableIntStateOf(0) }
@@ -189,8 +216,10 @@ private fun StatCard(label: String, value: String, modifier: Modifier = Modifier
 
 @Composable
 private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, onBack: () -> Unit) {
-    val question = remember(world.name, topic) { questionFor(world.name, topic) }
+    val questions = remember(world.name, topic) { questionBankFor(world.name, topic) }
+    var questionIndex by remember(world.name, topic) { mutableIntStateOf(0) }
     var answer by remember(world.name, topic) { mutableIntStateOf(-1) }
+    val question = questions[questionIndex]
     Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
         Text("← Back to topics", color = Cyan, modifier = Modifier.clickable { onBack() })
         Text(world.icon + "  " + world.name, color = Lime, fontWeight = FontWeight.Bold)
@@ -203,7 +232,12 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
                 Text(guide.keyPoints.joinToString("  •  "), color = Muted, fontSize = 10.sp, lineHeight = 15.sp)
             }
         }
-        Text(question.question, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("QUESTION ${questionIndex + 1} OF ${questions.size}", color = Cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("Progress: ${questionIndex + 1}/${questions.size}", color = Muted, fontSize = 11.sp)
+        }
+        LinearProgressIndicator(progress = { (questionIndex + 1).toFloat() / questions.size }, modifier = Modifier.fillMaxWidth(), color = Lime, trackColor = Panel)
+        Text(question.question, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         question.options.forEachIndexed { index, option ->
             Card(modifier = Modifier.fillMaxWidth().clickable { if (answer == -1) answer = index }, colors = CardDefaults.cardColors(containerColor = when { answer == index && answer == question.answer -> Color(0xFF285747); answer == index -> Color(0xFF633D50); else -> Panel }), shape = RoundedCornerShape(14.dp)) {
                 Text(option, Modifier.padding(16.dp), color = Color.White)
@@ -214,7 +248,11 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
             Text(question.explanation, color = Muted, fontSize = 13.sp)
         }
         Spacer(Modifier.weight(1f))
-        Button(onClick = onComplete, enabled = answer == question.answer, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Complete lesson · +10 XP · +5 coins") }
+        if (questionIndex < questions.lastIndex) {
+            Button(onClick = { questionIndex += 1; answer = -1 }, enabled = answer == question.answer, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Next question  →") }
+        } else {
+            Button(onClick = onComplete, enabled = answer == question.answer, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Complete lesson · +10 XP · +5 coins") }
+        }
     }
 }
 
