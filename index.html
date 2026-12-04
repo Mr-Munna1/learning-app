@@ -34,7 +34,26 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 </div><aside class="side"><div class="eyebrow">Your explorer card</div><div class="avatar">🧑‍🚀</div><h3>Brain Explorer</h3><p>Keep learning to unlock new badges and customise your explorer identity.</p><span class="badge">🌱 Curious Beginner</span><div class="progress"><i style="width:42%"></i></div><small style="color:var(--muted)">Next badge: Knowledge Seeker</small></aside></section>
 <section class="profile-panel"><div class="map-top"><div><div class="eyebrow">Explorer identity</div><h2 style="margin:7px 0">Make it yours 🧑‍🚀</h2><p style="color:var(--muted);font-size:12px;margin:0">Choose an avatar and collect coins as you learn.</p></div><span class="badge" id="coinCount">🪙 0 coins</span></div><div class="avatar-grid" id="avatarGrid"><button class="avatar-choice selected" data-avatar="🧑‍🚀">🧑‍🚀<small>Rookie</small></button><button class="avatar-choice" data-avatar="🦊">🦊<small>Fox</small></button><button class="avatar-choice" data-avatar="🐼">🐼<small>Panda</small></button><button class="avatar-choice" data-avatar="🤖">🤖<small>Bot</small></button></div><div class="reward-stats"><div class="reward-stat" id="profileLevel">🏅 Level 2</div><div class="reward-stat" id="profileXp">⚡ 120 XP</div></div><div class="eyebrow" style="margin-top:16px">Achievements</div><div class="badge-list" id="achievementList"><span class="achievement">🌱 First Steps · Complete a mission</span></div></section>
 <section class="side" style="margin-top:18px;display:block"><div class="eyebrow">Your Mistake Garden 🌱</div><h3>Turn mistakes into mastery</h3><p id="mistakeCount">No saved mistakes yet. Complete a mission to grow your garden.</p><button class="primary" id="reviewMistakes" style="margin:8px 0 0">REVIEW MISTAKES</button></section>
-<div class="footer">BRAINVERSE · LEARN • EXPLORE • LEVEL UP</div>
+
+<section class="profile-panel" id="learningDashboard">
+ <div class="eyebrow">Stage 5 · Your learning journey</div>
+ <div class="map-top"><div><h2 style="margin:7px 0">Learning Dashboard 📊</h2><p style="color:var(--muted);font-size:12px;margin:0">See how far your brain has travelled.</p></div><span class="badge" id="dashboardRank">🌱 Beginner Explorer</span></div>
+ <div class="reward-stats" style="margin-top:16px">
+  <div class="reward-stat">📚 <b id="dashLessons">0</b> lessons</div><div class="reward-stat">🎯 <b id="dashAccuracy">0%</b> accuracy</div><div class="reward-stat">🔥 <b id="dashDays">0</b> active days</div>
+ </div>
+ <div class="section-head"><div><h2>Weekly activity</h2><p>XP earned each day</p></div><span class="badge" id="weeklyTotal">0 XP this week</span></div>
+ <div id="weeklyChart" style="display:grid;grid-template-columns:repeat(7,1fr);gap:9px;align-items:end;height:130px"></div>
+ <div class="section-head"><div><h2>Subject mastery</h2><p>Accuracy by learning world</p></div></div>
+ <div id="subjectStats" style="display:grid;gap:12px"></div>
+ <div class="section-head"><div><h2>My learning goal 🎯</h2><p>Set a daily XP target and keep moving.</p></div></div>
+ <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap"><select id="goalSelect" class="pill" style="color:var(--text);background:var(--panel);border:1px solid var(--line)"><option value="20">20 XP · Easy</option><option value="50" selected>50 XP · Balanced</option><option value="100">100 XP · Challenge</option></select><span class="badge" id="goalStatus">0 / 50 XP today</span></div>
+ <div class="progress"><i id="goalBar" style="width:0%"></i></div>
+ <div class="section-head"><div><h2>Recent learning history</h2><p>Your latest completed missions</p></div></div>
+ <div id="learningHistory" style="display:grid;gap:8px"><p style="color:var(--muted);font-size:12px">Your completed missions will appear here.</p></div>
+ <div class="section-head"><div><h2>Achievement collection 🏆</h2><p>Badges earned on your adventure</p></div><span class="badge" id="badgeCount">0 unlocked</span></div>
+ <div id="badgeCollection" class="badge-list"></div>
+</section>
+\n<div class="footer">BRAINVERSE · LEARN • EXPLORE • LEVEL UP</div>
 </div>
-<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="lesson-engine.js"></script>
+<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="lesson-engine.js"></script>
 </body></html>
