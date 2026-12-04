@@ -67,6 +67,14 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 .daily2-controls button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:600px){.daily2-panel{padding:15px}.daily2-options{grid-template-columns:1fr}}
 
+
+/* Stage 19 · Learning Battle Pass */
+.battlepass-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#3b315d,#1a2140);margin:18px 0}
+.bp-summary{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.bp-stat{background:#141d38;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800}
+.bp-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.bp-tier{border:1px solid var(--line);border-radius:14px;padding:12px;background:#141d38;min-width:0}.bp-tier.unlocked{border-color:var(--lime)}.bp-tier.claimed{border-color:var(--cyan);background:#203d4b}.bp-tier small{display:block;color:var(--muted);font-size:10px}.bp-tier strong{display:block;margin:7px 0;font-size:13px}.bp-tier button{width:100%;border:0;border-radius:9px;padding:9px 6px;background:var(--lime);color:#172039;font-size:10px;font-weight:900}.bp-tier button:disabled{background:#394667;color:var(--muted);cursor:default}
+.bp-equip{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.bp-equip select{max-width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#141d38;color:var(--text)}.bp-note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(max-width:600px){.battlepass-panel{padding:15px}.bp-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -75,6 +83,17 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <section class="hero"><div class="welcome"><div class="eyebrow">Your next adventure starts here</div><h1>Small lessons.<br><strong>Big brain energy.</strong></h1><p>Pick a world, complete a mission, and turn what you learn into real-life superpowers.</p></div><div class="daily"><div><div class="eyebrow">Daily challenge</div><h3>Collect 50 XP today</h3><p>One tiny mission can move you closer to your goal.</p></div><div><div class="progress"><i id="dailybar"></i></div><small id="dailytext">20 / 50 XP collected today</small></div></div></section>
 <div class="section-head"><div><h2>Choose your world 🌍</h2><p>Every world unlocks a new way to think.</p></div></div>
 
+
+<section class="battlepass-panel" id="learningBattlePass">
+ <div class="eyebrow">Stage 19 · Free reward season</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Learning Battle Pass 🎟️</h2><p style="color:var(--muted);font-size:12px;margin:0">Learn more, unlock milestones, customise your explorer.</p></div><span class="badge">SEASON 01 · FREE</span></div>
+ <div class="bp-summary"><div class="bp-stat">⚡ <b id="bpTotalXp">0</b> total XP</div><div class="bp-stat">🔓 <b id="bpUnlocked">0 / 8</b> unlocked</div><div class="bp-stat">🎁 <b id="bpClaimed">0</b> claimed</div></div>
+ <div class="progress"><i id="bpProgress" style="width:0%"></i></div>
+ <div class="bp-track" id="bpTrack" aria-live="polite"></div>
+ <div class="section-head"><div><h2>Explorer accessories ✨</h2><p>Claim accessories from the track, then equip one.</p></div></div>
+ <div class="bp-equip"><label for="bpAccessory" style="font-size:12px;font-weight:800">EQUIPPED ACCESSORY</label><select id="bpAccessory"><option value="">No accessory</option></select><span class="badge" id="bpAccessoryStatus">No accessory equipped</span></div>
+ <p class="bp-note">All rewards in this prototype are free. XP milestones and claims are saved on this browser/device; they do not sync to cloud accounts or an online season leaderboard.</p>
+</section>
 <section class="daily2-panel" id="dailyChallenge2">
  <div class="eyebrow">Stage 18 · Daily Challenge 2.0</div>
  <div class="daily2-top"><div><h2 style="margin:8px 0">Today's Brain Sprint ⚡</h2><p style="color:var(--muted);font-size:12px;margin:0">Three quick questions. Five worlds. One daily reward.</p></div><span class="badge" id="daily2Date">Today's challenge</span></div>
@@ -264,5 +283,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <script src="creator.js"></script>
 <script src="community.js"></script>
 <script src="study-companion.js"></script>
-<script src="daily-challenge.js"></script>
+<script src="daily-challenge.js"></script>\n<script src="battle-pass.js"></script>
 </body></html>
