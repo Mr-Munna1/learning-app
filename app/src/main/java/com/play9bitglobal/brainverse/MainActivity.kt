@@ -195,6 +195,14 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
         Text("← Back to topics", color = Cyan, modifier = Modifier.clickable { onBack() })
         Text(world.icon + "  " + world.name, color = Lime, fontWeight = FontWeight.Bold)
         Text(topic.uppercase(), color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        val guide = remember(world.name, topic) { chapterGuide(world.name, topic) }
+        Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(14.dp)) {
+            Column(Modifier.padding(13.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text("WHAT YOU WILL LEARN", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(guide.overview, color = Color.White, fontSize = 12.sp)
+                Text(guide.keyPoints.joinToString("  •  "), color = Muted, fontSize = 10.sp, lineHeight = 15.sp)
+            }
+        }
         Text(question.question, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         question.options.forEachIndexed { index, option ->
             Card(modifier = Modifier.fillMaxWidth().clickable { if (answer == -1) answer = index }, colors = CardDefaults.cardColors(containerColor = when { answer == index && answer == question.answer -> Color(0xFF285747); answer == index -> Color(0xFF633D50); else -> Panel }), shape = RoundedCornerShape(14.dp)) {
