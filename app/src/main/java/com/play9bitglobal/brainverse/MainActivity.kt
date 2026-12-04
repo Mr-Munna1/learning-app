@@ -79,7 +79,19 @@ private fun questionFor(world: String, topic: String): QuizQuestion = when (worl
         else -> QuizQuestion("Choose the correct English translation of 'Namaste'.", listOf("Goodbye", "Hello / Greetings", "Thank you", "Sorry"), 1, "Namaste is a respectful greeting.")
     }
     "Math Mountain" -> QuizQuestion("What is 12 × 8?", listOf("84", "92", "96", "108"), 2, "12 multiplied by 8 equals 96.")
-    "Code City" -> when (topic) {\n        "Python" -> QuizQuestion("Which symbol starts a comment in Python?", listOf("//", "#", "/*", "<!--"), 1, "A # begins a single-line comment in Python.")\n        "C Programming" -> QuizQuestion("Which function is the usual entry point of a C program?", listOf("start()", "main()", "run()", "begin()"), 1, "Execution of a standard C program begins in main().")\n        "C++" -> QuizQuestion("Which stream is commonly used to print output in C++?", listOf("cin", "cout", "print", "echo"), 1, "cout writes output to the standard output stream.")\n        "Java" -> QuizQuestion("Which keyword is used to create a class in Java?", listOf("define", "class", "struct", "object"), 1, "The class keyword declares a class in Java.")\n        "Kotlin (Android Apps)" -> QuizQuestion("Which keyword declares a read-only variable in Kotlin?", listOf("var", "let", "val", "const"), 2, "val declares a read-only reference; var is reassignable.")\n        "JavaScript" -> QuizQuestion("Which keyword declares a block-scoped variable that can be reassigned?", listOf("let", "static", "define", "dim"), 0, "let declares a block-scoped variable that can be reassigned.")\n        "HTML" -> QuizQuestion("Which HTML tag creates a hyperlink?", listOf("<p>", "<a>", "<img>", "<h1>"), 1, "The anchor tag <a> creates hyperlinks.")\n        "CSS" -> QuizQuestion("Which CSS property changes text colour?", listOf("font-style", "background", "color", "text-size"), 2, "The color property sets an element’s text colour.")\n        "SQL & Databases" -> QuizQuestion("Which SQL command reads data from a table?", listOf("SELECT", "DELETE", "DROP", "UPDATE"), 0, "SELECT retrieves rows from database tables.")\n        "Git & GitHub" -> QuizQuestion("Which Git command records staged changes in a commit?", listOf("git push", "git commit", "git pull", "git status"), 1, "git commit creates a commit from staged changes.")\n        else -> QuizQuestion("What does CPU stand for?", listOf("Central Processing Unit", "Computer Personal Utility", "Core Program Use", "Central Power User"), 0, "CPU means Central Processing Unit.")\n    }
+    "Code City" -> when (topic) {
+        "Python" -> QuizQuestion("Which symbol starts a comment in Python?", listOf("//", "#", "/*", "<!--"), 1, "A # begins a single-line comment in Python.")
+        "C Programming" -> QuizQuestion("Which function is the usual entry point of a C program?", listOf("start()", "main()", "run()", "begin()"), 1, "Execution of a standard C program begins in main().")
+        "C++" -> QuizQuestion("Which stream is commonly used to print output in C++?", listOf("cin", "cout", "print", "echo"), 1, "cout writes output to the standard output stream.")
+        "Java" -> QuizQuestion("Which keyword is used to create a class in Java?", listOf("define", "class", "struct", "object"), 1, "The class keyword declares a class in Java.")
+        "Kotlin (Android Apps)" -> QuizQuestion("Which keyword declares a read-only variable in Kotlin?", listOf("var", "let", "val", "const"), 2, "val declares a read-only reference; var is reassignable.")
+        "JavaScript" -> QuizQuestion("Which keyword declares a block-scoped variable that can be reassigned?", listOf("let", "static", "define", "dim"), 0, "let declares a block-scoped variable that can be reassigned.")
+        "HTML" -> QuizQuestion("Which HTML tag creates a hyperlink?", listOf("<p>", "<a>", "<img>", "<h1>"), 1, "The anchor tag <a> creates hyperlinks.")
+        "CSS" -> QuizQuestion("Which CSS property changes text colour?", listOf("font-style", "background", "color", "text-size"), 2, "The color property sets an element’s text colour.")
+        "SQL & Databases" -> QuizQuestion("Which SQL command reads data from a table?", listOf("SELECT", "DELETE", "DROP", "UPDATE"), 0, "SELECT retrieves rows from database tables.")
+        "Git & GitHub" -> QuizQuestion("Which Git command records staged changes in a commit?", listOf("git push", "git commit", "git pull", "git status"), 1, "git commit creates a commit from staged changes.")
+        else -> QuizQuestion("What does CPU stand for?", listOf("Central Processing Unit", "Computer Personal Utility", "Core Program Use", "Central Power User"), 0, "CPU means Central Processing Unit.")
+    }
     else -> QuizQuestion("Which invention is used to observe very distant objects in space?", listOf("Microscope", "Telescope", "Periscope", "Thermometer"), 1, "A telescope collects light to observe distant objects.")
 }
 
@@ -195,8 +207,9 @@ private fun BrainverseApp(prefs: android.content.SharedPreferences) {
             NavigationBar(containerColor = Panel, contentColor = Lime) {
                 NavigationBarItem(selected = tab == 0, onClick = { tab = 0; showLesson = false }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Home") })
                 NavigationBarItem(selected = tab == 1, onClick = { tab = 1; showLesson = false }, icon = { Icon(Icons.Default.Explore, null) }, label = { Text("Worlds") })
-                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; showLesson = false }, icon = { Icon(Icons.Default.EmojiEvents, null) }, label = { Text("Rewards") })
-                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; showLesson = false }, icon = { Icon(Icons.Default.Person, null) }, label = { Text("Profile") })
+                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; showLesson = false }, icon = { Icon(Icons.Default.Code, null) }, label = { Text("Code Lab") })
+                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; showLesson = false }, icon = { Icon(Icons.Default.EmojiEvents, null) }, label = { Text("Rewards") })
+                NavigationBarItem(selected = tab == 4, onClick = { tab = 4; showLesson = false }, icon = { Icon(Icons.Default.Person, null) }, label = { Text("Profile") })
             }
         }) { padding ->
             Box(Modifier.fillMaxSize().padding(padding)) {
@@ -209,7 +222,8 @@ private fun BrainverseApp(prefs: android.content.SharedPreferences) {
                 } else when (tab) {
                     0 -> HomeScreen(xp, coins, completed, onExplore = { tab = 1 })
                     1 -> WorldsScreen(onSelect = { world, topic -> selectedWorld = world; selectedTopic = topic; showLesson = true })
-                    2 -> RewardsScreen(xp, coins, completed)
+                    2 -> CodeLabScreen()
+                    3 -> RewardsScreen(xp, coins, completed)
                     else -> ProfileScreen(xp, coins, completed)
                 }
             }
