@@ -30,7 +30,7 @@
  }
  document.addEventListener("brainverse:worldchange",e=>{if(worlds[e.detail.world]){current=e.detail.world;render();}});
  document.addEventListener("brainverse:missioncomplete",e=>{
-  if(!worlds[e.detail.world])return;
+  if(!worlds[e.detail.world]||e.detail.passed===false)return;
   progress[e.detail.world]=Math.min(4,(Number(progress[e.detail.world]||0)+1));
   localStorage.setItem(key,JSON.stringify(progress));current=e.detail.world;render();
  });
