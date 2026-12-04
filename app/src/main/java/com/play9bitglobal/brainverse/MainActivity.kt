@@ -244,8 +244,15 @@ private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, on
             }
         }
         if (answer >= 0) {
-            Text(if (answer == question.answer) "Correct! Great explorer. 🌟" else "Not quite. Correct answer: ${question.options[question.answer]}", color = Cyan, fontWeight = FontWeight.Bold)
+            Text(if (answer == question.answer) "Correct! Great explorer. 🌟" else "Not quite. Read the hint and try again.", color = Cyan, fontWeight = FontWeight.Bold)
             Text(question.explanation, color = Muted, fontSize = 13.sp)
+            if (answer != question.answer) {
+                OutlinedButton(
+                    onClick = { answer = -1 },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Cyan)
+                ) { Text("Try again") }
+            }
         }
         Spacer(Modifier.weight(1f))
         if (questionIndex < questions.lastIndex) {
