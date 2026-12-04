@@ -38,6 +38,20 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 .creator-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#263653,#1a2140);margin:18px 0}.creator-muted{font-size:12px;color:var(--muted);line-height:1.5}.creator-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.creator-field{display:grid;gap:6px;font-size:12px;font-weight:800}.creator-field input,.creator-field select,.creator-field textarea,.creator-code{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#141d38;color:var(--text);font:inherit;min-width:0}.creator-field textarea{min-height:72px;resize:vertical}.creator-actions{display:flex;gap:6px;flex-wrap:wrap}.creator-actions button,.creator-btn{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#344264;color:var(--text);font-size:11px;font-weight:900}.creator-actions button:first-child,.creator-btn.primary{background:var(--lime);color:#172039;border:0}.creator-saved{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#141d38;margin-top:9px}.creator-saved strong{display:block;font-size:13px}.creator-saved small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.creator-answer{padding:13px;border:1px solid var(--line);border-radius:12px;background:#141d38;color:var(--text);text-align:left}.creator-answer.correct{border-color:var(--lime);background:#30452e}.creator-answer.wrong{border-color:var(--pink);background:#4b2b43}.creator-answer:disabled{opacity:.85}.creator-answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.creator-code{min-height:90px;resize:vertical;margin-top:8px;font-size:11px}.creator-status{font-size:12px;color:var(--cyan);min-height:20px;margin:9px 0}@media(max-width:600px){.creator-grid,.creator-answers{grid-template-columns:1fr}.creator-saved{align-items:flex-start;flex-direction:column}.creator-panel{padding:15px}}
 
 .community-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#263653,#1a2140);margin:18px 0}.community-muted{font-size:12px;color:var(--muted);line-height:1.5}.community-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.community-field{display:grid;gap:6px;font-size:12px;font-weight:800}.community-field input,.community-field select,.community-field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#141d38;color:var(--text);font:inherit;min-width:0}.community-field textarea{min-height:90px;resize:vertical}.community-feed{display:grid;gap:11px;margin-top:14px}.community-post{border:1px solid var(--line);border-radius:16px;padding:15px;background:#141d38}.community-post h3{font-size:16px;margin:12px 0 7px}.community-post>p{font-size:13px;color:var(--muted);line-height:1.55;white-space:pre-wrap}.community-post-top,.community-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.community-level{font-size:10px;color:var(--gold);font-weight:800}.community-meta{font-size:10px;color:var(--muted);margin:10px 0}.community-actions button,.community-comment-form button{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#293755;color:var(--text);font-size:11px;font-weight:900}.community-comment-count{font-size:11px;color:var(--muted)}.community-comments{margin-top:10px}.community-comments p{font-size:11px;color:var(--muted);padding:8px 10px;background:#202949;border-radius:9px;margin:5px 0}.community-comment-form{display:flex;gap:7px;margin-top:10px}.community-comment-form input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:#202949;color:var(--text);font:inherit;font-size:12px}.community-status{font-size:12px;color:var(--cyan);min-height:20px;margin:9px 0}@media(max-width:600px){.community-panel{padding:15px}.community-form-grid{grid-template-columns:1fr}.community-comment-form{flex-direction:column}.community-comment-form button{align-self:flex-start}}
+
+.study-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#293653,#1a2140);margin:18px 0}
+.study-form{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
+.study-form select,.study-form input{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:11px;background:#141d38;color:var(--text);font:inherit}
+.study-form button,.study-chip{border:0;border-radius:11px;padding:11px 14px;background:var(--lime);color:#172039;font-weight:900;font-size:12px}
+.study-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.study-chip{background:#344264;color:var(--text);border:1px solid var(--line)}
+.study-answer{border:1px solid var(--line);border-radius:15px;padding:16px;background:#141d38;margin-top:13px;min-height:100px}
+.study-answer h3{color:var(--lime);font-size:15px;margin:0 0 8px}
+.study-answer p{font-size:13px;line-height:1.6;color:var(--muted);margin:7px 0;white-space:pre-wrap}
+.study-answer .study-example{color:var(--cyan)}
+.study-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:600px){.study-panel{padding:15px}.study-form{grid-template-columns:1fr}.study-form button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -120,6 +134,25 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
  <p style="color:var(--muted);font-size:11px;line-height:1.5;margin:14px 0 0">Your choices affect the ending. First-time completion earns 15 XP per world. Progress is saved on this device.</p>
 </section>
 
+
+
+<section class="study-panel" id="studyCompanion">
+ <div class="eyebrow">Stage 17 · Brainverse Study Companion</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Ask your Study Buddy 💡</h2><p style="color:var(--muted);font-size:12px;margin:0">Get a simple explanation, a helpful hint or an example.</p></div><span class="badge">Offline helper</span></div>
+ <form class="study-form" id="studyForm">
+  <select id="studyWorld" aria-label="Choose learning world"><option>Word Woods</option><option>Math Mountain</option><option>Science Station</option><option>Code City</option><option>Curious Galaxy</option></select>
+  <input id="studyQuestion" maxlength="180" required placeholder="Ask about fractions, HTML, planets..." aria-label="Your learning question">
+  <button type="submit">GET HELP ✨</button>
+ </form>
+ <div class="study-chips" aria-label="Example questions">
+  <button type="button" class="study-chip" data-study="Explain fractions">Fractions</button>
+  <button type="button" class="study-chip" data-study="What is photosynthesis?">Photosynthesis</button>
+  <button type="button" class="study-chip" data-study="Explain HTML">HTML</button>
+  <button type="button" class="study-chip" data-study="Why do we have seasons?">Seasons</button>
+ </div>
+ <div class="study-answer" id="studyAnswer" role="status" aria-live="polite"><h3>Your learning helper is ready!</h3><p>Choose a world, type a topic and tap Get Help. You can also try one of the example topics above.</p></div>
+ <p class="study-note">This first version uses a built-in topic guide and does not send your questions to a server. It is not a generative AI chatbot; broader topic coverage and a secure AI connection can be added in a later stage.</p>
+</section>
 
 <section class="community-panel" id="communityHub">
 <div class="eyebrow">Stage 16 · Community Learning Hub</div>
@@ -204,4 +237,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <script src="adaptive.js"></script>
 <script src="creator.js"></script>
 <script src="community.js"></script>
+<script src="study-companion.js"></script>
 </body></html>
