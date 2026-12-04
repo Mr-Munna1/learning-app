@@ -125,3 +125,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Added explorer ranks and collection progress; the existing XP, lesson and coin systems remain the source of truth.
 - Achievement records and rewards are device-local and are not yet synced to cloud accounts.
 - Company / publisher: **Play9bit Global**.
+
+
+## Stage 21 — Avatar Customization Studio
+- Added a mobile-friendly explorer studio with accessories, profile frames and colour themes.
+- Added a preview that uses the learner's existing avatar choice, plus equipped cosmetic details.
+- Added a coin shop: cosmetics can be bought once, then equipped or switched without paying again.
+- Purchases, owned items and equipped cosmetics are stored locally; the existing avatar and coin systems are reused.
+- Cosmetic inventory is device-local and is not yet cloud-synced. No real-money purchases are included.
+- Company / publisher: **Play9bit Global**.
