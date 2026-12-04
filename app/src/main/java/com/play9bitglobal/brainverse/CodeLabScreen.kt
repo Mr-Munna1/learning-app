@@ -35,7 +35,7 @@ private fun starterCode(language: String): String = when (language) {
     "Python" -> "# Your first Python program\nname = \"Learner\"\nprint(f\"Hello, {name}!\")\n"
     "HTML" -> "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>My first page</title>\n</head>\n<body>\n  <h1>Hello, world!</h1>\n  <p>I am learning HTML.</p>\n</body>\n</html>\n"
     "CSS" -> "/* Style your web page */\nbody {\n  font-family: Arial, sans-serif;\n  background: #101827;\n  color: white;\n  padding: 24px;\n}\nh1 { color: #38d6c5; }\n"
-    "JavaScript" -> "const learner = \"Explorer\";\nconsole.log(`Hello, ${learner}!`);\n"
+    "JavaScript" -> "const learner = \"Explorer\";\nconsole.log(`Hello, \${learner}!`);\n"
     "C" -> "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}\n"
     "C++" -> "#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"Hello, world!\" << endl;\n    return 0;\n}\n"
     "Java" -> "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}\n"
