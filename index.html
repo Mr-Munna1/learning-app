@@ -52,6 +52,21 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 .study-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
 @media(max-width:600px){.study-panel{padding:15px}.study-form{grid-template-columns:1fr}.study-form button{width:100%}}
 
+
+.daily2-panel{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#303d60,#1a2140);margin:18px 0}
+.daily2-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.daily2-question{border:1px solid var(--line);border-radius:15px;padding:16px;background:#141d38;margin:13px 0}
+.daily2-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.daily2-options button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#202949;color:var(--text);text-align:left}
+.daily2-options button:disabled{opacity:.82;cursor:default}
+.daily2-options button.correct{border-color:var(--lime);background:#30452e}
+.daily2-options button.wrong{border-color:var(--pink);background:#4b2b43}
+.daily2-status{min-height:24px;color:var(--cyan);font-size:13px;line-height:1.5;margin:10px 0}
+.daily2-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.daily2-controls button{border:0;border-radius:11px;padding:11px 14px;background:var(--lime);color:#172039;font-weight:900;font-size:12px}
+.daily2-controls button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){.daily2-panel{padding:15px}.daily2-options{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -59,6 +74,17 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <header class="top"><div class="brand"><div class="logo">✦</div> BRAINVERSE</div><div class="stats"><div class="pill"><span>⚡</span><b id="xp">120</b> XP</div><div class="pill"><span>🔥</span><b id="streak">3</b> day streak</div><div class="pill"><span>🏅</span> Level <b id="level">2</b></div></div></header>
 <section class="hero"><div class="welcome"><div class="eyebrow">Your next adventure starts here</div><h1>Small lessons.<br><strong>Big brain energy.</strong></h1><p>Pick a world, complete a mission, and turn what you learn into real-life superpowers.</p></div><div class="daily"><div><div class="eyebrow">Daily challenge</div><h3>Collect 50 XP today</h3><p>One tiny mission can move you closer to your goal.</p></div><div><div class="progress"><i id="dailybar"></i></div><small id="dailytext">20 / 50 XP collected today</small></div></div></section>
 <div class="section-head"><div><h2>Choose your world 🌍</h2><p>Every world unlocks a new way to think.</p></div></div>
+
+<section class="daily2-panel" id="dailyChallenge2">
+ <div class="eyebrow">Stage 18 · Daily Challenge 2.0</div>
+ <div class="daily2-top"><div><h2 style="margin:8px 0">Today's Brain Sprint ⚡</h2><p style="color:var(--muted);font-size:12px;margin:0">Three quick questions. Five worlds. One daily reward.</p></div><span class="badge" id="daily2Date">Today's challenge</span></div>
+ <div class="reward-stats"><div class="reward-stat">🎯 <b id="daily2Progress">0 / 3</b> answered</div><div class="reward-stat">⭐ <b id="daily2Score">0</b> correct</div><div class="reward-stat">🎁 <b id="daily2Reward">Up to 25 XP</b></div></div>
+ <div class="progress"><i id="daily2Bar" style="width:0%"></i></div>
+ <div class="daily2-question"><div class="eyebrow" id="daily2World">Daily question</div><h3 id="daily2Prompt" style="margin:10px 0 14px">Your daily challenge is loading...</h3><div class="daily2-options" id="daily2Options"></div><p class="daily2-status" id="daily2Feedback" role="status" aria-live="polite"></p></div>
+ <div class="daily2-controls"><button type="button" id="daily2Next" disabled>NEXT QUESTION</button><span class="badge" id="daily2State">Ready to play</span></div>
+ <p class="study-note">One attempt per day on this device. Earn 5 XP per correct answer and a 10 XP perfect-run bonus. Progress is stored locally.</p>
+</section>
+
 <section class="worlds" id="worlds">
 <button class="world active" data-world="Word Woods"><div class="emoji">🌳</div><h3>Word Woods</h3><p>English & communication</p><span class="tag">Start exploring →</span></button>
 <button class="world" data-world="Math Mountain"><div class="emoji">⛰️</div><h3>Math Mountain</h3><p>Numbers & logic</p><span class="tag">Start exploring →</span></button>
@@ -238,4 +264,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <script src="creator.js"></script>
 <script src="community.js"></script>
 <script src="study-companion.js"></script>
+<script src="daily-challenge.js"></script>
 </body></html>
