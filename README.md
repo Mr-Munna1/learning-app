@@ -89,3 +89,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Posts, likes and comments are currently stored only in the browser on this device. They are not public or synced to other users.
 - A real public community still needs the configured cloud backend, user profiles, database access policies, moderation, reporting and abuse-prevention controls.
 - Company / publisher: **Play9bit Global**.
+
+
+## Stage 17 — Brainverse Study Companion (offline prototype)
+- Added a Study Buddy panel where learners select a world and ask for help with a topic.
+- Includes built-in explanations, worked examples and study tips for selected English, maths, science, coding and general-knowledge concepts.
+- Example-topic shortcuts are provided, and the helper follows world changes from the learning map.
+- Questions are processed in the browser using a small rule-based topic guide; they are not sent to a server.
+- This is not a generative AI chatbot and does not require an API key. Wider topic coverage and any future AI integration need a separately secured backend.
+- Company / publisher: **Play9bit Global**.
