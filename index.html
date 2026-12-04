@@ -75,6 +75,9 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 .bp-tier{border:1px solid var(--line);border-radius:14px;padding:12px;background:#141d38;min-width:0}.bp-tier.unlocked{border-color:var(--lime)}.bp-tier.claimed{border-color:var(--cyan);background:#203d4b}.bp-tier small{display:block;color:var(--muted);font-size:10px}.bp-tier strong{display:block;margin:7px 0;font-size:13px}.bp-tier button{width:100%;border:0;border-radius:9px;padding:9px 6px;background:var(--lime);color:#172039;font-size:10px;font-weight:900}.bp-tier button:disabled{background:#394667;color:var(--muted);cursor:default}
 .bp-equip{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.bp-equip select{max-width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#141d38;color:var(--text)}.bp-note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}
 @media(max-width:600px){.battlepass-panel{padding:15px}.bp-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Stage 20 · Achievements 2.0 */
+.achievement-hub{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#303b61,#1a2140);margin:18px 0}.achievement-summary{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.achievement-stat{background:#141d38;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800}.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.achievement-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#141d38;min-width:0}.achievement-card.earned{border-color:var(--lime);background:#293b3d}.achievement-card.hidden{opacity:.7}.achievement-card .medal{font-size:25px}.achievement-card strong{display:block;font-size:12px;margin:6px 0}.achievement-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45}.achievement-card .reward{color:var(--gold);margin-top:7px}.achievement-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.achievement-tools button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#344264;color:var(--text);font-size:11px;font-weight:900}.achievement-tools button.primary{background:var(--lime);color:#172039;border:0;margin:0}.achievement-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}@media(max-width:600px){.achievement-hub{padding:15px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -84,6 +87,16 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <div class="section-head"><div><h2>Choose your world 🌍</h2><p>Every world unlocks a new way to think.</p></div></div>
 
 
+
+<section class="achievement-hub" id="achievementHub">
+ <div class="eyebrow">Stage 20 · Achievement collection</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Hall of Achievements 🏆</h2><p style="color:var(--muted);font-size:12px;margin:0">Every lesson leaves a mark. Discover the hidden ones too.</p></div><span class="badge" id="achievementRank">ROOKIE EXPLORER</span></div>
+ <div class="achievement-summary"><div class="achievement-stat">🏅 <b id="achievementEarned">0 / 15</b> earned</div><div class="achievement-stat">🪙 <b id="achievementBonus">0</b> bonus coins</div><div class="achievement-stat">🔒 <b id="achievementHidden">3</b> hidden</div></div>
+ <div class="progress"><i id="achievementProgress" style="width:0%"></i></div>
+ <div class="achievement-grid" id="achievementGrid" aria-live="polite"></div>
+ <div class="achievement-tools"><button type="button" class="primary" id="claimAchievementRewards">CLAIM NEW MILESTONE COINS</button><span class="badge" id="achievementStatus" role="status">Keep learning to unlock achievements</span></div>
+ <p class="achievement-note">Achievements unlock automatically from your local learning progress. Each milestone coin reward can be claimed once. Hidden achievements reveal their details only after you unlock them. Saved on this device; cloud sync is not enabled.</p>
+</section>
 <section class="battlepass-panel" id="learningBattlePass">
  <div class="eyebrow">Stage 19 · Free reward season</div>
  <div class="map-top"><div><h2 style="margin:8px 0">Learning Battle Pass 🎟️</h2><p style="color:var(--muted);font-size:12px;margin:0">Learn more, unlock milestones, customise your explorer.</p></div><span class="badge">SEASON 01 · FREE</span></div>
@@ -283,5 +296,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <script src="creator.js"></script>
 <script src="community.js"></script>
 <script src="study-companion.js"></script>
-<script src="daily-challenge.js"></script>\n<script src="battle-pass.js"></script>
+<script src="daily-challenge.js"></script>\n<script src="battle-pass.js"></script>\n<script src="achievements.js"></script>
 </body></html>
