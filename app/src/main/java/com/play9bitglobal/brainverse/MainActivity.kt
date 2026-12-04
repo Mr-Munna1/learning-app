@@ -19,17 +19,19 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.border
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
 
-private val Night = Color(0xFF10172D)
-private val Panel = Color(0xFF1B2744)
-private val Lime = Color(0xFFC9F36A)
-private val Cyan = Color(0xFF72E0DF)
-private val Muted = Color(0xFFAAB5CC)
+private val Night = Color(0xFF0B1220)
+private val Panel = Color(0xFF172338)
+private val Lime = Color(0xFFA3E635)
+private val Cyan = Color(0xFF38D6C5)
+private val Muted = Color(0xFFA5B4C7)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -223,10 +225,10 @@ private fun HomeScreen(xp: Int, coins: Int, completed: Int, onExplore: () -> Uni
                 Image(painter = painterResource(R.drawable.ic_brainverse), contentDescription = "BRAINVERSE logo", modifier = Modifier.size(58.dp))
                 Column {
                     Text("BRAINVERSE", color = Lime, fontSize = 16.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
-                    Text("Learn. Explore. Level Up.", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("A smarter way to grow.", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            Text("Your next adventure starts here.", color = Muted, fontSize = 14.sp)
+            Text("Big ideas. Small steps. Skills for every age.", color = Muted, fontSize = 13.sp)
         }
         item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatCard("⚡ XP", xp.toString(), Modifier.weight(1f))
@@ -234,16 +236,16 @@ private fun HomeScreen(xp: Int, coins: Int, completed: Int, onExplore: () -> Uni
             StatCard("🎯 Lessons", completed.toString(), Modifier.weight(1f))
         } }
         item {
-            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("🌠 YOUR LEARNING JOURNEY", color = Cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("Science, Geography, Languages & more.", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                    Text("Explore subjects through short lessons, challenges and rewards.", color = Muted)
-                    Button(onClick = onExplore, colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Explore worlds  →", fontWeight = FontWeight.Bold) }
+            Card(colors = CardDefaults.cardColors(containerColor = Color.Transparent), shape = RoundedCornerShape(26.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.background(Brush.linearGradient(listOf(Color(0xFF203B55), Color(0xFF26345B), Color(0xFF174A50))), RoundedCornerShape(26.dp)).padding(22.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text("✦  YOUR NEXT CHAPTER STARTS HERE", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp)
+                    Text("Curiosity has no age limit.", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 30.sp)
+                    Text("Build real-world knowledge with bite-sized lessons in science, geography, maths, languages and coding.", color = Color(0xFFD4E0EE), fontSize = 13.sp, lineHeight = 19.sp)
+                    Button(onClick = onExplore, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Explore learning worlds  →", fontWeight = FontWeight.ExtraBold) }
                 }
             }
         }
-        item { Text("YOUR WORLDS", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+        item { Text("FIND YOUR NEXT INTEREST", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = .6.sp) }
         items(worlds) { world -> WorldRow(world) { onExplore() } }
     }
 }
@@ -253,8 +255,8 @@ private fun WorldsScreen(onSelect: (World, String) -> Unit) {
     LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { Text("Learning Worlds", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold); Text("Choose a subject, then pick a chapter.", color = Muted) }
         items(worlds) { world ->
-            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().border(1.dp, Color.White.copy(alpha = .07f), RoundedCornerShape(20.dp))) {
+                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(48.dp).background(world.color.copy(alpha = .2f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) { Text(world.icon, fontSize = 25.sp) }
                         Column(Modifier.weight(1f).padding(start = 12.dp)) {
@@ -277,8 +279,8 @@ private fun WorldsScreen(onSelect: (World, String) -> Unit) {
 
 @Composable
 private fun WorldRow(world: World, onClick: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp)) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Card(modifier = Modifier.fillMaxWidth().border(1.dp, Color.White.copy(alpha = .07f), RoundedCornerShape(20.dp)).clickable(onClick = onClick), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
+        Row(Modifier.padding(17.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(50.dp).background(world.color.copy(alpha = .2f), RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) { Text(world.icon, fontSize = 25.sp) }
             Column(Modifier.weight(1f).padding(start = 13.dp)) { Text(world.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp); Text(world.subtitle, color = Muted, fontSize = 11.sp) }
             Icon(Icons.Default.ChevronRight, null, tint = Lime)
