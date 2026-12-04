@@ -65,3 +65,10 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Tracks current streak, best streak and total active learning days using local device storage.
 - Added a daily reminder time setting with an in-page reminder and optional browser notification when permission is already granted.
 - Reminder checks work only while the app page remains open; background push notifications are not included.
+
+
+## Stage 14 — Smart Adaptive Learning Coach
+- Added a per-world learning coach that reviews up to the last three chapter results to recommend Easy, Normal or Hard.
+- The recommendation is based on recent answer accuracy: below 60% suggests Easy, 60–84% suggests Normal, and 85% or higher suggests Hard.
+- Learners can apply the recommendation with one tap; they remain free to choose another difficulty.
+- Recent results are saved locally per learning world. This is transparent rule-based adaptation, not a connected generative AI service.
