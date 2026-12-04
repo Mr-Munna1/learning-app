@@ -41,7 +41,7 @@ private fun starterCode(language: String): String = when (language) {
     "Java" -> "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}\n"
     "Kotlin" -> "fun main() {\n    println(\"Hello, world!\")\n}\n"
     "SQL" -> "-- Read rows from a table\nSELECT name, age\nFROM students\nWHERE age >= 18\nORDER BY name;\n"
-    "Dart" -> "void main() {\n  final learner = 'Explorer';\n  print('Hello, $learner!');\n}\n"
+    "Dart" -> "void main() {\n  final learner = 'Explorer';\n  print('Hello, \$learner!');\n}\n"
     "PHP" -> "<?php\n$name = 'Explorer';\necho \"Hello, $name!\";\n?>\n"
     "Go" -> "package main\nimport \"fmt\"\nfunc main() {\n    fmt.Println(\"Hello, world!\")\n}\n"
     "Rust" -> "fn main() {\n    println!(\"Hello, world!\");\n}\n"
