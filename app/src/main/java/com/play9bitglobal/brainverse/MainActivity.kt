@@ -80,18 +80,88 @@ private fun questionFor(world: String, topic: String): QuizQuestion = when (worl
 private fun questionBankFor(world: String, topic: String): List<QuizQuestion> {
     val first = questionFor(world, topic)
     val extras = when (world) {
-        "Science Station" -> listOf(
-            QuizQuestion("Why do scientists repeat an experiment?", listOf("To change the result", "To check that results are reliable", "To make it longer", "To avoid recording data"), 1, "Repeating tests helps check reliability and identify unusual results."),
-            QuizQuestion("Which is the best habit during a science investigation?", listOf("Guess without observing", "Change many variables at once", "Record observations carefully", "Ignore unexpected results"), 2, "Careful records make an investigation easier to understand and repeat.")
-        )
-        "Geography Globe" -> listOf(
-            QuizQuestion("Which tool helps you find direction on a map?", listOf("Thermometer", "Compass", "Microscope", "Stopwatch"), 1, "A compass shows direction and helps orient a map."),
-            QuizQuestion("What is a map scale used for?", listOf("Showing distance on the ground", "Predicting rainfall", "Naming countries", "Measuring temperature"), 0, "A map scale relates map distance to real-world distance.")
-        )
-        "Language World" -> listOf(
-            QuizQuestion("What is a good way to improve a new language?", listOf("Never practise", "Practise a little every day", "Only memorise one word", "Avoid listening"), 1, "Regular reading, listening, speaking and writing build language skills."),
-            QuizQuestion("Which skill helps you understand spoken conversations?", listOf("Listening", "Drawing", "Measuring", "Coding"), 0, "Active listening helps you understand words, meaning and context.")
-        )
+        "Science Station" -> when (topic) {
+            "Physics" -> listOf(
+                QuizQuestion("Which force pulls objects towards Earth?", listOf("Friction", "Gravity", "Magnetism", "Buoyancy"), 1, "Gravity attracts objects with mass towards one another."),
+                QuizQuestion("What is the SI unit of electric current?", listOf("Volt", "Ohm", "Ampere", "Watt"), 2, "Electric current is measured in amperes (A).")
+            )
+            "Chemistry" -> listOf(
+                QuizQuestion("A substance with a pH below 7 is usually what?", listOf("Acidic", "Neutral", "Alkaline", "Metallic"), 0, "Acids have a pH below 7; pure water is about pH 7."),
+                QuizQuestion("Which state of matter has a fixed shape and volume?", listOf("Gas", "Liquid", "Solid", "Plasma"), 2, "A solid keeps its own shape and volume.")
+            )
+            "Biology" -> listOf(
+                QuizQuestion("Which cell structure contains most genetic material?", listOf("Nucleus", "Cell wall", "Vacuole", "Cytoplasm"), 0, "In eukaryotic cells, most DNA is stored in the nucleus."),
+                QuizQuestion("What is the process by which plants make food using light?", listOf("Respiration", "Photosynthesis", "Digestion", "Evaporation"), 1, "Photosynthesis uses light energy to make sugars from carbon dioxide and water.")
+            )
+            "Astronomy & Space" -> listOf(
+                QuizQuestion("What is the name of the star at the centre of our solar system?", listOf("Sirius", "Polaris", "The Sun", "Vega"), 2, "Earth and the other planets in our solar system orbit the Sun."),
+                QuizQuestion("Which planet has the most prominent ring system?", listOf("Saturn", "Mercury", "Earth", "Mars"), 0, "Saturn is famous for its wide and bright rings.")
+            )
+            "Earth & Environment" -> listOf(
+                QuizQuestion("Which action helps reduce household waste?", listOf("Burning plastic", "Reusing and recycling", "Dumping waste in rivers", "Using more single-use items"), 1, "Reusing items and recycling suitable materials reduce waste sent to landfills."),
+                QuizQuestion("What is the main source of energy driving Earth's weather?", listOf("The Moon", "The Sun", "Earth's core", "Ocean tides"), 1, "Uneven heating from the Sun drives winds and much of the water cycle.")
+            )
+            else -> listOf(
+                QuizQuestion("Which organs help you breathe by taking oxygen into the body?", listOf("Kidneys", "Lungs", "Stomach", "Liver"), 1, "The lungs bring oxygen into the blood and remove carbon dioxide."),
+                QuizQuestion("Which part of blood carries oxygen?", listOf("Platelets", "Red blood cells", "Plasma only", "White blood cells"), 1, "Haemoglobin in red blood cells binds and transports oxygen.")
+            )
+        }
+        "Geography Globe" -> when (topic) {
+            "Continents & Oceans" -> listOf(
+                QuizQuestion("Which continent is the Sahara Desert located in?", listOf("Asia", "Africa", "Europe", "South America"), 1, "The Sahara stretches across northern Africa."),
+                QuizQuestion("Which ocean lies between Africa, Asia and Australia?", listOf("Arctic", "Atlantic", "Indian", "Southern"), 2, "The Indian Ocean is bordered by eastern Africa, southern Asia and western Australia.")
+            )
+            "Countries & Capitals" -> listOf(
+                QuizQuestion("What is the capital of Australia?", listOf("Sydney", "Melbourne", "Canberra", "Perth"), 2, "Canberra is Australia's capital city."),
+                QuizQuestion("What is the capital of France?", listOf("Rome", "Madrid", "Paris", "Lisbon"), 2, "Paris is the capital of France.")
+            )
+            "India: States & Capitals" -> listOf(
+                QuizQuestion("What is the capital of Assam?", listOf("Guwahati", "Dispur", "Shillong", "Imphal"), 1, "Dispur is the capital of Assam."),
+                QuizQuestion("What is the capital of Rajasthan?", listOf("Jodhpur", "Udaipur", "Jaipur", "Kota"), 2, "Jaipur is the capital of Rajasthan.")
+            )
+            "Rivers & Lakes" -> listOf(
+                QuizQuestion("Which river flows through Egypt?", listOf("Nile", "Amazon", "Danube", "Thames"), 0, "The Nile flows north through Egypt to the Mediterranean Sea."),
+                QuizQuestion("Which is the largest freshwater lake by surface area?", listOf("Lake Superior", "Lake Victoria", "Lake Baikal", "Lake Erie"), 0, "Lake Superior is the largest freshwater lake by surface area.")
+            )
+            "Mountains & Deserts" -> listOf(
+                QuizQuestion("Which is the highest mountain above sea level?", listOf("K2", "Mount Everest", "Kangchenjunga", "Makalu"), 1, "Mount Everest is the world's highest mountain above sea level."),
+                QuizQuestion("The Thar Desert is mainly located in which Indian state?", listOf("Kerala", "Rajasthan", "Assam", "Bihar"), 1, "Much of the Thar Desert lies in Rajasthan.")
+            )
+            "Climate & Weather" -> listOf(
+                QuizQuestion("What causes day and night on Earth?", listOf("Earth's rotation", "Earth's revolution around the Sun", "The Moon's orbit", "Cloud movement"), 0, "Earth's rotation makes different parts face towards or away from the Sun."),
+                QuizQuestion("Which instrument measures air pressure?", listOf("Rain gauge", "Barometer", "Thermometer", "Wind vane"), 1, "A barometer measures atmospheric pressure.")
+            )
+            else -> listOf(
+                QuizQuestion("Which direction is usually at the top of a standard north-up map?", listOf("South", "East", "North", "West"), 2, "Most standard maps place north at the top."),
+                QuizQuestion("Lines of latitude measure distance north or south of which line?", listOf("Prime Meridian", "Equator", "International Date Line", "Tropic of Capricorn"), 1, "Latitude is measured north or south of the Equator.")
+            )
+        }
+        "Language World" -> when (topic) {
+            "English" -> listOf(
+                QuizQuestion("Choose the correct plural of 'child'.", listOf("Childs", "Children", "Childes", "Childrens"), 1, "The plural form of child is children."),
+                QuizQuestion("Choose the correct sentence.", listOf("They is ready.", "They are ready.", "They am ready.", "They be ready."), 1, "Use 'are' with the subject 'they'.")
+            )
+            "Hindi" -> listOf(
+                QuizQuestion("'धन्यवाद' का अर्थ क्या है?", listOf("नमस्ते", "धन्यवाद / Thank you", "अलविदा", "माफ़ कीजिए"), 1, "धन्यवाद का अर्थ है Thank you."),
+                QuizQuestion("'विद्यालय' का समानार्थी शब्द कौन सा है?", listOf("अस्पताल", "स्कूल", "बाज़ार", "घर"), 1, "विद्यालय का सामान्य समानार्थी शब्द स्कूल है.")
+            )
+            "Vocabulary" -> listOf(
+                QuizQuestion("Which word is closest in meaning to 'rapid'?", listOf("Slow", "Fast", "Quiet", "Weak"), 1, "Rapid means very fast or quick."),
+                QuizQuestion("What is the opposite of 'ancient'?", listOf("Old", "Historic", "Modern", "Past"), 2, "Modern is the opposite of ancient.")
+            )
+            "Grammar" -> listOf(
+                QuizQuestion("Which word is a verb in 'Birds fly high'?", listOf("Birds", "fly", "high", "the"), 1, "A verb expresses an action or state; fly is the action."),
+                QuizQuestion("Which article correctly completes: '___ apple a day'?", listOf("A", "An", "Thee", "No article"), 1, "Use 'an' before a vowel sound, as in 'an apple'.")
+            )
+            "Speaking & sentences" -> listOf(
+                QuizQuestion("Which is a polite way to ask for help?", listOf("Help me now!", "Could you please help me?", "You must help.", "Do it."), 1, "Could you please…? is a polite request."),
+                QuizQuestion("Which response fits 'How are you?'", listOf("I am fine, thank you.", "It is a pencil.", "At 5 o'clock.", "Blue is nice."), 0, "I am fine, thank you is a natural response.")
+            )
+            else -> listOf(
+                QuizQuestion("Which action best improves listening comprehension?", listOf("Interrupt constantly", "Listen for key words and meaning", "Ignore the speaker", "Only watch the clock"), 1, "Listening for key words and context helps you understand spoken messages."),
+                QuizQuestion("If you do not understand a speaker, what is a polite response?", listOf("Be quiet!", "Could you repeat that, please?", "Go away.", "Never mind."), 1, "Asking someone to repeat politely helps avoid misunderstanding.")
+            )
+        }
         "Math Mountain" -> listOf(
             QuizQuestion("What should you do first when solving a word problem?", listOf("Ignore the question", "Understand what is being asked", "Guess an answer", "Skip the units"), 1, "Read carefully and identify the known information and what you need to find."),
             QuizQuestion("Which is a useful way to check a calculation?", listOf("Estimate or use the inverse operation", "Erase the working", "Change the numbers", "Avoid checking"), 0, "Estimation and inverse operations can help verify an answer.")
