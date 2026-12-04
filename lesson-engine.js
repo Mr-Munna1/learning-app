@@ -33,6 +33,7 @@ let xp=Number(localStorage.getItem("brainverse-xp")||120);
 const $=id=>document.getElementById(id);
 function saveMistakes(){localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));$("mistakeCount").textContent=mistakes.length?mistakes.length+" question(s) waiting for another try.":"Your garden is clear. Great work!";}
 function renderMissions(){
+ document.dispatchEvent(new CustomEvent("brainverse:worldchange",{detail:{world}}));
  $("missionTitle").textContent=world+" missions";
  const cards=BANK[world].map((q,i)=>'<div class="mission"><div class="mission-icon">'+(i===2?"👑":ICONS[world])+'</div><div><h3>'+TITLES[i]+'</h3><p>'+(i===2?"Boss challenge · 3 questions":"Practice quest · 3 questions")+'</p></div><button class="start" data-index="'+i+'">'+(i===2?"BOSS":"PLAY")+'</button></div>').join("");
  $("missionsList").innerHTML=cards;
@@ -55,8 +56,9 @@ function nextQuestion(){
  if(index<session.length-1){index++;$("quiz").dataset.answered="no";showQuestion();return;}
  const earned=correct*10+(correct===session.length?10:0);xp+=earned;localStorage.setItem("brainverse-xp",xp);$("xp").textContent=xp;$("level").textContent=Math.floor(xp/100)+1;
  $("question").textContent="Mission complete!";$("answers").innerHTML="";$("feedback").textContent=correct+"/"+session.length+" correct · You earned "+earned+" XP. Keep exploring!";
- $("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
+ document.dispatchEvent(new CustomEvent("brainverse:missioncomplete",{detail:{world}}));$("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
 }
+document.addEventListener("brainverse:mapnode",e=>{world=e.detail.world;document.querySelectorAll(".world").forEach(b=>b.classList.toggle("active",b.dataset.world===world));renderMissions();$("quiz").classList.remove("show");});
 document.querySelectorAll(".world").forEach(b=>b.addEventListener("click",()=>{world=b.dataset.world;document.querySelectorAll(".world").forEach(x=>x.classList.toggle("active",x===b));renderMissions();$("quiz").classList.remove("show");}));
 $("nextQuestion").addEventListener("click",nextQuestion);
 $("reviewMistakes").addEventListener("click",()=>{
