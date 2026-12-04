@@ -56,7 +56,7 @@ function nextQuestion(){
  if(index<session.length-1){index++;$("quiz").dataset.answered="no";showQuestion();return;}
  const earned=correct*10+(correct===session.length?10:0);xp+=earned;localStorage.setItem("brainverse-xp",xp);$("xp").textContent=xp;$("level").textContent=Math.floor(xp/100)+1;
  $("question").textContent="Mission complete!";$("answers").innerHTML="";$("feedback").textContent=correct+"/"+session.length+" correct · You earned "+earned+" XP. Keep exploring!";
- document.dispatchEvent(new CustomEvent("brainverse:missioncomplete",{detail:{world}}));$("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
+ document.dispatchEvent(new CustomEvent("brainverse:missioncomplete",{detail:{world,correct,total:session.length}}));$("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
 }
 document.addEventListener("brainverse:mapnode",e=>{world=e.detail.world;document.querySelectorAll(".world").forEach(b=>b.classList.toggle("active",b.dataset.world===world));renderMissions();$("quiz").classList.remove("show");});
 document.querySelectorAll(".world").forEach(b=>b.addEventListener("click",()=>{world=b.dataset.world;document.querySelectorAll(".world").forEach(x=>x.classList.toggle("active",x===b));renderMissions();$("quiz").classList.remove("show");}));
