@@ -58,3 +58,10 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Each duel has five rounds (ten turns), alternating players and awarding 10 points for each correct answer.
 - Includes player names, live scorecards, answer feedback, final result and replay via a new duel.
 - This is real local multiplayer, but it is not online matchmaking. Online rooms, invite codes, shared live scores and friend leaderboards remain pending until the Supabase project is configured and Realtime/database policies are set up.
+
+
+## Stage 13 — Streak calendar & study reminders
+- Added a 28-day activity calendar that marks days when a learner completes a lesson.
+- Tracks current streak, best streak and total active learning days using local device storage.
+- Added a daily reminder time setting with an in-page reminder and optional browser notification when permission is already granted.
+- Reminder checks work only while the app page remains open; background push notifications are not included.
