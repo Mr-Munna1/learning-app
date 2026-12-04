@@ -43,3 +43,11 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Word Woods includes optional microphone speaking practice with a best-effort transcript match.
 - Correct and incorrect answers play short generated sound cues; sound effects can be muted.
 - Audio features are progressive enhancements: support varies by browser/device. Microphone practice may require permission and an HTTPS page; the app does not upload microphone audio.
+
+
+## Stage 11 — Interactive story adventures
+- Each of the five learning worlds has its own short branching story.
+- Learners make three knowledge-based decisions; each choice gives immediate feedback.
+- The final story ending reflects the learner's result.
+- First-time completion in each world awards 15 XP; best scores and completion are saved locally.
+- Story progress is device-local and currently does not sync to the cloud.
