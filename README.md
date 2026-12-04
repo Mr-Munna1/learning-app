@@ -72,3 +72,11 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - The recommendation is based on recent answer accuracy: below 60% suggests Easy, 60–84% suggests Normal, and 85% or higher suggests Hard.
 - Learners can apply the recommendation with one tap; they remain free to choose another difficulty.
 - Recent results are saved locally per learning world. This is transparent rule-based adaptation, not a connected generative AI service.
+
+
+## Stage 15 — Creator Studio
+- Added a custom quiz builder with title, learning world, question, two to four answer choices, and correct-answer selection.
+- Learners can save quizzes locally, add questions, play saved quizzes, see their score, and delete quizzes.
+- Added share-code export and import so friends can exchange quizzes by copying and sending a text code.
+- Custom quiz data is stored in the browser on the current device. Online public quiz libraries and cloud sync for creator content are not enabled yet.
+- Company / publisher branding: **Play9bit Global**.
