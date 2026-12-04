@@ -78,6 +78,9 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 
 /* Stage 20 · Achievements 2.0 */
 .achievement-hub{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#303b61,#1a2140);margin:18px 0}.achievement-summary{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.achievement-stat{background:#141d38;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;font-weight:800}.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.achievement-card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#141d38;min-width:0}.achievement-card.earned{border-color:var(--lime);background:#293b3d}.achievement-card.hidden{opacity:.7}.achievement-card .medal{font-size:25px}.achievement-card strong{display:block;font-size:12px;margin:6px 0}.achievement-card small{display:block;color:var(--muted);font-size:10px;line-height:1.45}.achievement-card .reward{color:var(--gold);margin-top:7px}.achievement-tools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.achievement-tools button{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#344264;color:var(--text);font-size:11px;font-weight:900}.achievement-tools button.primary{background:var(--lime);color:#172039;border:0;margin:0}.achievement-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}@media(max-width:600px){.achievement-hub{padding:15px}.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Stage 21 · Explorer customization studio */
+.avatar-studio{border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(135deg,#24465a,#1a2140);margin:18px 0}.studio-preview{display:flex;align-items:center;gap:15px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#141d38}.studio-avatar{width:76px;height:76px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,#29385e,#3e4d73);font-size:39px;position:relative;flex:none}.studio-avatar .studio-addon{position:absolute;right:-7px;top:-9px;font-size:22px}.studio-avatar.frame-comet{outline:3px solid var(--cyan);outline-offset:3px}.studio-avatar.frame-royal{outline:4px double var(--gold);outline-offset:3px}.studio-avatar.frame-neon{outline:3px solid var(--pink);outline-offset:3px;box-shadow:0 0 18px #ff8eb755}.studio-preview h3{margin:0 0 4px}.studio-preview p{margin:0;color:var(--muted);font-size:12px}.studio-wallet{margin-left:auto;white-space:nowrap}.studio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.studio-tab{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#141d38;color:var(--text);font-size:11px;font-weight:900}.studio-tab.active{background:var(--lime);color:#172039;border-color:var(--lime)}.studio-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.studio-item{border:1px solid var(--line);border-radius:13px;padding:12px;background:#141d38;min-width:0}.studio-item.selected{border-color:var(--cyan);background:#203d4b}.studio-item .item-icon{font-size:25px}.studio-item strong{display:block;font-size:12px;margin:6px 0}.studio-item small{display:block;color:var(--muted);font-size:10px}.studio-item button{margin-top:9px;width:100%;border:0;border-radius:9px;padding:9px 5px;background:var(--lime);color:#172039;font-size:10px;font-weight:900}.studio-item button:disabled{background:#394667;color:var(--muted)}.studio-status{font-size:11px;color:var(--muted);margin:12px 0 0}@media(max-width:600px){.avatar-studio{padding:15px}.studio-items{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-preview{align-items:flex-start}.studio-wallet{margin-left:0}}
 </style>
 </head>
 <body>
@@ -88,6 +91,16 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 
 
 
+
+<section class="avatar-studio" id="avatarStudio">
+ <div class="eyebrow">Stage 21 · Explorer customization</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Avatar Studio 🎨</h2><p style="color:var(--muted);font-size:12px;margin:0">Build an explorer identity that feels like yours.</p></div><span class="badge">CUSTOMISE</span></div>
+ <div class="studio-preview"><div class="studio-avatar" id="studioAvatarPreview">🧑‍🚀<span class="studio-addon" id="studioAddon"></span></div><div><h3 id="studioName">Your Explorer</h3><p id="studioLook">Default explorer look</p><p id="studioThemeLabel">Theme: Brainverse</p></div><span class="badge studio-wallet" id="studioWallet">🪙 0 coins</span></div>
+ <div class="studio-tabs" id="studioTabs"><button type="button" class="studio-tab active" data-category="accessory">Accessories</button><button type="button" class="studio-tab" data-category="frame">Profile frames</button><button type="button" class="studio-tab" data-category="theme">Colour themes</button></div>
+ <div class="studio-items" id="studioItems"></div>
+ <p class="studio-status" id="studioStatus" role="status">Choose an item to preview, buy or equip it.</p>
+ <p class="studio-status">Items use your existing Brainverse coins. Purchases and equipped cosmetics are saved on this device. Your existing avatar selection remains available above.</p>
+</section>
 <section class="achievement-hub" id="achievementHub">
  <div class="eyebrow">Stage 20 · Achievement collection</div>
  <div class="map-top"><div><h2 style="margin:8px 0">Hall of Achievements 🏆</h2><p style="color:var(--muted);font-size:12px;margin:0">Every lesson leaves a mark. Discover the hidden ones too.</p></div><span class="badge" id="achievementRank">ROOKIE EXPLORER</span></div>
@@ -296,5 +309,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <script src="creator.js"></script>
 <script src="community.js"></script>
 <script src="study-companion.js"></script>
-<script src="daily-challenge.js"></script>\n<script src="battle-pass.js"></script>\n<script src="achievements.js"></script>
+<script src="daily-challenge.js"></script>\n<script src="battle-pass.js"></script>\n<script src="achievements.js"></script>\n<script src="avatar-studio.js"></script>
 </body></html>
