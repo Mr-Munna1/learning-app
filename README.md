@@ -116,3 +116,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - The track reads the existing Brainverse XP total and adds coin rewards to the existing coin balance; it does not replace or reset lesson XP.
 - This is a free, device-local prototype: no paid pass, online season, cloud sync or leaderboard is enabled.
 - Company / publisher: **Play9bit Global**.
+
+
+## Stage 20 — Achievements 2.0: Hall of Achievements
+- Added a dedicated achievement collection with 15 milestones covering lessons, XP, perfect runs, coins, story adventures, chapter unlocks and daily challenges.
+- Added two secret achievements that reveal their descriptions only after discovery: a late-night lesson and a comeback after a three-day learning gap.
+- Achievement coin bonuses are claimed in one batch and recorded before payout so the same reward cannot be claimed twice on the same browser/device.
+- Added explorer ranks and collection progress; the existing XP, lesson and coin systems remain the source of truth.
+- Achievement records and rewards are device-local and are not yet synced to cloud accounts.
+- Company / publisher: **Play9bit Global**.
