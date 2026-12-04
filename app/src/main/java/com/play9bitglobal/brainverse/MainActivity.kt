@@ -1,6 +1,7 @@
 package com.play9bitglobal.brainverse
 
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -19,7 +20,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import android.content.Context
 
 private val Night = Color(0xFF10172D)
 private val Panel = Color(0xFF1B2744)
@@ -35,49 +35,77 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class World(val name: String, val subtitle: String, val icon: String, val color: Color)
+private data class World(val name: String, val subtitle: String, val icon: String, val color: Color, val topics: List<String>)
 private val worlds = listOf(
-    World("Word Woods", "English & communication", "🌳", Color(0xFF4E9C78)),
-    World("Math Mountain", "Math & logic", "⛰️", Color(0xFF6488D8)),
-    World("Science Station", "Science & discovery", "🧪", Color(0xFF8B72D8)),
-    World("Code City", "Programming basics", "💻", Color(0xFF3D9EAF)),
-    World("Curious Galaxy", "General knowledge", "🌌", Color(0xFFB47AD5))
+    World("Language World", "English, Hindi & communication", "🌳", Color(0xFF4E9C78), listOf("English", "Hindi", "Vocabulary", "Grammar", "Speaking & sentences", "Listening practice")),
+    World("Math Mountain", "Math, logic & problem solving", "⛰️", Color(0xFF6488D8), listOf("Arithmetic", "Fractions", "Algebra", "Geometry", "Logic")),
+    World("Science Station", "Physics, Chemistry, Biology & more", "🧪", Color(0xFF8B72D8), listOf("Physics", "Chemistry", "Biology", "Astronomy & Space", "Earth & Environment", "Human Body")),
+    World("Geography Globe", "World geography & Indian geography", "🌍", Color(0xFF3D9EAF), listOf("Continents & Oceans", "Countries & Capitals", "India: States & Capitals", "Rivers & Lakes", "Mountains & Deserts", "Climate & Weather", "Maps, Directions & Latitudes")),
+    World("Code City", "Programming & computer science", "💻", Color(0xFF3D9EAF), listOf("Computer Basics", "Algorithms", "Programming Logic", "Internet & Safety")),
+    World("Curious Galaxy", "General knowledge & discovery", "🌌", Color(0xFFB47AD5), listOf("General Knowledge", "Inventions", "History & Culture"))
 )
+
+private data class QuizQuestion(val question: String, val options: List<String>, val answer: Int, val explanation: String)
+private fun questionFor(world: String, topic: String): QuizQuestion = when (world) {
+    "Science Station" -> when (topic) {
+        "Physics" -> QuizQuestion("What is the SI unit of force?", listOf("Joule", "Newton", "Watt", "Pascal"), 1, "Force is measured in newtons (N), named after Isaac Newton.")
+        "Chemistry" -> QuizQuestion("What is the chemical symbol for water?", listOf("CO₂", "O₂", "H₂O", "NaCl"), 2, "A water molecule contains two hydrogen atoms and one oxygen atom.")
+        "Biology" -> QuizQuestion("Which part of a plant mainly absorbs water from soil?", listOf("Flower", "Roots", "Leaves", "Fruit"), 1, "Roots absorb water and minerals and help anchor the plant.")
+        "Astronomy & Space" -> QuizQuestion("Which planet is known as the Red Planet?", listOf("Venus", "Mars", "Jupiter", "Mercury"), 1, "Iron-rich dust gives Mars its reddish appearance.")
+        "Earth & Environment" -> QuizQuestion("Which gas do plants absorb during photosynthesis?", listOf("Oxygen", "Nitrogen", "Carbon dioxide", "Helium"), 2, "Plants use carbon dioxide, water and light to make sugars.")
+        else -> QuizQuestion("Which organ pumps blood around the human body?", listOf("Lungs", "Brain", "Heart", "Kidneys"), 2, "The heart pumps blood through the circulatory system.")
+    }
+    "Geography Globe" -> when (topic) {
+        "Continents & Oceans" -> QuizQuestion("Which is the largest ocean on Earth?", listOf("Atlantic", "Indian", "Arctic", "Pacific"), 3, "The Pacific Ocean is the largest and deepest ocean.")
+        "Countries & Capitals" -> QuizQuestion("What is the capital of Japan?", listOf("Kyoto", "Tokyo", "Osaka", "Nagoya"), 1, "Tokyo is the capital of Japan.")
+        "India: States & Capitals" -> QuizQuestion("What is the capital of West Bengal?", listOf("Siliguri", "Howrah", "Kolkata", "Durgapur"), 2, "Kolkata is the capital of West Bengal.")
+        "Rivers & Lakes" -> QuizQuestion("Which river is often called the national river of India?", listOf("Yamuna", "Ganga", "Narmada", "Godavari"), 1, "The Ganga was declared India's national river in 2008.")
+        "Mountains & Deserts" -> QuizQuestion("Which mountain range contains Mount Everest?", listOf("Alps", "Andes", "Himalayas", "Urals"), 2, "Mount Everest is in the Himalayan range.")
+        "Climate & Weather" -> QuizQuestion("Which instrument measures temperature?", listOf("Barometer", "Thermometer", "Anemometer", "Compass"), 1, "A thermometer measures temperature.")
+        else -> QuizQuestion("What does the Equator divide Earth into?", listOf("East and West", "Northern and Southern hemispheres", "Land and sea", "Day and night"), 1, "The Equator is an imaginary line dividing the Northern and Southern hemispheres.")
+    }
+    "Language World" -> when (topic) {
+        "Hindi" -> QuizQuestion("Choose the Hindi meaning of 'Water'.", listOf("आग", "पानी", "हवा", "धरती"), 1, "Water in Hindi is पानी (paani).")
+        "Vocabulary" -> QuizQuestion("What does 'curious' mean?", listOf("Eager to learn", "Very sleepy", "Angry", "Careless"), 0, "Curious means eager to know or learn something.")
+        "Grammar" -> QuizQuestion("Which word is a noun in: 'The bright star shines'?", listOf("bright", "shines", "star", "the"), 2, "A noun names a person, place, thing or idea.")
+        "Speaking & sentences" -> QuizQuestion("Choose the correct sentence.", listOf("She go to school.", "She goes to school.", "She going school.", "She gone school."), 1, "With 'she' in the simple present, use 'goes'.")
+        "Listening practice" -> QuizQuestion("Which greeting is commonly used in the morning?", listOf("Good night", "Good morning", "Goodbye", "Good evening"), 1, "Good morning is a common morning greeting.")
+        else -> QuizQuestion("Choose the correct English translation of 'Namaste'.", listOf("Goodbye", "Hello / Greetings", "Thank you", "Sorry"), 1, "Namaste is a respectful greeting.")
+    }
+    "Math Mountain" -> QuizQuestion("What is 12 × 8?", listOf("84", "92", "96", "108"), 2, "12 multiplied by 8 equals 96.")
+    "Code City" -> QuizQuestion("What does CPU stand for?", listOf("Central Processing Unit", "Computer Personal Utility", "Core Program Use", "Central Power User"), 0, "CPU means Central Processing Unit.")
+    else -> QuizQuestion("Which invention is used to observe very distant objects in space?", listOf("Microscope", "Telescope", "Periscope", "Thermometer"), 1, "A telescope collects light to observe distant objects.")
+}
 
 @Composable
 private fun BrainverseApp(prefs: android.content.SharedPreferences) {
-    var tab by remember { mutableStateOf(0) }
+    var tab by remember { mutableIntStateOf(0) }
     var xp by remember { mutableIntStateOf(prefs.getInt("xp", 0)) }
     var coins by remember { mutableIntStateOf(prefs.getInt("coins", 0)) }
     var completed by remember { mutableIntStateOf(prefs.getInt("completed", 0)) }
     var selectedWorld by remember { mutableStateOf(worlds.first()) }
+    var selectedTopic by remember { mutableStateOf("") }
     var showLesson by remember { mutableStateOf(false) }
 
-    MaterialTheme(colorScheme = darkColorScheme(
-        primary = Lime, secondary = Cyan, background = Night, surface = Panel,
-        onPrimary = Night, onBackground = Color.White, onSurface = Color.White
-    )) {
-        Scaffold(
-            containerColor = Night,
-            bottomBar = {
-                NavigationBar(containerColor = Panel, contentColor = Lime) {
-                    NavigationBarItem(selected = tab == 0, onClick = { tab = 0 }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Home") })
-                    NavigationBarItem(selected = tab == 1, onClick = { tab = 1 }, icon = { Icon(Icons.Default.Explore, null) }, label = { Text("Worlds") })
-                    NavigationBarItem(selected = tab == 2, onClick = { tab = 2 }, icon = { Icon(Icons.Default.EmojiEvents, null) }, label = { Text("Rewards") })
-                    NavigationBarItem(selected = tab == 3, onClick = { tab = 3 }, icon = { Icon(Icons.Default.Person, null) }, label = { Text("Profile") })
-                }
+    MaterialTheme(colorScheme = darkColorScheme(primary = Lime, secondary = Cyan, background = Night, surface = Panel, onPrimary = Night, onBackground = Color.White, onSurface = Color.White)) {
+        Scaffold(containerColor = Night, bottomBar = {
+            NavigationBar(containerColor = Panel, contentColor = Lime) {
+                NavigationBarItem(selected = tab == 0, onClick = { tab = 0; showLesson = false }, icon = { Icon(Icons.Default.Home, null) }, label = { Text("Home") })
+                NavigationBarItem(selected = tab == 1, onClick = { tab = 1; showLesson = false }, icon = { Icon(Icons.Default.Explore, null) }, label = { Text("Worlds") })
+                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; showLesson = false }, icon = { Icon(Icons.Default.EmojiEvents, null) }, label = { Text("Rewards") })
+                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; showLesson = false }, icon = { Icon(Icons.Default.Person, null) }, label = { Text("Profile") })
             }
-        ) { padding ->
-            if (showLesson) {
-                LessonScreen(world = selectedWorld, onComplete = {
-                    xp += 10; coins += 5; completed += 1
-                    prefs.edit().putInt("xp", xp).putInt("coins", coins).putInt("completed", completed).apply()
-                    showLesson = false
-                }, onBack = { showLesson = false })
-            } else {
-                when (tab) {
+        }) { padding ->
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                if (showLesson) {
+                    LessonScreen(selectedWorld, selectedTopic, onComplete = {
+                        xp += 10; coins += 5; completed += 1
+                        prefs.edit().putInt("xp", xp).putInt("coins", coins).putInt("completed", completed).apply()
+                        showLesson = false
+                    }, onBack = { showLesson = false })
+                } else when (tab) {
                     0 -> HomeScreen(xp, coins, completed, onExplore = { tab = 1 })
-                    1 -> WorldsScreen(onSelect = { selectedWorld = it; showLesson = true })
+                    1 -> WorldsScreen(onSelect = { world, topic -> selectedWorld = world; selectedTopic = topic; showLesson = true })
                     2 -> RewardsScreen(xp, coins, completed)
                     else -> ProfileScreen(xp, coins, completed)
                 }
@@ -94,33 +122,50 @@ private fun HomeScreen(xp: Int, coins: Int, completed: Int, onExplore: () -> Uni
             Text("Learn. Explore. Level Up.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
             Text("Your next adventure starts here.", color = Muted, fontSize = 14.sp)
         }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("⚡ XP", xp.toString(), Modifier.weight(1f))
-                StatCard("🪙 Coins", coins.toString(), Modifier.weight(1f))
-                StatCard("🎯 Lessons", completed.toString(), Modifier.weight(1f))
-            }
-        }
+        item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatCard("⚡ XP", xp.toString(), Modifier.weight(1f))
+            StatCard("🪙 Coins", coins.toString(), Modifier.weight(1f))
+            StatCard("🎯 Lessons", completed.toString(), Modifier.weight(1f))
+        } }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("🌠 YOUR LEARNING JOURNEY", color = Cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("Five worlds. Countless discoveries.", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                    Text("Learn new skills through short missions and earn rewards as you grow.", color = Muted)
+                    Text("Science, Geography, Languages & more.", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                    Text("Explore subjects through short lessons, challenges and rewards.", color = Muted)
                     Button(onClick = onExplore, colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Explore worlds  →", fontWeight = FontWeight.Bold) }
                 }
             }
         }
-        item { Text("EXPLORE WORLDS", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
-        items(worlds.take(3)) { world -> WorldRow(world) { onExplore() } }
+        item { Text("YOUR WORLDS", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
+        items(worlds) { world -> WorldRow(world) { onExplore() } }
     }
 }
 
 @Composable
-private fun WorldsScreen(onSelect: (World) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Text("Learning Worlds", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold); Text("Choose a world and begin a mission.", color = Muted) }
-        items(worlds) { world -> WorldRow(world) { onSelect(world) } }
+private fun WorldsScreen(onSelect: (World, String) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
+        item { Text("Learning Worlds", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold); Text("Choose a subject, then pick a chapter.", color = Muted) }
+        items(worlds) { world ->
+            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(48.dp).background(world.color.copy(alpha = .2f), RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) { Text(world.icon, fontSize = 25.sp) }
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                            Text(world.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text(world.subtitle, color = Muted, fontSize = 11.sp)
+                        }
+                    }
+                    Text("CHAPTERS & TOPICS", color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    world.topics.forEach { topic ->
+                        Row(Modifier.fillMaxWidth().clickable { onSelect(world, topic) }.padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text("•  $topic", Modifier.weight(1f), color = Color.White, fontSize = 13.sp)
+                            Icon(Icons.Default.ChevronRight, null, tint = Lime)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -128,8 +173,8 @@ private fun WorldsScreen(onSelect: (World) -> Unit) {
 private fun WorldRow(world: World, onClick: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick), colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(54.dp).background(world.color.copy(alpha = .2f), RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) { Text(world.icon, fontSize = 27.sp) }
-            Column(Modifier.weight(1f).padding(start = 14.dp)) { Text(world.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp); Text(world.subtitle, color = Muted, fontSize = 12.sp) }
+            Box(Modifier.size(50.dp).background(world.color.copy(alpha = .2f), RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) { Text(world.icon, fontSize = 25.sp) }
+            Column(Modifier.weight(1f).padding(start = 13.dp)) { Text(world.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp); Text(world.subtitle, color = Muted, fontSize = 11.sp) }
             Icon(Icons.Default.ChevronRight, null, tint = Lime)
         }
     }
@@ -143,22 +188,25 @@ private fun StatCard(label: String, value: String, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun LessonScreen(world: World, onComplete: () -> Unit, onBack: () -> Unit) {
-    var answer by remember { mutableStateOf(-1) }
-    val options = listOf("Explore and learn", "Ignore every clue", "Stop practising", "Skip the mission")
-    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text("← Back", color = Cyan, modifier = Modifier.clickable { onBack() })
+private fun LessonScreen(world: World, topic: String, onComplete: () -> Unit, onBack: () -> Unit) {
+    val question = remember(world.name, topic) { questionFor(world.name, topic) }
+    var answer by remember(world.name, topic) { mutableIntStateOf(-1) }
+    Column(Modifier.fillMaxSize().padding(22.dp), verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        Text("← Back to topics", color = Cyan, modifier = Modifier.clickable { onBack() })
         Text(world.icon + "  " + world.name, color = Lime, fontWeight = FontWeight.Bold)
-        Text("Mission 01", color = Muted)
-        Text("What is the best way to grow a new skill?", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
-        options.forEachIndexed { index, option ->
-            Card(modifier = Modifier.fillMaxWidth().clickable { answer = index }, colors = CardDefaults.cardColors(containerColor = if (answer == index) Color(0xFF344B54) else Panel), shape = RoundedCornerShape(14.dp)) {
-                Text(option, Modifier.padding(17.dp), color = Color.White)
+        Text(topic.uppercase(), color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(question.question, color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        question.options.forEachIndexed { index, option ->
+            Card(modifier = Modifier.fillMaxWidth().clickable { if (answer == -1) answer = index }, colors = CardDefaults.cardColors(containerColor = when { answer == index && answer == question.answer -> Color(0xFF285747); answer == index -> Color(0xFF633D50); else -> Panel }), shape = RoundedCornerShape(14.dp)) {
+                Text(option, Modifier.padding(16.dp), color = Color.White)
             }
         }
-        if (answer >= 0) Text(if (answer == 0) "Correct! Great explorer. 🌟" else "Good try! The best answer is to practise and explore.", color = Cyan, fontWeight = FontWeight.Bold)
+        if (answer >= 0) {
+            Text(if (answer == question.answer) "Correct! Great explorer. 🌟" else "Not quite. Correct answer: ${question.options[question.answer]}", color = Cyan, fontWeight = FontWeight.Bold)
+            Text(question.explanation, color = Muted, fontSize = 13.sp)
+        }
         Spacer(Modifier.weight(1f))
-        Button(onClick = onComplete, enabled = answer == 0, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Complete mission · +10 XP") }
+        Button(onClick = onComplete, enabled = answer == question.answer, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) { Text("Complete lesson · +10 XP · +5 coins") }
     }
 }
 
@@ -168,7 +216,7 @@ private fun RewardsScreen(xp: Int, coins: Int, completed: Int) {
         Text("Rewards", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         StatCard("⚡ Total XP", xp.toString(), Modifier.fillMaxWidth())
         StatCard("🪙 Coin balance", coins.toString(), Modifier.fillMaxWidth())
-        StatCard("🏅 Missions completed", completed.toString(), Modifier.fillMaxWidth())
+        StatCard("🏅 Lessons completed", completed.toString(), Modifier.fillMaxWidth())
         Text("Keep learning to unlock more milestones and achievements.", color = Muted)
     }
 }
@@ -181,8 +229,6 @@ private fun ProfileScreen(xp: Int, coins: Int, completed: Int) {
         Text("Rising Explorer", color = Lime, fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text("Publisher · Play9bit Global", color = Muted)
         Text("Level ${xp / 100 + 1}  ·  $xp XP  ·  $coins coins  ·  $completed lessons", color = Color.White)
+        Text("Subjects: Languages · Science · Geography · Maths · Coding", color = Muted, fontSize = 12.sp)
     }
 }
-
-@Composable
-private fun LessonPlaceholder() { }
