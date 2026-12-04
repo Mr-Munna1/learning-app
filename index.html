@@ -27,23 +27,11 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 </section>
 <div class="section-head"><div><h2 id="missionTitle">Word Woods missions</h2><p>Quick quests designed to fit into your day.</p></div><span class="badge">2–5 min each</span></div>
 <section class="mission-layout"><div class="missions">
-<div class="mission"><div class="mission-icon">📖</div><div><h3>Word Explorer</h3><p>Discover a useful new word · 3 min</p></div><button class="start" data-quiz="word">PLAY</button></div>
-<div class="mission"><div class="mission-icon">🧩</div><div><h3>Think Fast</h3><p>Solve a tiny brain teaser · 2 min</p></div><button class="start" data-quiz="logic">PLAY</button></div>
-<div class="mission"><div class="mission-icon">👑</div><div><h3>Mini Boss Challenge</h3><p>Test what you remember · 5 min</p></div><button class="start" data-quiz="boss">BOSS</button></div>
-<div class="quiz" id="quiz"><div class="eyebrow">Mission in progress</div><h3 id="question">Choose the closest meaning of “curious”.</h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+<div id="missionsList"></div>
+<div class="quiz" id="quiz"><div class="eyebrow" id="quizEyebrow">Mission in progress</div><h3 id="question"></h3><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="primary" id="nextQuestion" style="display:none;margin-top:12px">CONTINUE</button></div>
 </div><aside class="side"><div class="eyebrow">Your explorer card</div><div class="avatar">🧑‍🚀</div><h3>Brain Explorer</h3><p>Keep learning to unlock new badges and customise your explorer identity.</p><span class="badge">🌱 Curious Beginner</span><div class="progress"><i style="width:42%"></i></div><small style="color:var(--muted)">Next badge: Knowledge Seeker</small></aside></section>
+<section class="side" style="margin-top:18px;display:block"><div class="eyebrow">Your Mistake Garden 🌱</div><h3>Turn mistakes into mastery</h3><p id="mistakeCount">No saved mistakes yet. Complete a mission to grow your garden.</p><button class="primary" id="reviewMistakes" style="margin:8px 0 0">REVIEW MISTAKES</button></section>
 <div class="footer">BRAINVERSE · LEARN • EXPLORE • LEVEL UP</div>
 </div>
-<script>
-const data={
- word:{q:'Choose the closest meaning of “curious”.',a:['Eager to know','Very sleepy','Always angry','Afraid of water'],correct:0,why:'Correct! Curious means eager to learn or know something.'},
- logic:{q:'What comes next? 2, 4, 8, 16, __',a:['18','24','32','30'],correct:2,why:'That’s it! Each number is doubled.'},
- boss:{q:'Which habit helps knowledge stick for longer?',a:['Never revise','Short spaced reviews','Study only once','Skip difficult topics'],correct:1,why:'Boss defeated! Short, spaced reviews strengthen memory.'}
-};
-let xp=Number(localStorage.getItem('brainverse-xp')||120), done=JSON.parse(localStorage.getItem('brainverse-done')||'[]');
-const xpEl=document.getElementById('xp');xpEl.textContent=xp;document.getElementById('level').textContent=Math.floor(xp/100)+1;
-function chooseWorld(name,btn){document.querySelectorAll('.world').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('missionTitle').textContent=name+' missions';}
-document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>chooseWorld(b.dataset.world,b)));
-document.querySelectorAll('.start').forEach(b=>b.addEventListener('click',()=>{const d=data[b.dataset.quiz],q=document.getElementById('quiz');q.classList.add('show');document.getElementById('question').textContent=d.q;document.getElementById('feedback').textContent='';document.getElementById('answers').innerHTML='';d.a.forEach((a,i)=>{const x=document.createElement('button');x.className='answer';x.textContent=a;x.addEventListener('click',()=>{if(q.dataset.answered==='yes')return;q.dataset.answered='yes';if(i===d.correct){x.classList.add('correct');xp+=20;localStorage.setItem('brainverse-xp',xp);xpEl.textContent=xp;document.getElementById('level').textContent=Math.floor(xp/100)+1;document.getElementById('dailybar').style.width='75%';document.getElementById('dailytext').textContent='40 / 50 XP collected today';document.getElementById('feedback').textContent='+'+20+' XP · '+d.why;}else{x.classList.add('wrong');document.getElementById('feedback').textContent='Not quite! Try another mission and come back to this one.';} });document.getElementById('answers').appendChild(x);});q.dataset.answered='no';q.scrollIntoView({behavior:'smooth',block:'center'});}));
-</script>
+<script src="lesson-engine.js"></script>
 </body></html>
