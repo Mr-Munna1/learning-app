@@ -7,6 +7,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+import com.chaquo.python.Python
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -34,6 +39,10 @@ internal fun CodeLabScreen() {
     var code by remember { mutableStateOf(starterCode("Python")) }
     var notice by remember { mutableStateOf("Choose a language and start editing your first program.") }
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var output by remember { mutableStateOf("Run your Python program to see output here.") }
+    var isRunning by remember { mutableStateOf(false) }
     val extension = when (language) {
         "Python" -> "py"
         "C" -> "c"
@@ -106,19 +115,40 @@ internal fun CodeLabScreen() {
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     OutlinedButton(
-                        onClick = { code = starterCode(language); notice = "Starter template restored." },
+                        onClick = { code = starterCode(language); output = "Starter template restored."; notice = "Starter template restored." },
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF38D6C5))
                     ) { Text("Reset") }
                     Button(
-                        onClick = {
-                            clipboard.setText(AnnotatedString(code))
-                            notice = "Code copied. Paste it into your preferred compiler to run it."
-                        },
+                        onClick = { clipboard.setText(AnnotatedString(code)); notice = "Code copied to clipboard." },
                         modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA3E635), contentColor = Color(0xFF0B1220))
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF263B55), contentColor = Color.White)
                     ) { Text("Copy code", fontWeight = FontWeight.Bold) }
                 }
+                Button(
+                    onClick = {
+                        if (language != "Python") {
+                            output = "The on-device runner currently supports Python. Other language editors are ready for later runtime stages."
+                        } else {
+                            isRunning = true
+                            output = "Running Python..."
+                            scope.launch {
+                                output = try {
+                                    withContext(Dispatchers.IO) {
+                                        if (!Python.isStarted()) Python.start(com.chaquo.python.android.AndroidPlatform(context))
+                                        Python.getInstance().getModule("runner").callAttr("run_code", code).toString()
+                                    }
+                                } catch (error: Exception) {
+                                    "Runner error: " + (error.message ?: "Unknown error")
+                                }
+                                isRunning = false
+                            }
+                        }
+                    },
+                    enabled = !isRunning,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFA3E635), contentColor = Color(0xFF0B1220))
+                ) { Text(if (isRunning) "Running..." else "▶ Run code", fontWeight = FontWeight.ExtraBold) }
             }
         }
 
@@ -126,8 +156,10 @@ internal fun CodeLabScreen() {
             Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Text("WORKSPACE STATUS", color = Color(0xFF38D6C5), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
                 Text(notice, color = Color.White, fontSize = 12.sp)
+                Text("OUTPUT", color = Color(0xFFA3E635), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+                Text(output, color = Color(0xFFE5EDF7), fontFamily = FontFamily.Monospace, fontSize = 12.sp, lineHeight = 17.sp)
                 Text(
-                    "Code editing and copy are ready. A secure language runtime for executing Python, C, C++, Java and other programs is the next development stage; this screen does not pretend to run code yet.",
+                    "Python runs locally on this device. Other language editors are available, and their execution engines will be added in later stages. Only run code you understand; this first runner is a learning tool, not a secure sandbox.",
                     color = Color(0xFFA5B4C7),
                     fontSize = 11.sp,
                     lineHeight = 16.sp
@@ -135,7 +167,7 @@ internal fun CodeLabScreen() {
             }
         }
 
-        Text("NEXT: add a secure Python runner, then expand to C, C++, Java and Kotlin.", color = Color(0xFFA3E635), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text("NEXT: expand real on-device execution to C, C++, Java and Kotlin.", color = Color(0xFFA3E635), fontSize = 12.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
     }
 }
