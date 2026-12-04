@@ -51,3 +51,10 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - The final story ending reflects the learner's result.
 - First-time completion in each world awards 15 XP; best scores and completion are saved locally.
 - Story progress is device-local and currently does not sync to the cloud.
+
+
+## Stage 12 — Learning Arena (local multiplayer)
+- Added a two-player pass-and-play Brain Battle on one device.
+- Each duel has five rounds (ten turns), alternating players and awarding 10 points for each correct answer.
+- Includes player names, live scorecards, answer feedback, final result and replay via a new duel.
+- This is real local multiplayer, but it is not online matchmaking. Online rooms, invite codes, shared live scores and friend leaderboards remain pending until the Supabase project is configured and Realtime/database policies are set up.
