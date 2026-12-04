@@ -66,7 +66,8 @@ function answerQuestion(choice,btn){
  const q=session[index];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");});
  if(choice===q.c){correct++;if(reviewMode){mistakes.shift();localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();}$("feedback").textContent="Correct! "+q.why;}
  else{btn.classList.add("wrong");if(!reviewMode){mistakes.push({world,q:q.q,a:q.a,c:q.c,why:q.why});localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();}$("feedback").textContent="Not quite. "+q.why;}
- document.dispatchEvent(new CustomEvent("brainverse:answer",{detail:{correct:choice===q.c,world}}));\n $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?(reviewMode?"FINISH REVIEW":"FINISH CHAPTER"):"NEXT QUESTION";
+ document.dispatchEvent(new CustomEvent("brainverse:answer",{detail:{correct:choice===q.c,world}}));
+ $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?(reviewMode?"FINISH REVIEW":"FINISH CHAPTER"):"NEXT QUESTION";
 }
 function nextQuestion(){
  if($("quiz").dataset.answered!=="yes")return;
