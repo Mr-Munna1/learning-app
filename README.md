@@ -107,3 +107,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Once completed, the reward is claimed only once for that date on that browser/device. A new challenge appears on the next local calendar day.
 - Daily challenge history and rewards are device-local; this feature is not yet synced to a cloud account.
 - Company / publisher: **Play9bit Global**.
+
+
+## Stage 19 — Learning Battle Pass (free local prototype)
+- Added an eight-tier XP milestone track with free coin rewards, a milestone badge and three unlockable explorer accessories.
+- Learners claim each unlocked reward once; claim records and accessory inventory are saved locally to prevent duplicate payouts after reloads.
+- Added accessory equipping and a mobile-friendly two-column reward track.
+- The track reads the existing Brainverse XP total and adds coin rewards to the existing coin balance; it does not replace or reset lesson XP.
+- This is a free, device-local prototype: no paid pass, online season, cloud sync or leaderboard is enabled.
+- Company / publisher: **Play9bit Global**.
