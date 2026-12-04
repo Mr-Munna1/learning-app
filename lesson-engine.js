@@ -78,7 +78,7 @@ function nextQuestion(){
  if(passed){chapterProgress[world]=Math.max(Number(chapterProgress[world]||0),activeChapter+1);localStorage.setItem(progressKey,JSON.stringify(chapterProgress));}
  $("question").textContent=passed?"Chapter cleared! 🎉":"Keep practising! 💪";$("answers").innerHTML="";
  $("feedback").textContent=correct+"/"+session.length+" correct · "+rule.label+" · "+(passed?"Chapter unlocked! ":"Need "+rule.pass+" correct to pass. ")+ "You earned "+earned+" XP.";
- document.dispatchEvent(new CustomEvent("brainverse:missioncomplete",{detail:{world,correct,total:session.length,passed,chapter:activeChapter+1,difficulty:activeDifficulty}}));
+ document.dispatchEvent(new CustomEvent("brainverse:missioncomplete",{detail:{world,correct,total:session.length,passed,chapter:activeChapter+1,difficulty:activeDifficulty,earnedXp:earned}}));
  $("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
  renderMissions();
 }
