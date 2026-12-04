@@ -20,6 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 
 private val Night = Color(0xFF10172D)
 private val Panel = Color(0xFF1B2744)
@@ -215,8 +217,13 @@ private fun BrainverseApp(prefs: android.content.SharedPreferences) {
 private fun HomeScreen(xp: Int, coins: Int, completed: Int, onExplore: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp), contentPadding = PaddingValues(top = 28.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
-            Text("BRAINVERSE", color = Lime, fontSize = 13.sp, fontWeight = FontWeight.Black, letterSpacing = 3.sp)
-            Text("Learn. Explore. Level Up.", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Image(painter = painterResource(R.drawable.ic_brainverse), contentDescription = "BRAINVERSE logo", modifier = Modifier.size(58.dp))
+                Column {
+                    Text("BRAINVERSE", color = Lime, fontSize = 16.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+                    Text("Learn. Explore. Level Up.", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                }
+            }
             Text("Your next adventure starts here.", color = Muted, fontSize = 14.sp)
         }
         item { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
