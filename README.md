@@ -24,3 +24,15 @@ Open `index.html` in a browser. No build tools or dependencies are required.
 2. Stage 2 — lesson engine, question types, and review garden.
 3. Stage 3 — accounts, cloud progress, and content management.
 4. Stage 4 — audio, accessibility, reminders, and richer world maps.
+
+## Current prototype features
+- Five themed learning worlds with three chapters each.
+- Easy, Normal, and Hard chapter pass rules with XP multipliers.
+- Chapter unlock progress saved in the browser.
+- Daily quests: complete a chapter, answer five questions correctly, and earn 40 XP.
+- A 30 XP daily completion bonus.
+- Weekly solo tournament with Bronze, Silver, and Gold XP milestones.
+- Quest and tournament progress are stored locally on the device.
+
+## Stage 9 limitation
+The weekly tournament is currently a solo, device-local feature. It is not an online leaderboard and does not yet connect players. Online rankings and multiplayer require a configured cloud backend and authenticated player records.
