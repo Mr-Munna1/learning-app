@@ -36,3 +36,10 @@ Open `index.html` in a browser. No build tools or dependencies are required.
 
 ## Stage 9 limitation
 The weekly tournament is currently a solo, device-local feature. It is not an online leaderboard and does not yet connect players. Online rankings and multiplayer require a configured cloud backend and authenticated player records.
+
+
+## Stage 10 — Audio & speaking practice
+- Browser text-to-speech can read lesson questions and answer choices aloud.
+- Word Woods includes optional microphone speaking practice with a best-effort transcript match.
+- Correct and incorrect answers play short generated sound cues; sound effects can be muted.
+- Audio features are progressive enhancements: support varies by browser/device. Microphone practice may require permission and an HTTPS page; the app does not upload microphone audio.
