@@ -98,3 +98,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Questions are processed in the browser using a small rule-based topic guide; they are not sent to a server.
 - This is not a generative AI chatbot and does not require an API key. Wider topic coverage and any future AI integration need a separately secured backend.
 - Company / publisher: **Play9bit Global**.
+
+
+## Stage 18 — Daily Challenge 2.0: Brain Sprint
+- Added a three-question daily mini challenge that rotates through the five learning worlds based on the local calendar date.
+- Each correct answer earns 5 XP; a perfect 3/3 run earns an additional 10 XP (up to 25 XP total).
+- Answers and progress are saved locally so the learner can resume the same day's challenge after reloading.
+- Once completed, the reward is claimed only once for that date on that browser/device. A new challenge appears on the next local calendar day.
+- Daily challenge history and rewards are device-local; this feature is not yet synced to a cloud account.
+- Company / publisher: **Play9bit Global**.
