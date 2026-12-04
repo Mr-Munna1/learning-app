@@ -57,7 +57,7 @@ function startMission(chapterIndex){
  showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function showQuestion(){
- const q=session[index];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML="";$("nextQuestion").style.display="none";
+ const q=session[index];$("quiz").dataset.world=world;$("quiz").dataset.target=q.a[q.c];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML="";$("nextQuestion").style.display="none";
  q.a.forEach((answer,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=answer;btn.addEventListener("click",()=>answerQuestion(i,btn));$("answers").appendChild(btn);});
  $("quizEyebrow").textContent=(reviewMode?"Mistake Garden":CHAPTERS[activeChapter])+" · Question "+(index+1)+" of "+session.length;
 }
@@ -66,7 +66,7 @@ function answerQuestion(choice,btn){
  const q=session[index];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");});
  if(choice===q.c){correct++;if(reviewMode){mistakes.shift();localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();}$("feedback").textContent="Correct! "+q.why;}
  else{btn.classList.add("wrong");if(!reviewMode){mistakes.push({world,q:q.q,a:q.a,c:q.c,why:q.why});localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();}$("feedback").textContent="Not quite. "+q.why;}
- $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?(reviewMode?"FINISH REVIEW":"FINISH CHAPTER"):"NEXT QUESTION";
+ document.dispatchEvent(new CustomEvent("brainverse:answer",{detail:{correct:choice===q.c,world}}));\n $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?(reviewMode?"FINISH REVIEW":"FINISH CHAPTER"):"NEXT QUESTION";
 }
 function nextQuestion(){
  if($("quiz").dataset.answered!=="yes")return;
