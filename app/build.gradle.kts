@@ -20,12 +20,15 @@ android {
 
     buildFeatures { compose = true }
 
-    chaquopy { defaultConfig { version = "3.11" } }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+}
+
+chaquopy {
+    defaultConfig { version = "3.11" }
 }
 
 dependencies {
