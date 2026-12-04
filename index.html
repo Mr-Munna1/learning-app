@@ -37,7 +37,19 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 
 
 
-<section class="profile-panel" id="cloudAccount">
+
+<section class="profile-panel" id="questTournament">
+ <div class="eyebrow">Stage 9 · Daily quests & weekly tournament</div>
+ <div class="map-top"><div><h2 style="margin:8px 0">Quest Board 🏆</h2><p style="color:var(--muted);font-size:12px;margin:0">Finish small goals today and build your weekly score.</p></div><span class="badge" id="questDate">Today's quests</span></div>
+ <div class="section-head"><div><h2>Daily quests 🎯</h2><p>Progress updates after every completed chapter.</p></div><span class="badge" id="dailyQuestReward">Bonus: 30 XP</span></div>
+ <div id="dailyQuestList" style="display:grid;gap:9px"></div>
+ <div class="section-head"><div><h2>Weekly tournament ⚔️</h2><p>Earn XP this week and climb your personal league.</p></div><span class="badge" id="weeklyLeague">Bronze League</span></div>
+ <div class="reward-stats"><div class="reward-stat">⚡ <b id="tournamentXp">0</b> weekly XP</div><div class="reward-stat">📚 <b id="tournamentMissions">0</b> chapters</div><div class="reward-stat">🏅 <b id="tournamentBest">0</b> best week</div></div>
+ <div class="progress"><i id="tournamentBar" style="width:0%"></i></div>
+ <p id="tournamentMessage" style="color:var(--muted);font-size:12px;line-height:1.5">Reach 100 XP for Bronze, 250 XP for Silver and 500 XP for Gold.</p>
+ <p style="color:var(--muted);font-size:11px;line-height:1.5">Solo tournament on this device. Online friends leaderboard and multiplayer competition need the cloud account to be configured and a shared backend.</p>
+</section>
+\n<section class="profile-panel" id="cloudAccount">
  <div class="eyebrow">Stage 7 · Secure account & cloud sync</div><h2 style="margin:8px 0">BRAINVERSE Cloud ☁️</h2>
  <p style="color:var(--muted);font-size:12px;line-height:1.5">Create an account or sign in to sync progress across devices. Cloud sync activates after Supabase setup.</p>
  <label for="cloudEmail" style="display:block;font-size:12px;font-weight:800;margin:14px 0 6px">EMAIL</label>
@@ -78,5 +90,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 </section>
 \n<div class="footer">BRAINVERSE · LEARN • EXPLORE • LEVEL UP</div>
 </div>
-<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="account.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="supabase-config.js"></script>\n<script src="cloud-auth.js"></script>\n<script src="curriculum-data.js"></script>\n<script src="lesson-engine.js"></script>
+<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="account.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="supabase-config.js"></script>\n<script src="cloud-auth.js"></script>\n<script src="curriculum-data.js"></script>\n<script src="quests.js"></script>\n<script src="lesson-engine.js"></script>
 </body></html>
