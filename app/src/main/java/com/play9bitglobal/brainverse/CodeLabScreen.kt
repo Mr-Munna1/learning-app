@@ -42,7 +42,7 @@ private fun starterCode(language: String): String = when (language) {
     "Kotlin" -> "fun main() {\n    println(\"Hello, world!\")\n}\n"
     "SQL" -> "-- Read rows from a table\nSELECT name, age\nFROM students\nWHERE age >= 18\nORDER BY name;\n"
     "Dart" -> "void main() {\n  final learner = 'Explorer';\n  print('Hello, \$learner!');\n}\n"
-    "PHP" -> "<?php\n$name = 'Explorer';\necho \"Hello, \\$name!\";\n?>\n"
+    "PHP" -> "<?php\n\$name = 'Explorer';\necho \"Hello, \\$name!\";\n?>\n"
     "Go" -> "package main\nimport \"fmt\"\nfunc main() {\n    fmt.Println(\"Hello, world!\")\n}\n"
     "Rust" -> "fn main() {\n    println!(\"Hello, world!\");\n}\n"
     else -> "using System;\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Hello, world!\");\n    }\n}\n"
