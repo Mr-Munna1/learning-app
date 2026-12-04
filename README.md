@@ -80,3 +80,12 @@ The weekly tournament is currently a solo, device-local feature. It is not an on
 - Added share-code export and import so friends can exchange quizzes by copying and sending a text code.
 - Custom quiz data is stored in the browser on the current device. Online public quiz libraries and cloud sync for creator content are not enabled yet.
 - Company / publisher branding: **Play9bit Global**.
+
+
+## Stage 16 — Community Learning Hub (local prototype)
+- Added a community feed with starter challenges across the five learning worlds.
+- Learners can publish their own challenges, filter the feed by world, like posts, and add comments.
+- Added a shortcut to publish the latest saved Creator Studio quiz as a community post with an importable quiz code.
+- Posts, likes and comments are currently stored only in the browser on this device. They are not public or synced to other users.
+- A real public community still needs the configured cloud backend, user profiles, database access policies, moderation, reporting and abuse-prevention controls.
+- Company / publisher: **Play9bit Global**.
