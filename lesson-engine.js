@@ -1,0 +1,67 @@
+// Brainverse Stage 2: lesson engine, multi-question missions and Mistake Garden
+const BANK = {
+ "Word Woods": [
+  {q:"Choose the closest meaning of “curious”.",a:["Eager to know","Very sleepy","Always angry","Afraid of water"],c:0,why:"Curious means eager to learn or know."},
+  {q:"Which sentence is grammatically correct?",a:["She go to school.","She goes to school.","She going school.","She gone to school."],c:1,why:"With 'she', use 'goes' in the simple present."},
+  {q:"What is the opposite of “generous”?",a:["Kind","Selfish","Helpful","Cheerful"],c:1,why:"Selfish is the opposite of generous."}
+ ],
+ "Math Mountain": [
+  {q:"What is 15 × 4?",a:["45","50","60","65"],c:2,why:"15 groups of 4 make 60."},
+  {q:"What comes next? 3, 6, 12, 24, __",a:["30","36","42","48"],c:3,why:"Each number is doubled, so 24 × 2 = 48."},
+  {q:"A book costs ₹80. You pay ₹100. What change should you get?",a:["₹10","₹20","₹25","₹30"],c:1,why:"₹100 − ₹80 = ₹20."}
+ ],
+ "Science Station": [
+  {q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],c:1,why:"Iron-rich dust gives Mars its reddish appearance."},
+  {q:"What do plants absorb from the air for photosynthesis?",a:["Oxygen","Nitrogen","Carbon dioxide","Helium"],c:2,why:"Plants use carbon dioxide, water and light to make food."},
+  {q:"What is the boiling point of water at sea level?",a:["50°C","75°C","100°C","150°C"],c:2,why:"At standard atmospheric pressure, water boils at 100°C."}
+ ],
+ "Code City": [
+  {q:"What does HTML mainly define?",a:["Web page structure","Wi-Fi speed","Computer battery","Image editing"],c:0,why:"HTML gives web content its structure."},
+  {q:"Which symbol starts a JavaScript single-line comment?",a:["<!--","//","##","**"],c:1,why:"JavaScript single-line comments begin with //."},
+  {q:"What is a variable used for?",a:["Store a value","Charge a phone","Open a browser only","Delete the internet"],c:0,why:"A variable stores data that a program can use."}
+ ],
+ "Curious Galaxy": [
+  {q:"Which is the largest ocean on Earth?",a:["Atlantic","Indian","Arctic","Pacific"],c:3,why:"The Pacific Ocean is the largest."},
+  {q:"How many days are there in a leap year?",a:["364","365","366","367"],c:2,why:"A leap year has 366 days."},
+  {q:"Which instrument measures temperature?",a:["Barometer","Thermometer","Compass","Ruler"],c:1,why:"A thermometer measures temperature."}
+ ]
+};
+const ICONS={"Word Woods":"📖","Math Mountain":"🧩","Science Station":"🧪","Code City":"💻","Curious Galaxy":"🪐"};
+const TITLES=["Explorer Mission","Quick Thinker","World Boss"];
+let world="Word Woods", session=[], index=0, correct=0, mistakes=JSON.parse(localStorage.getItem("brainverse-mistakes")||"[]");
+let xp=Number(localStorage.getItem("brainverse-xp")||120);
+const $=id=>document.getElementById(id);
+function saveMistakes(){localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));$("mistakeCount").textContent=mistakes.length?mistakes.length+" question(s) waiting for another try.":"Your garden is clear. Great work!";}
+function renderMissions(){
+ $("missionTitle").textContent=world+" missions";
+ const cards=BANK[world].map((q,i)=>'<div class="mission"><div class="mission-icon">'+(i===2?"👑":ICONS[world])+'</div><div><h3>'+TITLES[i]+'</h3><p>'+(i===2?"Boss challenge · 3 questions":"Practice quest · 3 questions")+'</p></div><button class="start" data-index="'+i+'">'+(i===2?"BOSS":"PLAY")+'</button></div>').join("");
+ $("missionsList").innerHTML=cards;
+ document.querySelectorAll(".start").forEach(b=>b.addEventListener("click",()=>startMission(Number(b.dataset.index))));
+}
+function startMission(start){session=BANK[world].slice(start===2?0:start, start===2?3:start+3);if(session.length<3)session=BANK[world].slice();index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent=world+" · Question 1 of "+session.length;showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});}
+function showQuestion(){
+ const q=session[index];$("question").textContent=q.q;$("feedback").textContent="";$("answers").innerHTML="";$("nextQuestion").style.display="none";
+ q.a.forEach((answer,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=answer;btn.addEventListener("click",()=>answerQuestion(i,btn));$("answers").appendChild(btn);});
+ $("quizEyebrow").textContent=world+" · Question "+(index+1)+" of "+session.length;
+}
+function answerQuestion(choice,btn){
+ if($("quiz").dataset.answered==="yes")return;$("quiz").dataset.answered="yes";
+ const q=session[index];document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");});
+ if(choice===q.c){correct++;$("feedback").textContent="Correct! "+q.why;}else{btn.classList.add("wrong");mistakes.push({world,q:q.q,a:q.a,c:q.c,why:q.why});localStorage.setItem("brainverse-mistakes",JSON.stringify(mistakes));saveMistakes();$("feedback").textContent="Not quite. "+q.why;}
+ $("nextQuestion").style.display="inline-block";$("nextQuestion").textContent=index===session.length-1?"FINISH MISSION":"NEXT QUESTION";
+}
+function nextQuestion(){
+ if($("quiz").dataset.answered!=="yes")return;
+ if(index<session.length-1){index++;$("quiz").dataset.answered="no";showQuestion();return;}
+ const earned=correct*10+(correct===session.length?10:0);xp+=earned;localStorage.setItem("brainverse-xp",xp);$("xp").textContent=xp;$("level").textContent=Math.floor(xp/100)+1;
+ $("question").textContent="Mission complete!";$("answers").innerHTML="";$("feedback").textContent=correct+"/"+session.length+" correct · You earned "+earned+" XP. Keep exploring!";
+ $("nextQuestion").style.display="none";$("dailybar").style.width=Math.min(100,Math.max(35,((xp%100)/50)*100))+"%";$("dailytext").textContent="XP total: "+xp+" · Great progress!";
+}
+document.querySelectorAll(".world").forEach(b=>b.addEventListener("click",()=>{world=b.dataset.world;document.querySelectorAll(".world").forEach(x=>x.classList.toggle("active",x===b));renderMissions();$("quiz").classList.remove("show");}));
+$("nextQuestion").addEventListener("click",nextQuestion);
+$("reviewMistakes").addEventListener("click",()=>{
+ if(!mistakes.length){$("mistakeCount").textContent="Your garden is empty. Complete a mission first!";return;}
+ const m=mistakes[0];world=m.world;session=[{q:m.q,a:m.a,c:m.c,why:m.why}];index=0;correct=0;$("quiz").classList.add("show");$("quizEyebrow").textContent="Mistake Garden · Review";showQuestion();$("quiz").scrollIntoView({behavior:"smooth",block:"center"});
+ const old= $("nextQuestion");old.onclick=null;
+});
+saveMistakes();renderMissions();
