@@ -36,7 +36,18 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 <section class="side" style="margin-top:18px;display:block"><div class="eyebrow">Your Mistake Garden 🌱</div><h3>Turn mistakes into mastery</h3><p id="mistakeCount">No saved mistakes yet. Complete a mission to grow your garden.</p><button class="primary" id="reviewMistakes" style="margin:8px 0 0">REVIEW MISTAKES</button></section>
 
 
-<section class="profile-panel" id="accountPanel">
+
+<section class="profile-panel" id="cloudAccount">
+ <div class="eyebrow">Stage 7 · Secure account & cloud sync</div><h2 style="margin:8px 0">BRAINVERSE Cloud ☁️</h2>
+ <p style="color:var(--muted);font-size:12px;line-height:1.5">Create an account or sign in to sync progress across devices. Cloud sync activates after Supabase setup.</p>
+ <label for="cloudEmail" style="display:block;font-size:12px;font-weight:800;margin:14px 0 6px">EMAIL</label>
+ <input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#141d38;color:var(--text);font:inherit">
+ <label for="cloudPassword" style="display:block;font-size:12px;font-weight:800;margin:12px 0 6px">PASSWORD</label>
+ <input id="cloudPassword" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" style="width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#141d38;color:var(--text);font:inherit">
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="primary" id="cloudSignup" style="margin:0">CREATE ACCOUNT</button><button class="primary" id="cloudLogin" style="margin:0;background:var(--cyan)">SIGN IN</button><button class="primary" id="cloudLogout" style="margin:0;background:#ff8eb7">SIGN OUT</button></div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="cloudUpload" style="margin:0">SYNC TO CLOUD</button><button class="primary" id="cloudDownload" style="margin:0;background:var(--cyan)">RESTORE FROM CLOUD</button></div>
+ <p id="cloudStatus" role="status" style="font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0">Setup required: configure supabase-config.js and run supabase-schema.sql in the Supabase SQL Editor.</p>
+</section>\n<section class="profile-panel" id="accountPanel">
  <div class="eyebrow">Stage 6 · Player account foundation</div>
  <h2 style="margin:8px 0">Your learner profile 👤</h2>
  <p style="color:var(--muted);font-size:12px;line-height:1.5">Create a local player identity and protect your learning journey with a backup file.</p>
@@ -67,5 +78,5 @@ button{font:inherit;cursor:pointer}.app{max-width:1120px;margin:auto;padding:24p
 </section>
 \n<div class="footer">BRAINVERSE · LEARN • EXPLORE • LEVEL UP</div>
 </div>
-<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="account.js"></script>\n<script src="lesson-engine.js"></script>
+<script src="world-map.js"></script>\n<script src="rewards.js"></script>\n<script src="profile.js"></script>\n<script src="account.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="supabase-config.js"></script>\n<script src="cloud-auth.js"></script>\n<script src="lesson-engine.js"></script>
 </body></html>
