@@ -103,8 +103,12 @@ private val tabs = listOf(
 private fun BrainverseApp() {
     val context = LocalContext.current
     val progressPrefs = remember { context.getSharedPreferences("brainverse_learning_progress", android.content.Context.MODE_PRIVATE) }
-    var completedIds by remember { mutableStateOf(progressPrefs.getStringSet("completed_lessons", emptySet())?.toSet() ?: emptySet()) }
-    var totalXp by remember { mutableIntStateOf(progressPrefs.getInt("total_xp", 0)) }
+    var progress by remember { mutableStateOf(LearningProgress(
+        completedLessonIds = progressPrefs.getStringSet("completed_lessons", emptySet())?.toSet() ?: emptySet(),
+        totalXp = progressPrefs.getInt("total_xp", 0).coerceAtLeast(0)
+    )) }
+    val completedIds = progress.completedLessonIds
+    val totalXp = progress.totalXp
     var selectedCourse by remember { mutableStateOf<LearningCourse?>(null) }
     var selectedLessonIndex by remember { mutableIntStateOf(0) }
     var lessonOpen by remember { mutableStateOf(false) }
@@ -144,13 +148,12 @@ private fun BrainverseApp() {
                             onBack = { lessonOpen = false },
                             onComplete = {
                                 val lessonId = course.lessons[selectedLessonIndex].id
-                                if (!completedIds.contains(lessonId)) {
-                                    val updated = completedIds + lessonId
-                                    completedIds = updated
-                                    totalXp += 20
+                                val updatedProgress = progress.completeLesson(lessonId)
+                                if (updatedProgress != progress) {
+                                    progress = updatedProgress
                                     progressPrefs.edit()
-                                        .putStringSet("completed_lessons", updated)
-                                        .putInt("total_xp", totalXp)
+                                        .putStringSet("completed_lessons", updatedProgress.completedLessonIds)
+                                        .putInt("total_xp", updatedProgress.totalXp)
                                         .apply()
                                 }
                             }
