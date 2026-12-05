@@ -64,6 +64,42 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun firstLessonStartsStreakAtOne() {
+        val streak = ActivityStreak().recordActivity(20261205, 20261204)
+        assertEquals(20261205, streak.lastActiveDayKey)
+        assertEquals(1, streak.currentStreak)
+        assertEquals(1, streak.bestStreak)
+    }
+
+    @Test
+    fun multipleLessonsOnSameDayDoNotIncreaseStreak() {
+        val first = ActivityStreak().recordActivity(20261205, 20261204)
+        assertEquals(first, first.recordActivity(20261205, 20261204))
+    }
+
+    @Test
+    fun activityOnNextCalendarDayIncrementsStreak() {
+        val yesterday = ActivityStreak().recordActivity(20261204, 20261203)
+        val today = yesterday.recordActivity(20261205, 20261204)
+        assertEquals(2, today.currentStreak)
+        assertEquals(2, today.bestStreak)
+    }
+
+    @Test
+    fun missedDayRestartsCurrentStreakButKeepsBest() {
+        val previous = ActivityStreak(20261202, 4, 4)
+        val restarted = previous.recordActivity(20261205, 20261204)
+        assertEquals(1, restarted.currentStreak)
+        assertEquals(4, restarted.bestStreak)
+    }
+
+    @Test
+    fun clockMovingBackwardsDoesNotEraseStreak() {
+        val previous = ActivityStreak(20261205, 3, 3)
+        assertEquals(previous, previous.recordActivity(20261204, 20261203))
+    }
+
+    @Test
     fun blankLessonIdDoesNotChangeProgress() {
         val initial = LearningProgress()
         assertEquals(initial, initial.completeLesson("  "))

@@ -27,6 +27,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.
 - Local level progression: level 1 starts at 0 XP, each level requires 100 XP; Profile shows current-level progress and XP remaining.
+- Local learning streaks: a newly completed lesson records one active day, consecutive local calendar days extend the streak, missed days restart the current streak, and the best streak is retained. Home and Profile show current streak; Profile also shows best streak.
 - Completed lesson IDs and XP saved locally with SharedPreferences.
 - GitHub Actions workflow builds a debug APK, runs JVM tests, caches Gradle dependencies and publishes a release asset after a successful build.
 
@@ -34,7 +35,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Course catalogue is a small starter sample, not a complete school/college/professional curriculum.
 - Lesson content and quiz bank need expert review, more examples, diagrams, difficulty levels and much larger coverage.
 - Progress is local to one installation; there is no account, cloud sync, backup or cross-device sync.
-- No real streak calendar, mastery score, adaptive recommendations, spaced repetition or revision queue.
+- No streak calendar/history view, mastery score, adaptive recommendations, spaced repetition or revision queue.
 - Home world tiles still open the general learning hub rather than preselecting their matching world; learner personalization remains to be connected.
 - Code Studio, Arena and Profile are still foundation/placeholder experiences; no production editor, execution service, competitions or full learner passport yet.
 - No onboarding, learner age/grade/goal setup, accessibility audit, analytics/consent controls, crash reporting or settings screen.

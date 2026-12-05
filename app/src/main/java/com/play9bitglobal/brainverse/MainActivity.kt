@@ -61,6 +61,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import java.util.Calendar
 
 private val Night = Color(0xFF0B1220)
 private val Panel = Color(0xFF172338)
@@ -91,6 +92,15 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private fun localDayKeys(): Pair<Int, Int> {
+    val today = Calendar.getInstance()
+    val todayKey = today.get(Calendar.YEAR) * 1000 + today.get(Calendar.DAY_OF_YEAR)
+    val yesterday = today.clone() as Calendar
+    yesterday.add(Calendar.DAY_OF_YEAR, -1)
+    val yesterdayKey = yesterday.get(Calendar.YEAR) * 1000 + yesterday.get(Calendar.DAY_OF_YEAR)
+    return todayKey to yesterdayKey
+}
+
 private data class TabItem(val label: String, val icon: ImageVector)
 private val tabs = listOf(
     TabItem("Home", Icons.Filled.Home),
@@ -107,6 +117,11 @@ private fun BrainverseApp() {
     var progress by remember { mutableStateOf(LearningProgress(
         completedLessonIds = progressPrefs.getStringSet("completed_lessons", emptySet())?.toSet() ?: emptySet(),
         totalXp = progressPrefs.getInt("total_xp", 0).coerceAtLeast(0)
+    )) }
+    var activityStreak by remember { mutableStateOf(ActivityStreak(
+        lastActiveDayKey = progressPrefs.getInt("last_active_day_key", 0),
+        currentStreak = progressPrefs.getInt("current_streak", 0).coerceAtLeast(0),
+        bestStreak = progressPrefs.getInt("best_streak", 0).coerceAtLeast(0)
     )) }
     val completedIds = progress.completedLessonIds
     val totalXp = progress.totalXp
@@ -134,6 +149,7 @@ private fun BrainverseApp() {
                 0 -> HomeScreen(
                     totalXp = totalXp,
                     completedCount = completedIds.size,
+                    currentStreak = activityStreak.currentStreak,
                     onLearn = { selectedTab = 1 },
                     onCode = { selectedTab = 2 },
                     onArena = { selectedTab = 3 }
@@ -151,10 +167,16 @@ private fun BrainverseApp() {
                                 val lessonId = course.lessons[selectedLessonIndex].id
                                 val updatedProgress = progress.completeLesson(lessonId)
                                 if (updatedProgress != progress) {
+                                    val (todayKey, yesterdayKey) = localDayKeys()
+                                    val updatedStreak = activityStreak.recordActivity(todayKey, yesterdayKey)
                                     progress = updatedProgress
+                                    activityStreak = updatedStreak
                                     progressPrefs.edit()
                                         .putStringSet("completed_lessons", updatedProgress.completedLessonIds)
                                         .putInt("total_xp", updatedProgress.totalXp)
+                                        .putInt("last_active_day_key", updatedStreak.lastActiveDayKey)
+                                        .putInt("current_streak", updatedStreak.currentStreak)
+                                        .putInt("best_streak", updatedStreak.bestStreak)
                                         .apply()
                                 }
                             }
@@ -169,14 +191,19 @@ private fun BrainverseApp() {
                 }
                 2 -> CodeStudioScreen()
                 3 -> ArenaScreen()
-                else -> ProfileScreen(completedCount = completedIds.size, totalXp = totalXp)
+                else -> ProfileScreen(
+                    completedCount = completedIds.size,
+                    totalXp = totalXp,
+                    currentStreak = activityStreak.currentStreak,
+                    bestStreak = activityStreak.bestStreak
+                )
             }
         }
     }
 }
 
 @Composable
-private fun HomeScreen(totalXp: Int, completedCount: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
+private fun HomeScreen(totalXp: Int, completedCount: Int, currentStreak: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
@@ -228,6 +255,9 @@ private fun HomeScreen(totalXp: Int, completedCount: Int, onLearn: () -> Unit, o
                 StatCard("$totalXp XP", "Total XP", Modifier.weight(1f))
                 StatCard("Level ${totalXp / 100 + 1}", "Your level", Modifier.weight(1f))
             }
+        }
+        item {
+            StatCard("$currentStreak days", "Current learning streak", Modifier.fillMaxWidth())
         }
         item {
             SectionHeading("PICK UP A NEW SKILL", "Explore")
@@ -364,7 +394,7 @@ private fun ArenaScreen() {
 }
 
 @Composable
-private fun ProfileScreen(completedCount: Int, totalXp: Int) {
+private fun ProfileScreen(completedCount: Int, totalXp: Int, currentStreak: Int, bestStreak: Int) {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Your profile", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         Surface(shape = CircleShape, color = PanelSoft, modifier = Modifier.size(76.dp)) {
@@ -390,6 +420,13 @@ private fun ProfileScreen(completedCount: Int, totalXp: Int) {
                 )
                 Text("${learnerProgress.xpIntoCurrentLevel}/${LearningProgress.XP_PER_LEVEL} XP in this level · ${learnerProgress.xpRemainingForNextLevel} XP to next level", color = Muted, fontSize = 11.sp)
                 Text("Lessons completed: $completedCount\nProjects and assessed skills will be added in later stages.", color = Muted, fontSize = 12.sp, lineHeight = 19.sp)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    StatCard("$currentStreak days", "Current streak", Modifier.weight(1f))
+                    StatCard("$bestStreak days", "Best streak", Modifier.weight(1f))
+                }
+                if (currentStreak == 0) {
+                    Text("Complete a new lesson today to start your learning streak.", color = Muted, fontSize = 11.sp)
+                }
             }
         }
     }
