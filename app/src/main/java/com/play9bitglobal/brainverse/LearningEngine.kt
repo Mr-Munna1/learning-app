@@ -142,6 +142,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
  var questionIndex by remember(lesson.id){mutableIntStateOf(0)}
  var selected by remember(lesson.id){mutableIntStateOf(-1)}
  var finished by remember(lesson.id){mutableStateOf(false)}
+ var hadWrongAnswer by remember(lesson.id){mutableStateOf(false)}
  val question=lesson.questions[questionIndex];val correct=selected==question.answer
  LazyColumn(Modifier.fillMaxSize().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
   item{
@@ -153,13 +154,13 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   items(question.choices.size){index->
    val chosen=selected==index;val isAnswer=question.answer==index
    val bg=if(selected>=0&&isAnswer)Color(0xFF244B3D) else if(chosen)Color(0xFF59343B) else LP
-   Card(Modifier.fillMaxWidth().clickable(enabled=selected==-1){selected=index;onAnswer(index==question.answer)},colors=CardDefaults.cardColors(containerColor=bg),shape=RoundedCornerShape(14.dp)){Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){Text(listOf("A","B","C","D")[index],color=LT,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(question.choices[index],color=LW,fontSize=13.sp)}}
+   Card(Modifier.fillMaxWidth().clickable(enabled=selected==-1){selected=index;if(index!=question.answer)hadWrongAnswer=true},colors=CardDefaults.cardColors(containerColor=bg),shape=RoundedCornerShape(14.dp)){Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){Text(listOf("A","B","C","D")[index],color=LT,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(question.choices[index],color=LW,fontSize=13.sp)}}
   }
   item{
    if(selected>=0){Text((if(correct)"Correct! " else "Not quite. ")+question.explanation,color=if(correct)LL else Color(0xFFFFB4AB),fontSize=12.sp,lineHeight=18.sp)
     if(!correct)OutlinedButton(onClick={selected=-1}){Text("Try again")}
     else if(questionIndex<lesson.questions.lastIndex)Button(onClick={questionIndex++;selected=-1},colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)){Text("Next question")}
-    else{Button(onClick={if(!finished){finished=true;onComplete()}},enabled=!finished&&!isCompleted,colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)){Text(if(isCompleted)"Lesson already completed" else "Complete lesson · +20 XP")};if(finished||isCompleted)Text("Lesson mastered. Great work!",color=LL,fontWeight=FontWeight.Bold)}
+    else{Button(onClick={if(!finished){finished=true;onAnswer(!hadWrongAnswer);onComplete()}},enabled=!finished,colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)){Text(if(isCompleted)"Finish revision" else "Complete lesson · +20 XP")};if(finished||isCompleted)Text(if(isCompleted)"Revision session complete. Great work!" else "Lesson mastered. Great work!",color=LL,fontWeight=FontWeight.Bold)}
    }
    Spacer(Modifier.height(24.dp))
   }
