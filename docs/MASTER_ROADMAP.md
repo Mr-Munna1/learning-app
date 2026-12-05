@@ -32,12 +32,12 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Lesson content and quiz bank need expert review, more examples, diagrams, difficulty levels and much larger coverage.
 - Progress is local to one installation; there is no account, cloud sync, backup or cross-device sync.
 - No real streak calendar, mastery score, adaptive recommendations, spaced repetition or revision queue.
-- Home's six world tiles are currently visual entry points only; deep links and personalization remain to be connected.
+- Home world tiles open the learning hub; direct filtering to a specific world and personalization remain to be connected.
 - Code Studio, Arena and Profile are still foundation/placeholder experiences; no production editor, execution service, competitions or full learner passport yet.
 - No onboarding, learner age/grade/goal setup, accessibility audit, analytics/consent controls, crash reporting or settings screen.
-- No automated unit/UI tests or device compatibility matrix yet.
+- Automated JVM unit tests cover catalogue integrity, quiz answer bounds and exactly-once XP rules. Compose UI tests, device compatibility matrix and on-device restart verification are still pending.
 - Current APK workflow produces a debug/testing APK only; signing, Play release tracks, privacy disclosures and store readiness are later work.
-- Current build must be verified after the latest changes; a pushed commit is not proof of a successful build.
+- Latest code changes must be verified by the matching GitHub Actions run; a pushed commit is not proof of a successful build.
 
 ## Stage-by-stage delivery
 
@@ -47,9 +47,10 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 **Quality gate:** clean GitHub Actions build, unit-test task, debug APK artifact, install/launch smoke test.
 
 ### Stage 1 — Learning experience foundation
-**Build:** six worlds, reusable course/lesson/quiz models, lesson player, local completion and XP.  
+**Build:** six worlds, reusable course/lesson/quiz models, lesson player, immutable progress rules, local completion and XP.  
 **Experience:** learner can find a path, read a lesson, answer checks, retry and see saved progress.  
-**Quality gate:** every sample lesson has validated answer keys; progress survives force-close/reopen; no duplicate XP.
+**Automated checks:** catalogue integrity, unique IDs, valid quiz answer keys, exactly four choices, nonblank explanations, exactly-once XP awards and cumulative XP.  
+**Still required before Stage 1 sign-off:** install/launch and force-close/reopen verification on an Android device; verify saved progress survives restart and no duplicate XP is awarded through repeated navigation.
 
 ### Stage 2 — Complete learning platform
 **Build:** expanded subject catalogue; school grades and skill tracks; topic/lesson prerequisites; difficulty levels; examples, diagrams, glossary, notes, bookmarks, downloadable lesson packs; question bank; practice, timed tests and exam mode. Add robust answer scoring and review of incorrect answers.  
