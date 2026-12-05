@@ -41,6 +41,29 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun levelProgressAdvancesEveryHundredXp() {
+        val levelOne = LearningProgress(totalXp = 80)
+        assertEquals(1, levelOne.level)
+        assertEquals(80, levelOne.xpIntoCurrentLevel)
+        assertEquals(0.8f, levelOne.levelProgress, 0.0001f)
+        assertEquals(20, levelOne.xpRemainingForNextLevel)
+
+        val levelTwo = LearningProgress(totalXp = 100)
+        assertEquals(2, levelTwo.level)
+        assertEquals(0, levelTwo.xpIntoCurrentLevel)
+        assertEquals(0f, levelTwo.levelProgress, 0.0001f)
+        assertEquals(100, levelTwo.xpRemainingForNextLevel)
+    }
+
+    @Test
+    fun negativeStoredXpDoesNotProduceInvalidLevelProgress() {
+        val progress = LearningProgress(totalXp = -50)
+        assertEquals(1, progress.level)
+        assertEquals(0, progress.xpIntoCurrentLevel)
+        assertEquals(0f, progress.levelProgress, 0.0001f)
+    }
+
+    @Test
     fun blankLessonIdDoesNotChangeProgress() {
         val initial = LearningProgress()
         assertEquals(initial, initial.completeLesson("  "))
