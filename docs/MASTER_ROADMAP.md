@@ -20,8 +20,9 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 ### Implemented in the repository
 - Kotlin Android app shell and Jetpack Compose dark theme.
 - Five bottom tabs: Home, Learn, Code, Arena, Profile.
-- Six learning paths: Science, Geography, English, Maths, Programming Fundamentals and General Knowledge.
-- Three short lessons per path (18 lessons total), each with concept text, key takeaways and two multiple-choice checks.
+- Nine learning paths across six worlds: Science Foundations, Biology Foundations, Physics Foundations, Chemistry Foundations, Geography, English, Maths, Programming Fundamentals and General Knowledge.
+- Three short lessons per path (27 lessons total), each with concept text, key takeaways and two multiple-choice checks.
+- Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.
 - Completed lesson IDs and XP saved locally with SharedPreferences.
