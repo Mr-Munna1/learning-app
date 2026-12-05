@@ -26,6 +26,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.
+- Local level progression: level 1 starts at 0 XP, each level requires 100 XP; Profile shows current-level progress and XP remaining.
 - Completed lesson IDs and XP saved locally with SharedPreferences.
 - GitHub Actions workflow builds a debug APK, runs JVM tests, caches Gradle dependencies and publishes a release asset after a successful build.
 
