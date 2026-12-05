@@ -22,14 +22,8 @@ The Android application is in `app/` and is built with Kotlin and Jetpack Compos
 
 GitHub Actions builds a debug APK on every push to `main`. Debug builds are for testing, not Play Store distribution.
 
-## Development roadmap
-1. Foundation: app shell, navigation, theme, accessibility and CI.
-2. Learning engine: worlds, lessons, quizzes, mastery and revision.
-3. Code Studio: editor workspace, projects and safe execution integrations.
-4. AI learning companion: guided tutoring and explainable feedback.
-5. Interactive labs and visual playgrounds.
-6. Projects, career paths, portfolio and community.
-7. Security, privacy, performance and release readiness.
+## Master roadmap
+The full staged plan, current implementation audit, missing features, acceptance criteria and 9.5/10 quality gates are documented in [`docs/MASTER_ROADMAP.md`](docs/MASTER_ROADMAP.md).
 
 ## Status
 This repository has been reset for a clean rebuild. Features are added stage by stage; the README and roadmap do not imply that planned features are already implemented.
