@@ -35,6 +35,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -375,8 +376,20 @@ private fun ProfileScreen(completedCount: Int, totalXp: Int) {
         Text("Your learning journey, progress and achievements.", color = Muted, fontSize = 13.sp)
         Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val learnerProgress = LearningProgress(totalXp = totalXp)
                 Text("Learning passport", fontWeight = FontWeight.Bold)
-                Text("Lessons completed: $completedCount\nTotal XP: $totalXp\nCurrent level: ${totalXp / 100 + 1}\nProjects and assessed skills will be added in later stages.", color = Muted, fontSize = 12.sp, lineHeight = 19.sp)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("LEVEL ${learnerProgress.level}", color = Lime, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                    Text("$totalXp XP total", color = Teal, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                }
+                LinearProgressIndicator(
+                    progress = { learnerProgress.levelProgress },
+                    modifier = Modifier.fillMaxWidth().height(8.dp),
+                    color = Lime,
+                    trackColor = PanelSoft
+                )
+                Text("${learnerProgress.xpIntoCurrentLevel}/${LearningProgress.XP_PER_LEVEL} XP in this level · ${learnerProgress.xpRemainingForNextLevel} XP to next level", color = Muted, fontSize = 11.sp)
+                Text("Lessons completed: $completedCount\nProjects and assessed skills will be added in later stages.", color = Muted, fontSize = 12.sp, lineHeight = 19.sp)
             }
         }
     }
