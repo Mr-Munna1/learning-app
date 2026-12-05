@@ -205,8 +205,7 @@ private fun HomeScreen(onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> U
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text("YOUR NEXT CHAPTER STARTS HERE", color = Teal, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
-                        Text("Learn something.
-Build something.", color = White, fontSize = 29.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("Learn something.\nBuild something.", color = White, fontSize = 29.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
                         Text("One curious step can change your future.", color = Muted, fontSize = 13.sp)
                         Button(onClick = onLearn, colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) {
                             Text("Explore learning", fontWeight = FontWeight.Bold)
