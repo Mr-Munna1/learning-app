@@ -128,6 +128,7 @@ private fun BrainverseApp() {
             when (selectedTab) {
                 0 -> HomeScreen(
                     totalXp = totalXp,
+                    completedCount = completedIds.size,
                     onLearn = { selectedTab = 1 },
                     onCode = { selectedTab = 2 },
                     onArena = { selectedTab = 3 }
@@ -164,14 +165,14 @@ private fun BrainverseApp() {
                 }
                 2 -> CodeStudioScreen()
                 3 -> ArenaScreen()
-                else -> ProfileScreen()
+                else -> ProfileScreen(completedCount = completedIds.size, totalXp = totalXp)
             }
         }
     }
 }
 
 @Composable
-private fun HomeScreen(totalXp: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
+private fun HomeScreen(totalXp: Int, completedCount: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
@@ -191,7 +192,7 @@ private fun HomeScreen(totalXp: Int, onLearn: () -> Unit, onCode: () -> Unit, on
                     Text("BRAINVERSE", fontWeight = FontWeight.Black, letterSpacing = 1.5.sp)
                     Text("PLAY9BIT GLOBAL", color = Muted, fontSize = 10.sp, letterSpacing = 1.8.sp)
                 }
-                Icon(Icons.Filled.Search, contentDescription = "Search", tint = Muted, modifier = Modifier.size(25.dp))
+                Text("LEARN DAILY", color = Teal, fontSize = 9.sp, fontWeight = FontWeight.Bold)
             }
         }
         item {
@@ -219,9 +220,9 @@ private fun HomeScreen(totalXp: Int, onLearn: () -> Unit, onCode: () -> Unit, on
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatCard("0", "Day streak", Modifier.weight(1f))
+                StatCard(completedCount.toString(), "Lessons done", Modifier.weight(1f))
                 StatCard("$totalXp XP", "Total XP", Modifier.weight(1f))
-                StatCard("Level 1", "Your level", Modifier.weight(1f))
+                StatCard("Level ${totalXp / 100 + 1}", "Your level", Modifier.weight(1f))
             }
         }
         item {
@@ -235,7 +236,7 @@ private fun HomeScreen(totalXp: Int, onLearn: () -> Unit, onCode: () -> Unit, on
             SectionHeading("YOUR KNOWLEDGE UNIVERSE", "6 worlds")
         }
         items(worlds) { world ->
-            WorldRow(world)
+            WorldRow(world, onLearn)
         }
         item {
             Spacer(Modifier.height(8.dp))
@@ -284,11 +285,11 @@ private fun ActionCard(title: String, subtitle: String, icon: ImageVector, accen
 }
 
 @Composable
-private fun WorldRow(world: World) {
+private fun WorldRow(world: World, onClick: () -> Unit) {
     Card(
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = Panel),
-        modifier = Modifier.fillMaxWidth().clickable { }
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)
     ) {
         Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
@@ -336,7 +337,6 @@ private fun CodeStudioScreen() {
                 Icon(Icons.Filled.Code, tint = Teal, contentDescription = null, modifier = Modifier.size(30.dp))
                 Text("A professional coding workspace is coming in stages.", fontWeight = FontWeight.Bold, fontSize = 17.sp)
                 Text("The foundation will grow to include language courses, a multi-file editor, project workspace, terminal and safe execution engines.", color = Muted, fontSize = 12.sp)
-                OutlinedButton(onClick = {}, enabled = false) { Text("Workspace foundation") }
             }
         }
         Text("Planned language paths", color = White, fontWeight = FontWeight.Bold)
@@ -360,7 +360,7 @@ private fun ArenaScreen() {
 }
 
 @Composable
-private fun ProfileScreen() {
+private fun ProfileScreen(completedCount: Int, totalXp: Int) {
     Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Your profile", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         Surface(shape = CircleShape, color = PanelSoft, modifier = Modifier.size(76.dp)) {
@@ -369,11 +369,11 @@ private fun ProfileScreen() {
             }
         }
         Text("Learner", fontWeight = FontWeight.Bold, fontSize = 20.sp)
-        Text("Your learning journey starts here.", color = Muted, fontSize = 13.sp)
+        Text("Your learning journey, progress and achievements.", color = Muted, fontSize = 13.sp)
         Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Learning passport", fontWeight = FontWeight.Bold)
-                Text("Courses, projects, achievements and verified assessments will build your skill profile.", color = Muted, fontSize = 12.sp)
+                Text("Lessons completed: $completedCount\nTotal XP: $totalXp\nCurrent level: ${totalXp / 100 + 1}\nProjects and assessed skills will be added in later stages.", color = Muted, fontSize = 12.sp, lineHeight = 19.sp)
             }
         }
     }
