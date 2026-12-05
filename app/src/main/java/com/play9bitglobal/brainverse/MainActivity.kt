@@ -1,0 +1,342 @@
+package com.play9bitglobal.brainverse
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val Night = Color(0xFF0B1220)
+private val Panel = Color(0xFF172338)
+private val PanelSoft = Color(0xFF1D2C43)
+private val Lime = Color(0xFFA3E635)
+private val Teal = Color(0xFF38D6C5)
+private val Muted = Color(0xFFA5B4C7)
+private val White = Color(0xFFF4F7FB)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme(
+                colorScheme = darkColorScheme(
+                    primary = Lime,
+                    secondary = Teal,
+                    background = Night,
+                    surface = Panel,
+                    onPrimary = Night,
+                    onBackground = White,
+                    onSurface = White
+                )
+            ) {
+                BrainverseApp()
+            }
+        }
+    }
+}
+
+private data class TabItem(val label: String, val icon: ImageVector)
+private val tabs = listOf(
+    TabItem("Home", Icons.Filled.Home),
+    TabItem("Learn", Icons.Filled.MenuBook),
+    TabItem("Code", Icons.Filled.Code),
+    TabItem("Arena", Icons.Filled.EmojiEvents),
+    TabItem("Profile", Icons.Filled.Person)
+)
+
+@Composable
+private fun BrainverseApp() {
+    var selectedTab by remember { mutableIntStateOf(0) }
+    Scaffold(
+        containerColor = Night,
+        bottomBar = {
+            NavigationBar(containerColor = Panel, contentColor = White) {
+                tabs.forEachIndexed { index, tab ->
+                    NavigationBarItem(
+                        selected = selectedTab == index,
+                        onClick = { selectedTab = index },
+                        icon = { Icon(tab.icon, contentDescription = tab.label) },
+                        label = { Text(tab.label, fontSize = 10.sp) }
+                    )
+                }
+            }
+        }
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when (selectedTab) {
+                0 -> HomeScreen(
+                    onLearn = { selectedTab = 1 },
+                    onCode = { selectedTab = 2 },
+                    onArena = { selectedTab = 3 }
+                )
+                1 -> LearnScreen()
+                2 -> CodeStudioScreen()
+                3 -> ArenaScreen()
+                else -> ProfileScreen()
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+        item {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp))
+                        .background(Brush.linearGradient(listOf(Teal, Lime))),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Filled.AutoAwesome, contentDescription = null, tint = Night)
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("BRAINVERSE", fontWeight = FontWeight.Black, letterSpacing = 1.5.sp)
+                    Text("PLAY9BIT GLOBAL", color = Muted, fontSize = 10.sp, letterSpacing = 1.8.sp)
+                }
+                Icon(Icons.Filled.Search, contentDescription = "Search", tint = Muted, modifier = Modifier.size(25.dp))
+            }
+        }
+        item {
+            Card(
+                shape = RoundedCornerShape(28.dp),
+                colors = CardDefaults.cardColors(containerColor = PanelSoft)
+            ) {
+                Box(
+                    Modifier.fillMaxWidth()
+                        .background(Brush.linearGradient(listOf(Color(0xFF193B50), Color(0xFF24354B), Color(0xFF263B30))))
+                        .padding(22.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("YOUR NEXT CHAPTER STARTS HERE", color = Teal, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                        Text("Learn something.
+Build something.", color = White, fontSize = 29.sp, lineHeight = 34.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("One curious step can change your future.", color = Muted, fontSize = 13.sp)
+                        Button(onClick = onLearn, colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) {
+                            Text("Explore learning", fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.width(6.dp))
+                            Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                        }
+                    }
+                }
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatCard("0", "Day streak", Modifier.weight(1f))
+                StatCard("0 XP", "Total XP", Modifier.weight(1f))
+                StatCard("Level 1", "Your level", Modifier.weight(1f))
+            }
+        }
+        item {
+            SectionHeading("PICK UP A NEW SKILL", "Explore")
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ActionCard("Code Studio", "Write and build", Icons.Filled.Code, Teal, Modifier.weight(1f), onCode)
+                ActionCard("Brain Arena", "Challenge yourself", Icons.Filled.EmojiEvents, Lime, Modifier.weight(1f), onArena)
+            }
+        }
+        item {
+            SectionHeading("YOUR KNOWLEDGE UNIVERSE", "6 worlds")
+        }
+        items(worlds) { world ->
+            WorldRow(world)
+        }
+        item {
+            Spacer(Modifier.height(8.dp))
+            Text("Learn. Create. Compete. Become.", color = Muted, fontSize = 12.sp, modifier = Modifier.padding(bottom = 18.dp))
+        }
+    }
+}
+
+private data class World(val title: String, val subtitle: String, val symbol: String, val color: Color)
+private val worlds = listOf(
+    World("Language World", "Speak, read and write with confidence", "文", Teal),
+    World("Math Mountain", "Build logic from basics to advanced", "∑", Color(0xFFFBBF24)),
+    World("Science Station", "Explore life, matter, energy and space", "⚛", Color(0xFF60A5FA)),
+    World("Geography Globe", "Discover our planet and its people", "◎", Color(0xFF34D399)),
+    World("Code City", "Learn programming by creating projects", "</>", Lime),
+    World("Curious Galaxy", "History, inventions and general knowledge", "✦", Color(0xFFC4B5FD))
+)
+
+@Composable
+private fun SectionHeading(title: String, action: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = White, fontWeight = FontWeight.Bold, fontSize = 13.sp, letterSpacing = 0.6.sp)
+        Text(action, color = Teal, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun StatCard(value: String, label: String, modifier: Modifier = Modifier) {
+    Card(modifier, shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = Panel)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(value, color = Lime, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1)
+            Text(label, color = Muted, fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+private fun ActionCard(title: String, subtitle: String, icon: ImageVector, accent: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Card(modifier.clickable(onClick = onClick), shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Panel)) {
+        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(25.dp))
+            Text(title, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            Text(subtitle, color = Muted, fontSize = 10.sp)
+        }
+    }
+}
+
+@Composable
+private fun WorldRow(world: World) {
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = Panel),
+        modifier = Modifier.fillMaxWidth().clickable { }
+    ) {
+        Row(Modifier.padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(world.color.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(world.symbol, color = world.color, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(world.title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text(world.subtitle, color = Muted, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Icon(Icons.Filled.Explore, contentDescription = null, tint = Muted)
+        }
+    }
+}
+
+@Composable
+private fun LearnScreen() {
+    LazyColumn(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item {
+            Text("Explore the universe", fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Choose a world. Follow a path. Master a skill.", color = Muted, fontSize = 13.sp)
+        }
+        items(worlds) { world ->
+            Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
+                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text(world.title, color = world.color, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Text(world.subtitle, color = Muted, fontSize = 12.sp)
+                    Text("Structured courses • Practice • Progress tracking", color = White, fontSize = 11.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CodeStudioScreen() {
+    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Code Studio", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Your mobile-first space to learn programming and build real projects.", color = Muted, fontSize = 13.sp)
+        Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp)) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Filled.Code, tint = Teal, contentDescription = null, modifier = Modifier.size(30.dp))
+                Text("A professional coding workspace is coming in stages.", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Text("The foundation will grow to include language courses, a multi-file editor, project workspace, terminal and safe execution engines.", color = Muted, fontSize = 12.sp)
+                OutlinedButton(onClick = {}, enabled = false) { Text("Workspace foundation") }
+            }
+        }
+        Text("Planned language paths", color = White, fontWeight = FontWeight.Bold)
+        Text("Python  •  HTML  •  CSS  •  JavaScript  •  C  •  C++  •  Java  •  Kotlin  •  SQL  •  Dart  •  Go  •  Rust", color = Muted, fontSize = 13.sp, lineHeight = 21.sp)
+    }
+}
+
+@Composable
+private fun ArenaScreen() {
+    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("Brain Arena", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Practice fairly. Improve consistently. Celebrate progress.", color = Muted, fontSize = 13.sp)
+        Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp)) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Filled.EmojiEvents, tint = Lime, contentDescription = null, modifier = Modifier.size(30.dp))
+                Text("Daily Brain Challenge", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Text("Short challenges across science, maths, language and logic will live here.", color = Muted, fontSize = 12.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProfileScreen() {
+    Column(Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text("Your profile", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+        Surface(shape = CircleShape, color = PanelSoft, modifier = Modifier.size(76.dp)) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(Icons.Filled.Person, contentDescription = null, tint = Teal, modifier = Modifier.size(38.dp))
+            }
+        }
+        Text("Learner", fontWeight = FontWeight.Bold, fontSize = 20.sp)
+        Text("Your learning journey starts here.", color = Muted, fontSize = 13.sp)
+        Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(20.dp)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Learning passport", fontWeight = FontWeight.Bold)
+                Text("Courses, projects, achievements and verified assessments will build your skill profile.", color = Muted, fontSize = 12.sp)
+            }
+        }
+    }
+}
