@@ -1,0 +1,129 @@
+package com.play9bitglobal.brainverse
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val LP = Color(0xFF172338)
+private val LL = Color(0xFFA3E635)
+private val LT = Color(0xFF38D6C5)
+private val LM = Color(0xFFA5B4C7)
+private val LW = Color(0xFFF4F7FB)
+private val LN = Color(0xFF0B1220)
+
+data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
+data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>)
+data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
+private fun q(p:String,a:String,b:String,c:String,d:String,n:Int,e:String)=QuizItem(p,listOf(a,b,c,d),n,e)
+
+val learningCourses=listOf(
+LearningCourse("science","Science Station","Science Foundations","Beginner","Matter, energy and scientific thinking.",listOf(
+LessonUnit("sci-observe","Think like a scientist","8 min","Science uses observation, questions and fair tests to build explanations from evidence.",listOf("Observe carefully.","A hypothesis is testable.","Repeat experiments."),listOf(q("What begins an investigation?","Guessing","Observation and a question","Changing every variable","Ignoring results",1,"A clear investigation begins with observation and a question."),q("A hypothesis is…","A testable explanation","A final answer","A random fact","A tool",0,"A hypothesis is an explanation that can be tested."))),
+LessonUnit("sci-matter","Matter and its states","10 min","Matter has mass and occupies space. Solids, liquids and gases differ in particle arrangement and movement.",listOf("Solids keep shape and volume.","Liquids flow and keep volume.","Gases fill their container."),listOf(q("Which state has fixed shape and volume?","Solid","Liquid","Gas","All gases",0,"Solids keep a fixed shape and volume."),q("Water freezes into…","Steam","Ice","Oxygen","Salt",1,"Freezing changes liquid water into solid ice."))),
+LessonUnit("sci-energy","Energy around us","9 min","Energy can cause change, transfer between objects and transform from one form into another.",listOf("Energy is measured in joules.","Energy changes form.","Efficiency compares output and input."),listOf(q("SI unit of energy?","Watt","Newton","Joule","Pascal",2,"The joule is the SI unit of energy."),q("An electric fan mainly converts electrical energy into…","Motion","Nuclear energy","Chemical energy","Light only",0,"Its motor produces kinetic motion.")))
+)),
+LearningCourse("geography","Geography Globe","Our Planet Earth","Beginner","Continents, oceans, maps and India.",listOf(
+LessonUnit("geo-continents","Continents and oceans","8 min","Earth has seven commonly recognised continents and five major oceans.",listOf("Pacific is the largest ocean.","Africa contains the Sahara.","Antarctica is surrounded by the Southern Ocean."),listOf(q("Largest ocean?","Atlantic","Indian","Pacific","Arctic",2,"The Pacific is Earth's largest ocean."),q("The Sahara is in…","Africa","Europe","Australia","South America",0,"The Sahara stretches across northern Africa."))),
+LessonUnit("geo-maps","Maps and directions","9 min","Maps represent places with symbols, scale, direction and coordinates. A legend explains symbols.",listOf("A compass rose shows direction.","Scale compares map and real distance.","Latitude measures north-south position."),listOf(q("Opposite of east?","North","West","South","North-east",1,"West is opposite east."),q("Latitude lines run…","East to west","North to south","Randomly","Only at poles",0,"Latitude lines circle Earth east-west."))),
+LessonUnit("geo-india","India: states and capitals","10 min","India is a union of states and union territories. Capitals are important administrative centres.",listOf("India has 28 states and 8 union territories.","New Delhi is the national capital.","States have their own capitals."),listOf(q("Capital of Rajasthan?","Bhopal","Jaipur","Lucknow","Patna",1,"Jaipur is Rajasthan's capital."),q("Capital of Assam?","Dispur","Shillong","Agartala","Imphal",0,"Dispur is Assam's capital.")))
+)),
+LearningCourse("english","Language World","Everyday English","Beginner","Build vocabulary, grammar and confident sentences.",listOf(
+LessonUnit("eng-sentences","Build a clear sentence","7 min","A sentence expresses a complete thought. A simple English sentence usually places the subject before the verb.",listOf("Begin with a capital letter.","Use a clear subject and verb.","End statements with a full stop."),listOf(q("Choose the correct sentence.","running The child","The child is running.","Child the running is","Is running child the",1,"The subject comes before the verb phrase."),q("Which mark ends a statement?","Comma","Question mark","Full stop","Colon",2,"A full stop ends a statement."))),
+LessonUnit("eng-vocab","Grow your vocabulary","8 min","Learn words with meaning, context, pronunciation and an example sentence.",listOf("Use context clues.","Learn synonyms and antonyms.","Review words regularly."),listOf(q("A synonym of rapid is…","Slow","Fast","Quiet","Ancient",1,"Rapid means fast or quick."),q("An antonym of ancient is…","Old","Historic","Modern","Past",2,"Modern is an opposite of ancient."))),
+LessonUnit("eng-grammar","Nouns and verbs","9 min","Nouns name people, places, things or ideas. Verbs express actions, events or states.",listOf("Nouns name things.","Verbs show actions or states.","Sentence structure creates meaning."),listOf(q("Verb in 'Birds fly'?","Birds","Fly","The","None",1,"Fly is the action verb."),q("Which word is a noun?","Quickly","Beautiful","Teacher","Run",2,"Teacher names a person.")))
+)),
+LearningCourse("maths","Math Mountain","Maths Essentials","Beginner","Number sense, fractions and algebra foundations.",listOf(
+LessonUnit("math-place","Place value","8 min","A digit's position determines its value. In base ten, each place is ten times the place to its right.",listOf("Position changes digit value.","Ten ones make one ten.","Zero can hold a place."),listOf(q("Value of 7 in 572?","7","70","700","7000",0,"The 7 is in the ones place."),q("How many tens are in 340?","3","4","34","340",2,"340 contains 34 tens."))),
+LessonUnit("math-fractions","Understand fractions","10 min","A fraction represents part of a whole. The denominator counts equal parts; the numerator counts selected parts.",listOf("Denominator cannot be zero.","Equivalent fractions have equal value.","Common denominators help compare."),listOf(q("In 3/5, what does 5 represent?","Selected parts","Total equal parts","Whole number","Percentage",1,"The denominator tells how many equal parts make the whole."),q("Which equals 1/2?","2/3","2/4","3/5","1/3",1,"2/4 simplifies to 1/2."))),
+LessonUnit("math-algebra","First steps in algebra","10 min","Algebra uses symbols to represent unknown values. Equations state that two expressions are equal.",listOf("A variable represents a value.","Keep equations balanced.","Use inverse operations."),listOf(q("If x + 3 = 8, x equals…","3","5","8","11",1,"Subtract 3 from both sides: x = 5."),q("Which symbol often represents an unknown?","=","÷","x","%",2,"Letters such as x are common variables.")))
+)),
+LearningCourse("coding","Code City","Programming Fundamentals","Beginner","Understand algorithms, variables and conditional logic.",listOf(
+LessonUnit("code-algorithms","What is programming?","8 min","Programming is writing instructions a computer can execute. An algorithm is a finite sequence of steps to solve a problem.",listOf("Break problems into steps.","Algorithms should be clear and finite.","Programs turn logic into instructions."),listOf(q("What is an algorithm?","A screen","Step-by-step solution method","A keyboard","A storage device",1,"An algorithm is a sequence of steps to solve a problem."),q("First step in solving a coding problem?","Type randomly","Understand the problem","Ignore inputs","Skip testing",1,"Understand inputs and expected outputs first."))),
+LessonUnit("code-variables","Variables and data","9 min","A variable is a named place to hold data while a program runs. Languages support different data types.",listOf("Use meaningful names.","Values include numbers, text and booleans.","A variable's value can change."),listOf(q("A variable is used to…","Store a value","Charge a phone","Draw only","Delete programs",0,"Variables give names to values used by a program."),q("Which is a Boolean value?","42","Hello","true","3.14",2,"Boolean values represent true or false."))),
+LessonUnit("code-conditions","Decisions with conditions","10 min","Conditional statements choose instructions depending on whether a condition is true or false.",listOf("if checks a condition.","else gives an alternative path.","Comparisons produce true or false."),listOf(q("An if statement…","Repeats forever","Checks a condition","Deletes variables","Compiles a phone",1,"An if statement runs a block when its condition is true."),q("Common equality operator?","==","+","++","%",0,"Double equals commonly compares values for equality.")))
+)),
+LearningCourse("knowledge","Curious Galaxy","World Knowledge Starter","Beginner","Inventions, history and critical thinking.",listOf(
+LessonUnit("gk-inventions","Ideas that changed the world","8 min","Inventions solve problems by applying knowledge and creativity. Testing and iteration improve designs.",listOf("Inventions build on discoveries.","Innovation can improve daily life.","Prototypes test ideas."),listOf(q("An invention is…","A useful new creation","Weather","A border","A number only",0,"An invention is a new device, process or method."),q("Why test a prototype?","Avoid learning","Find problems and improve it","Skip users","Make it heavier",1,"Testing reveals weaknesses and guides improvement."))),
+LessonUnit("gk-history","How we study history","9 min","History studies the human past through documents, objects, buildings, images and oral accounts.",listOf("Primary sources come from the period.","Sources need context.","Compare evidence and perspectives."),listOf(q("Which is a primary source?","Modern summary","Diary written during the event","Fictional story","Recent textbook",1,"A contemporary diary is direct evidence from the period."),q("Why compare historical sources?","Remove context","Evaluate evidence and perspectives","Avoid questions","Guess dates",1,"Comparing sources helps evaluate reliability."))),
+LessonUnit("gk-critical","Think critically","8 min","Critical thinking means examining claims, checking evidence and considering alternatives before reaching a conclusion.",listOf("Separate facts from opinions.","Check sources and evidence.","Be ready to revise a conclusion."),listOf(q("How evaluate a claim?","Share immediately","Check reliable evidence","Trust headline only","Ignore source",1,"Evidence and source evaluation help assess claims."),q("A fact is…","A checkable statement","A preference","A guess","A feeling",0,"A fact can be checked against evidence.")))
+))
+)
+
+@Composable
+fun LearningHubScreen(completedIds:Set<String>,onOpenCourse:(LearningCourse)->Unit) {
+ var search by remember { mutableStateOf("") }
+ val visible=learningCourses.filter{it.title.contains(search,true)||it.world.contains(search,true)||it.description.contains(search,true)}
+ LazyColumn(Modifier.fillMaxSize().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+  item { Spacer(Modifier.height(8.dp));Text("Your learning universe",fontSize=26.sp,fontWeight=FontWeight.ExtraBold,color=LW);Text("Structured paths. Clear explanations. Real understanding.",color=LM,fontSize=12.sp);OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Search subjects and courses")});Text(visible.size.toString()+" learning paths",color=LT,fontSize=11.sp) }
+  items(visible,key={it.id}) { course ->
+   val done=course.lessons.count{completedIds.contains(it.id)}
+   Card(Modifier.fillMaxWidth().clickable{onOpenCourse(course)},shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=LP)) {
+    Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+     Row { Text(course.world.uppercase(),color=LT,fontSize=9.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Text(course.level,color=LM,fontSize=10.sp) }
+     Text(course.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold);Text(course.description,color=LM,fontSize=12.sp)
+     LinearProgressIndicator(progress={done.toFloat()/course.lessons.size},modifier=Modifier.fillMaxWidth(),color=LL,trackColor=Color(0xFF34445A))
+     Text(done.toString()+"/"+course.lessons.size+" lessons completed    Open path →",color=LL,fontSize=11.sp)
+    }
+   }
+  }
+  if(visible.isEmpty()) item{Text("No matching course. Try another search.",color=LM)}
+  item{Spacer(Modifier.height(16.dp))}
+ }
+}
+
+@Composable
+fun CourseDetailScreen(course:LearningCourse,completedIds:Set<String>,onBack:()->Unit,onOpenLesson:(Int)->Unit) {
+ val done=course.lessons.count{completedIds.contains(it.id)}
+ LazyColumn(Modifier.fillMaxSize().padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+  item { OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("All courses")};Text(course.world.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(course.title,color=LW,fontSize=27.sp,fontWeight=FontWeight.ExtraBold);Text(course.description,color=LM,fontSize=13.sp);Text(done.toString()+" of "+course.lessons.size+" lessons complete",color=LL,fontSize=12.sp);LinearProgressIndicator(progress={done.toFloat()/course.lessons.size},modifier=Modifier.fillMaxWidth(),color=LL) }
+  items(course.lessons.size){index->
+   val lesson=course.lessons[index];val complete=completedIds.contains(lesson.id)
+   Card(Modifier.fillMaxWidth().clickable{onOpenLesson(index)},colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(18.dp)){
+    Row(Modifier.padding(15.dp),verticalAlignment=Alignment.CenterVertically){Icon(if(complete)Icons.Filled.CheckCircle else Icons.Filled.MenuBook,null,tint=if(complete)LL else LT,modifier=Modifier.size(28.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text("LESSON "+(index+1)+" · "+lesson.duration,color=LT,fontSize=9.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontWeight=FontWeight.Bold,fontSize=14.sp);Text(if(complete)"Completed · Review anytime" else "Read, understand and practise",color=LM,fontSize=10.sp)}}
+   }
+  }
+ }
+}
+
+@Composable
+fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boolean,onBack:()->Unit,onComplete:()->Unit) {
+ var questionIndex by remember(lesson.id){mutableIntStateOf(0)}
+ var selected by remember(lesson.id){mutableIntStateOf(-1)}
+ var finished by remember(lesson.id){mutableStateOf(false)}
+ val question=lesson.questions[questionIndex];val correct=selected==question.answer
+ LazyColumn(Modifier.fillMaxSize().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+  item{
+   Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
+   Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}}
+   Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
+  }
+  items(question.choices.size){index->
+   val chosen=selected==index;val isAnswer=question.answer==index
+   val bg=if(selected>=0&&isAnswer)Color(0xFF244B3D) else if(chosen)Color(0xFF59343B) else LP
+   Card(Modifier.fillMaxWidth().clickable(enabled=selected==-1){selected=index},colors=CardDefaults.cardColors(containerColor=bg),shape=RoundedCornerShape(14.dp)){Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){Text(listOf("A","B","C","D")[index],color=LT,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(question.choices[index],color=LW,fontSize=13.sp)}}
+  }
+  item{
+   if(selected>=0){Text((if(correct)"Correct! " else "Not quite. ")+question.explanation,color=if(correct)LL else Color(0xFFFFB4AB),fontSize=12.sp,lineHeight=18.sp)
+    if(!correct)OutlinedButton(onClick={selected=-1}){Text("Try again")}
+    else if(questionIndex<lesson.questions.lastIndex)Button(onClick={questionIndex++;selected=-1},colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)){Text("Next question")}
+    else{Button(onClick={if(!finished){finished=true;onComplete()}},enabled=!finished&&!isCompleted,colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)){Text(if(isCompleted)"Lesson already completed" else "Complete lesson · +20 XP")};if(finished||isCompleted)Text("Lesson mastered. Great work!",color=LL,fontWeight=FontWeight.Bold)}
+   }
+   Spacer(Modifier.height(24.dp))
+  }
+ }
+}
