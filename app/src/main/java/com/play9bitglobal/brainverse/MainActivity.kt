@@ -127,6 +127,7 @@ private fun BrainverseApp() {
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (selectedTab) {
                 0 -> HomeScreen(
+                    totalXp = totalXp,
                     onLearn = { selectedTab = 1 },
                     onCode = { selectedTab = 2 },
                     onArena = { selectedTab = 3 }
@@ -170,7 +171,7 @@ private fun BrainverseApp() {
 }
 
 @Composable
-private fun HomeScreen(onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
+private fun HomeScreen(totalXp: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
