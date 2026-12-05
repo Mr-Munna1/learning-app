@@ -46,6 +46,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 
 private val Night = Color(0xFF0B1220)
 private val Panel = Color(0xFF172338)
@@ -99,6 +101,13 @@ private val tabs = listOf(
 
 @Composable
 private fun BrainverseApp() {
+    val context = LocalContext.current
+    val progressPrefs = remember { context.getSharedPreferences("brainverse_learning_progress", android.content.Context.MODE_PRIVATE) }
+    var completedIds by remember { mutableStateOf(progressPrefs.getStringSet("completed_lessons", emptySet())?.toSet() ?: emptySet()) }
+    var totalXp by remember { mutableIntStateOf(progressPrefs.getInt("total_xp", 0)) }
+    var selectedCourse by remember { mutableStateOf<LearningCourse?>(null) }
+    var selectedLessonIndex by remember { mutableIntStateOf(0) }
+    var lessonOpen by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableIntStateOf(0) }
     Scaffold(
         containerColor = Night,
@@ -122,7 +131,36 @@ private fun BrainverseApp() {
                     onCode = { selectedTab = 2 },
                     onArena = { selectedTab = 3 }
                 )
-                1 -> LearnScreen()
+                1 -> {
+                    val course = selectedCourse
+                    when {
+                        course == null -> LearningHubScreen(completedIds) { selectedCourse = it }
+                        lessonOpen -> LessonPlayerScreen(
+                            course = course,
+                            lesson = course.lessons[selectedLessonIndex],
+                            isCompleted = completedIds.contains(course.lessons[selectedLessonIndex].id),
+                            onBack = { lessonOpen = false },
+                            onComplete = {
+                                val lessonId = course.lessons[selectedLessonIndex].id
+                                if (!completedIds.contains(lessonId)) {
+                                    val updated = completedIds + lessonId
+                                    completedIds = updated
+                                    totalXp += 20
+                                    progressPrefs.edit()
+                                        .putStringSet("completed_lessons", updated)
+                                        .putInt("total_xp", totalXp)
+                                        .apply()
+                                }
+                            }
+                        )
+                        else -> CourseDetailScreen(
+                            course = course,
+                            completedIds = completedIds,
+                            onBack = { selectedCourse = null },
+                            onOpenLesson = { selectedLessonIndex = it; lessonOpen = true }
+                        )
+                    }
+                }
                 2 -> CodeStudioScreen()
                 3 -> ArenaScreen()
                 else -> ProfileScreen()
@@ -182,7 +220,7 @@ Build something.", color = White, fontSize = 29.sp, lineHeight = 34.sp, fontWeig
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 StatCard("0", "Day streak", Modifier.weight(1f))
-                StatCard("0 XP", "Total XP", Modifier.weight(1f))
+                StatCard("$totalXp XP", "Total XP", Modifier.weight(1f))
                 StatCard("Level 1", "Your level", Modifier.weight(1f))
             }
         }
