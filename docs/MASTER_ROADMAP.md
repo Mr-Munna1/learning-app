@@ -27,6 +27,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Second hands-on activity: a physics speed model with adjustable distance and time, live average-speed calculation and constant-speed assumption note.
 - Third hands-on activity: a fraction model with adjustable numerator and denominator, live shaded proportion and percentage feedback.
 - Fourth hands-on activity: a simplified interactive world-region map with five location missions, immediate feedback, score tracking and a replay option. It is explicitly not a navigational map.
+- Fifth hands-on activity: a temperature-controlled particle-state concept model for solids, liquids and gases, with clear assumptions and material/pressure caveat.
 - Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.

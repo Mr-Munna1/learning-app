@@ -147,6 +147,13 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun matterLessonIncludesInteractiveParticleStateLab() {
+        val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "sci-matter" }
+        assertEquals(LearningActivityType.PARTICLE_STATE_SIMULATION, lesson.activity?.type)
+        assertTrue(lesson.activity?.instruction?.contains("particles") == true)
+    }
+
+    @Test
     fun geographyLessonIncludesInteractiveWorldMapExplorer() {
         val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "geo-continents" }
         assertEquals(LearningActivityType.WORLD_MAP_EXPLORER, lesson.activity?.type)

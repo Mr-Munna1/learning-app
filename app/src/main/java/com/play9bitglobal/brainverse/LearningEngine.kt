@@ -27,7 +27,7 @@ private val LW = Color(0xFFF4F7FB)
 private val LN = Color(0xFF0B1220)
 
 data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
-enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION, FRACTION_MODEL, WORLD_MAP_EXPLORER }
+enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION, FRACTION_MODEL, WORLD_MAP_EXPLORER, PARTICLE_STATE_SIMULATION }
 data class LessonActivity(val type:LearningActivityType,val title:String,val instruction:String)
 data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>,val activity:LessonActivity?=null)
 data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
@@ -36,7 +36,7 @@ private fun q(p:String,a:String,b:String,c:String,d:String,n:Int,e:String)=QuizI
 val learningCourses=listOf(
 LearningCourse("science","Science Station","Science Foundations","Beginner","Matter, energy and scientific thinking.",listOf(
 LessonUnit("sci-observe","Think like a scientist","8 min","Science uses observation, questions and fair tests to build explanations from evidence.",listOf("Observe carefully.","A hypothesis is testable.","Repeat experiments."),listOf(q("What begins an investigation?","Guessing","Observation and a question","Changing every variable","Ignoring results",1,"A clear investigation begins with observation and a question."),q("A hypothesis is…","A testable explanation","A final answer","A random fact","A tool",0,"A hypothesis is an explanation that can be tested."))),
-LessonUnit("sci-matter","Matter and its states","10 min","Matter has mass and occupies space. Solids, liquids and gases differ in particle arrangement and movement.",listOf("Solids keep shape and volume.","Liquids flow and keep volume.","Gases fill their container."),listOf(q("Which state has fixed shape and volume?","Solid","Liquid","Gas","All gases",0,"Solids keep a fixed shape and volume."),q("Water freezes into…","Steam","Ice","Oxygen","Salt",1,"Freezing changes liquid water into solid ice."))),
+LessonUnit("sci-matter","Matter and its states","10 min","Matter has mass and occupies space. Solids, liquids and gases differ in particle arrangement and movement.",listOf("Solids keep shape and volume.","Liquids flow and keep volume.","Gases fill their container."),listOf(q("Which state has fixed shape and volume?","Solid","Liquid","Gas","All gases",0,"Solids keep a fixed shape and volume."),q("Water freezes into…","Steam","Ice","Oxygen","Salt",1,"Freezing changes liquid water into solid ice.")),activity=LessonActivity(LearningActivityType.PARTICLE_STATE_SIMULATION,"Particle state experiment","Adjust the temperature model and observe how particles are arranged and move in solids, liquids and gases. This is a simplified concept model, not a real-time molecular simulation.")),
 LessonUnit("sci-energy","Energy around us","9 min","Energy can cause change, transfer between objects and transform from one form into another.",listOf("Energy is measured in joules.","Energy changes form.","Efficiency compares output and input."),listOf(q("SI unit of energy?","Watt","Newton","Joule","Pascal",2,"The joule is the SI unit of energy."),q("An electric fan mainly converts electrical energy into…","Motion","Nuclear energy","Chemical energy","Light only",0,"Its motor produces kinetic motion.")))
 )),
 LearningCourse("geography","Geography Globe","Our Planet Earth","Beginner","Continents, oceans, maps and India.",listOf(
@@ -242,6 +242,44 @@ private fun WorldMapExplorerCard(activity: LessonActivity) {
 }
 
 @Composable
+private fun ParticleStateLabCard(activity: LessonActivity) {
+ var temperature by remember { mutableFloatStateOf(50f) }
+ val state = when { temperature < 30f -> "SOLID"; temperature < 70f -> "LIQUID"; else -> "GAS" }
+ val description = when(state) { "SOLID" -> "Particles stay close together and vibrate around fixed positions. A solid keeps its shape."; "LIQUID" -> "Particles stay close but can move past one another. A liquid flows and takes its container's shape."; else -> "Particles are far apart and move freely in this model. A gas spreads to fill its container." }
+ Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173B38)),shape=RoundedCornerShape(20.dp)) {
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text("SCIENCE VIRTUAL LAB · PARTICLE MODEL",color=Color(0xFF75E6D2),fontSize=10.sp,fontWeight=FontWeight.Bold)
+   Text(activity.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+   Text(activity.instruction,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+   Surface(shape=RoundedCornerShape(16.dp),color=Color(0xFF24564B)) {
+    Column(Modifier.fillMaxWidth().padding(14.dp),horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+     Text(state,color=Color(0xFFB9F27C),fontSize=22.sp,fontWeight=FontWeight.ExtraBold)
+     Text("Conceptual particle arrangement",color=LW,fontSize=10.sp)
+     repeat(3) { row ->
+      Row(horizontalArrangement=Arrangement.spacedBy(if(state=="GAS") 18.dp else if(state=="LIQUID") 9.dp else 5.dp)) {
+       repeat(6) { col ->
+        val offsetX=if(state=="GAS" && (row+col)%2==0) 5.dp else if(state=="LIQUID" && row==1) 2.dp else 0.dp
+        Surface(modifier=Modifier.size(13.dp).offset(x=offsetX),shape=RoundedCornerShape(50),color=if(state=="SOLID") Color(0xFFB9F27C) else if(state=="LIQUID") Color(0xFF62D9CB) else Color(0xFFFFD166)) {}
+       }
+      }
+     }
+     Text(description,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+    }
+   }
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Temperature setting",color=LW,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+    Text("${temperature.toInt()} / 100",color=Color(0xFFB9F27C),fontSize=12.sp,fontWeight=FontWeight.Bold)
+   }
+   Slider(value=temperature,onValueChange={temperature=it},valueRange=0f..100f)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Cold",color=LM,fontSize=10.sp); Text("Warm",color=LM,fontSize=10.sp); Text("Hot",color=LM,fontSize=10.sp)
+   }
+   Text("Model note: real substances change state at different temperatures depending on pressure and material. The slider shows the general particle idea only.",color=Color(0xFFB7D1C9),fontSize=10.sp,lineHeight=15.sp)
+  }
+ }
+}
+
+@Composable
 private fun MotionSpeedLabCard(activity: LessonActivity) {
  var distance by remember { mutableFloatStateOf(100f) }
  var time by remember { mutableFloatStateOf(10f) }
@@ -326,7 +364,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   item{
    Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
    Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
-   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity);LearningActivityType.FRACTION_MODEL->FractionModelLabCard(activity);LearningActivityType.WORLD_MAP_EXPLORER->WorldMapExplorerCard(activity)}}
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity);LearningActivityType.FRACTION_MODEL->FractionModelLabCard(activity);LearningActivityType.WORLD_MAP_EXPLORER->WorldMapExplorerCard(activity);LearningActivityType.PARTICLE_STATE_SIMULATION->ParticleStateLabCard(activity)}}
    Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
   }
   items(question.choices.size){index->
