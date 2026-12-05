@@ -23,6 +23,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Learning Hub search plus selectable world filters, with live counts for matching paths and lessons.
 - Nine learning paths across six worlds: Science Foundations, Biology Foundations, Physics Foundations, Chemistry Foundations, Geography, English, Maths, Programming Fundamentals and General Knowledge.
 - Three short lessons per path (27 lessons total), each with concept text, key takeaways and two multiple-choice checks.
+- First hands-on lesson activity: an interactive photosynthesis model with adjustable sunlight and water, a live limiting-factor indicator and an explicit simulation disclaimer.
 - Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.
@@ -58,7 +59,12 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 **Still required before Stage 1 sign-off:** install/launch and force-close/reopen verification on an Android device; verify saved progress survives restart and no duplicate XP is awarded through repeated navigation.
 
 ### Stage 2 — Complete learning platform
-**Build:** expanded subject catalogue; school grades and skill tracks; topic/lesson prerequisites; difficulty levels; examples, diagrams, glossary, notes, bookmarks, downloadable lesson packs; question bank; practice, timed tests and exam mode. Add robust answer scoring and review of incorrect answers.  
+**Build:** interactive lesson activities and virtual experiments (starting with the photosynthesis model), expanded subject catalogue; school grades and skill tracks; topic/lesson prerequisites; difficulty levels; examples, diagrams, glossary, notes, bookmarks, downloadable lesson packs; question bank; practice, timed tests and exam mode. Add robust answer scoring and review of incorrect answers.  
+**Experience:** learners change variables, observe outcomes, explain what happened and then apply the idea in practice.  
+**Quality gate:** every simulation has scientifically reviewed rules, clear assumptions and tests for its state transitions; curriculum coverage matrix, content review checklist, offline tests, accessibility and navigation tests.
+
+<!-- Original Stage 2 details retained in the stage definition below for scope tracking -->
+**Build (remaining catalogue and study tools):** expanded subject catalogue; school grades and skill tracks; topic/lesson prerequisites; difficulty levels; examples, diagrams, glossary, notes, bookmarks, downloadable lesson packs; question bank; practice, timed tests and exam mode. Add robust answer scoring and review of incorrect answers.  
 **Experience:** learner can choose age/grade/goal, follow a curriculum map, resume where they left off, revise weak topics and study offline.  
 **Quality gate:** curriculum coverage matrix, content review checklist, offline tests, accessibility and navigation tests.
 

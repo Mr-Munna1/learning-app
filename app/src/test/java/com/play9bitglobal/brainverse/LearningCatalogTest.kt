@@ -147,6 +147,13 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun photosynthesisLessonIncludesHandsOnSimulation() {
+        val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "bio-photosynthesis" }
+        assertEquals(LearningActivityType.PHOTOSYNTHESIS_SIMULATION, lesson.activity?.type)
+        assertTrue(lesson.activity?.instruction?.isNotBlank() == true)
+    }
+
+    @Test
     fun blankLessonIdDoesNotChangeProgress() {
         val initial = LearningProgress()
         assertEquals(initial, initial.completeLesson("  "))

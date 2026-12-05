@@ -27,7 +27,9 @@ private val LW = Color(0xFFF4F7FB)
 private val LN = Color(0xFF0B1220)
 
 data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
-data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>)
+enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION }
+data class LessonActivity(val type:LearningActivityType,val title:String,val instruction:String)
+data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>,val activity:LessonActivity?=null)
 data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
 private fun q(p:String,a:String,b:String,c:String,d:String,n:Int,e:String)=QuizItem(p,listOf(a,b,c,d),n,e)
 
@@ -64,7 +66,7 @@ LessonUnit("gk-critical","Think critically","8 min","Critical thinking means exa
 )),
 LearningCourse("biology","Science Station","Biology Foundations","Beginner","Cells, living systems and ecosystems.",listOf(
 LessonUnit("bio-cells","The building blocks of life","8 min","Cells are the basic structural and functional units of living organisms. Some organisms consist of one cell; others contain many specialised cells.",listOf("Cells carry out life processes.","The cell membrane controls exchange.","The nucleus stores genetic information in many cells."),listOf(q("What is the basic unit of life?","Organ","Cell","Tissue","Organ system",1,"Cells are the basic structural and functional units of life."),q("Which structure controls what enters and leaves a cell?","Cell membrane","Ribosome","Chloroplast","Vacuole",0,"The cell membrane regulates movement into and out of the cell."))),
-LessonUnit("bio-photosynthesis","How plants make food","9 min","Photosynthesis uses light energy to convert carbon dioxide and water into glucose, releasing oxygen. Chlorophyll helps capture light.",listOf("Photosynthesis occurs in chloroplasts.","Light provides the energy.","Carbon dioxide and water are reactants."),listOf(q("Which gas is used in photosynthesis?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants use carbon dioxide along with water during photosynthesis."),q("Which pigment absorbs light?","Haemoglobin","Chlorophyll","Melanin","Keratin",1,"Chlorophyll absorbs light energy for photosynthesis."))),
+LessonUnit("bio-photosynthesis","How plants make food","9 min","Photosynthesis uses light energy to convert carbon dioxide and water into glucose, releasing oxygen. Chlorophyll helps capture light.",listOf("Photosynthesis occurs in chloroplasts.","Light provides the energy.","Carbon dioxide and water are reactants."),listOf(q("Which gas is used in photosynthesis?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants use carbon dioxide along with water during photosynthesis."),q("Which pigment absorbs light?","Haemoglobin","Chlorophyll","Melanin","Keratin",1,"Chlorophyll absorbs light energy for photosynthesis.")),activity=LessonActivity(LearningActivityType.PHOTOSYNTHESIS_SIMULATION,"Build a photosynthesis experiment","Adjust light and water. The simulation shows which factor limits the plant model.")),
 LessonUnit("bio-ecosystems","Food chains and ecosystems","9 min","An ecosystem includes living organisms and their physical environment. Food chains show how energy passes between organisms.",listOf("Producers make their own food.","Consumers obtain energy by eating organisms.","Decomposers recycle nutrients."),listOf(q("Which organism is usually a producer?","Grass","Tiger","Mushroom","Eagle",0,"Green plants make food using photosynthesis and are producers."),q("What do decomposers do?","Create sunlight","Recycle nutrients","Stop all energy flow","Make rocks",1,"Decomposers break down dead material and return nutrients to ecosystems.")))
 )),
 LearningCourse("physics","Science Station","Physics Foundations","Beginner","Motion, forces and energy in everyday life.",listOf(
@@ -138,6 +140,47 @@ fun CourseDetailScreen(course:LearningCourse,completedIds:Set<String>,onBack:()-
 }
 
 @Composable
+private fun PhotosynthesisLabCard(activity: LessonActivity) {
+ var light by remember { mutableFloatStateOf(65f) }
+ var water by remember { mutableFloatStateOf(65f) }
+ val production = minOf(light, water)
+ val limiting = when {
+  light < water -> "Light is the limiting factor"
+  water < light -> "Water is the limiting factor"
+  else -> "Light and water are balanced"
+ }
+ Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173B38)),shape=RoundedCornerShape(20.dp)) {
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text("VIRTUAL LAB · TRY IT YOURSELF",color=Color(0xFF75E6D2),fontSize=10.sp,fontWeight=FontWeight.Bold)
+   Text(activity.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+   Text(activity.instruction,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+   Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.Center) {
+    Surface(shape=RoundedCornerShape(18.dp),color=Color(0xFF24564B)) {
+     Column(Modifier.padding(horizontal=28.dp,vertical=12.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+      Text(if(production>=70f)"🌿" else if(production>=35f)"🌱" else "🥀",fontSize=42.sp)
+      Text("Plant model",color=LW,fontSize=11.sp,fontWeight=FontWeight.Bold)
+     }
+    }
+   }
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Sunlight",color=LW,fontWeight=FontWeight.SemiBold,fontSize=12.sp)
+    Text("${light.toInt()}%",color=Color(0xFFB9F27C),fontWeight=FontWeight.Bold,fontSize=12.sp)
+   }
+   Slider(value=light,onValueChange={light=it},valueRange=0f..100f)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Water",color=LW,fontWeight=FontWeight.SemiBold,fontSize=12.sp)
+    Text("${water.toInt()}%",color=Color(0xFFB9F27C),fontWeight=FontWeight.Bold,fontSize=12.sp)
+   }
+   Slider(value=water,onValueChange={water=it},valueRange=0f..100f)
+   Text("Model photosynthesis activity",color=Color(0xFFD0E8E2),fontSize=11.sp)
+   LinearProgressIndicator(progress={production/100f},modifier=Modifier.fillMaxWidth().height(8.dp),color=Color(0xFFB9F27C),trackColor=Color(0xFF315C52))
+   Text("${production.toInt()}% · $limiting",color=LW,fontWeight=FontWeight.Bold,fontSize=12.sp)
+   Text("Learning model only: real photosynthesis also depends on carbon dioxide, temperature and other conditions.",color=Color(0xFFB7D1C9),fontSize=10.sp,lineHeight=15.sp)
+  }
+ }
+}
+
+@Composable
 fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boolean,onBack:()->Unit,onAnswer:(Boolean)->Unit,onComplete:()->Unit) {
  var questionIndex by remember(lesson.id){mutableIntStateOf(0)}
  var selected by remember(lesson.id){mutableIntStateOf(-1)}
@@ -148,7 +191,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   item{
    Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
    Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
-   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}}
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity)}}
    Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
   }
   items(question.choices.size){index->
