@@ -27,7 +27,7 @@ private val LW = Color(0xFFF4F7FB)
 private val LN = Color(0xFF0B1220)
 
 data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
-enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION, FRACTION_MODEL }
+enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION, FRACTION_MODEL, WORLD_MAP_EXPLORER }
 data class LessonActivity(val type:LearningActivityType,val title:String,val instruction:String)
 data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>,val activity:LessonActivity?=null)
 data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
@@ -40,7 +40,7 @@ LessonUnit("sci-matter","Matter and its states","10 min","Matter has mass and oc
 LessonUnit("sci-energy","Energy around us","9 min","Energy can cause change, transfer between objects and transform from one form into another.",listOf("Energy is measured in joules.","Energy changes form.","Efficiency compares output and input."),listOf(q("SI unit of energy?","Watt","Newton","Joule","Pascal",2,"The joule is the SI unit of energy."),q("An electric fan mainly converts electrical energy into…","Motion","Nuclear energy","Chemical energy","Light only",0,"Its motor produces kinetic motion.")))
 )),
 LearningCourse("geography","Geography Globe","Our Planet Earth","Beginner","Continents, oceans, maps and India.",listOf(
-LessonUnit("geo-continents","Continents and oceans","8 min","Earth has seven commonly recognised continents and five major oceans.",listOf("Pacific is the largest ocean.","Africa contains the Sahara.","Antarctica is surrounded by the Southern Ocean."),listOf(q("Largest ocean?","Atlantic","Indian","Pacific","Arctic",2,"The Pacific is Earth's largest ocean."),q("The Sahara is in…","Africa","Europe","Australia","South America",0,"The Sahara stretches across northern Africa."))),
+LessonUnit("geo-continents","Continents and oceans","8 min","Earth has seven commonly recognised continents and five major oceans.",listOf("Pacific is the largest ocean.","Africa contains the Sahara.","Antarctica is surrounded by the Southern Ocean."),listOf(q("Largest ocean?","Atlantic","Indian","Pacific","Arctic",2,"The Pacific is Earth's largest ocean."),q("The Sahara is in…","Africa","Europe","Australia","South America",0,"The Sahara stretches across northern Africa.")),activity=LessonActivity(LearningActivityType.WORLD_MAP_EXPLORER,"World map explorer","Tap a continent or ocean to complete five location missions. Use the simplified map to practise recognising major world regions.")),
 LessonUnit("geo-maps","Maps and directions","9 min","Maps represent places with symbols, scale, direction and coordinates. A legend explains symbols.",listOf("A compass rose shows direction.","Scale compares map and real distance.","Latitude measures north-south position."),listOf(q("Opposite of east?","North","West","South","North-east",1,"West is opposite east."),q("Latitude lines run…","East to west","North to south","Randomly","Only at poles",0,"Latitude lines circle Earth east-west."))),
 LessonUnit("geo-india","India: states and capitals","10 min","India is a union of states and union territories. Capitals are important administrative centres.",listOf("India has 28 states and 8 union territories.","New Delhi is the national capital.","States have their own capitals."),listOf(q("Capital of Rajasthan?","Bhopal","Jaipur","Lucknow","Patna",1,"Jaipur is Rajasthan's capital."),q("Capital of Assam?","Dispur","Shillong","Agartala","Imphal",0,"Dispur is Assam's capital.")))
 )),
@@ -175,6 +175,74 @@ private fun FractionModelLabCard(activity: LessonActivity) {
 }
 
 @Composable
+private fun WorldMapExplorerCard(activity: LessonActivity) {
+ val missions = listOf(
+  "Find the continent that contains the Sahara Desert." to "Africa",
+  "Find the world's largest ocean." to "Pacific Ocean",
+  "Find the continent south of Europe, across the Mediterranean Sea." to "Africa",
+  "Find the coldest continent." to "Antarctica",
+  "Find the ocean between Africa, Asia and Australia." to "Indian Ocean"
+ )
+ val rows = listOf(
+  listOf("North America","Atlantic Ocean","Europe","Asia"),
+  listOf("South America","Africa","Indian Ocean","Pacific Ocean"),
+  listOf("Antarctica","Southern Ocean","Oceania")
+ )
+ var missionIndex by remember { mutableIntStateOf(0) }
+ var score by remember { mutableIntStateOf(0) }
+ var feedback by remember { mutableStateOf("Choose the correct region on the map.") }
+ var answered by remember { mutableStateOf(false) }
+ val complete = missionIndex >= missions.size
+ Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173B38)),shape=RoundedCornerShape(20.dp)) {
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text("GEOGRAPHY FIELD MISSION",color=Color(0xFF75E6D2),fontSize=10.sp,fontWeight=FontWeight.Bold)
+   Text(activity.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+   Text(activity.instruction,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text(if(complete) "MISSION COMPLETE" else "MISSION ${missionIndex+1} / ${missions.size}",color=LT,fontSize=11.sp,fontWeight=FontWeight.Bold)
+    Text("Score: $score / ${missions.size}",color=LL,fontSize=11.sp,fontWeight=FontWeight.Bold)
+   }
+   LinearProgressIndicator(progress={missionIndex.toFloat()/missions.size},modifier=Modifier.fillMaxWidth(),color=LL,trackColor=Color(0xFF315C52))
+   Surface(shape=RoundedCornerShape(14.dp),color=Color(0xFF24564B)) {
+    Column(Modifier.fillMaxWidth().padding(14.dp)) {
+     Text(if(complete) "Explorer badge earned!" else missions[missionIndex].first,color=LW,fontSize=15.sp,fontWeight=FontWeight.Bold,lineHeight=21.sp)
+     if(complete) Text("You completed all five map missions. Keep exploring and revisit this lab to improve your score.",color=Color(0xFFD0E8E2),fontSize=12.sp)
+    }
+   }
+   Text("SIMPLIFIED WORLD REGION MAP · NOT TO SCALE",color=Color(0xFFB7D1C9),fontSize=9.sp,fontWeight=FontWeight.Bold)
+   rows.forEach { row ->
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(5.dp)) {
+     row.forEach { region ->
+      val isCorrect=complete || (answered && region==missions[missionIndex.coerceAtMost(missions.lastIndex)].second)
+      Button(onClick={
+       if(!complete && !answered) {
+        if(region==missions[missionIndex].second) { score++;feedback="Correct! $region is the right region." }
+        else feedback="Not quite. Try another region on the map."
+        answered=true
+       }
+      },modifier=Modifier.weight(1f).heightIn(min=54.dp),enabled=!complete && !answered,
+       shape=RoundedCornerShape(10.dp),contentPadding=PaddingValues(horizontal=4.dp,vertical=7.dp),
+       colors=ButtonDefaults.buttonColors(containerColor=if(isCorrect) Color(0xFF286348) else Color(0xFF29445A),disabledContainerColor=if(isCorrect) Color(0xFF286348) else Color(0xFF29445A))) {
+       Text(region,color=LW,fontSize=10.sp,lineHeight=13.sp,textAlign=androidx.compose.ui.text.style.TextAlign.Center)
+      }
+     }
+    }
+   }
+   Text(feedback,color=if(answered && !complete && feedback.startsWith("Correct")) Color(0xFFB9F27C) else LW,fontSize=12.sp,lineHeight=18.sp)
+   if(answered && !complete) {
+    Button(onClick={missionIndex++;answered=false;feedback="Choose the correct region on the map."},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)) {
+     Text(if(missionIndex+1>=missions.size) "Finish explorer mission" else "Next map mission")
+    }
+   }
+   if(complete) {
+    Button(onClick={missionIndex=0;score=0;answered=false;feedback="Choose the correct region on the map."},modifier=Modifier.fillMaxWidth(),colors=ButtonDefaults.buttonColors(containerColor=LL,contentColor=LN)) { Text("Explore again") }
+   }
+   Text("Learning note: this is a simplified region layout for practice, not a precise navigational or political map.",color=Color(0xFFB7D1C9),fontSize=10.sp,lineHeight=15.sp)
+  }
+ }
+}
+
+@Composable
 private fun MotionSpeedLabCard(activity: LessonActivity) {
  var distance by remember { mutableFloatStateOf(100f) }
  var time by remember { mutableFloatStateOf(10f) }
@@ -259,7 +327,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   item{
    Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
    Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
-   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity);LearningActivityType.FRACTION_MODEL->FractionModelLabCard(activity)}}
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity);LearningActivityType.FRACTION_MODEL->FractionModelLabCard(activity);LearningActivityType.WORLD_MAP_EXPLORER->WorldMapExplorerCard(activity)}}
    Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
   }
   items(question.choices.size){index->

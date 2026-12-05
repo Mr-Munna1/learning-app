@@ -147,6 +147,13 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun geographyLessonIncludesInteractiveWorldMapExplorer() {
+        val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "geo-continents" }
+        assertEquals(LearningActivityType.WORLD_MAP_EXPLORER, lesson.activity?.type)
+        assertTrue(lesson.activity?.instruction?.contains("five location missions") == true)
+    }
+
+    @Test
     fun fractionsLessonIncludesInteractiveFractionModel() {
         val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "math-fractions" }
         assertEquals(LearningActivityType.FRACTION_MODEL, lesson.activity?.type)
