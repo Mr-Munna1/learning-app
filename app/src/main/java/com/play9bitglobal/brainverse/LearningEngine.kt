@@ -81,15 +81,37 @@ LessonUnit("chem-reactions","Understanding chemical reactions","10 min","A chemi
 @Composable
 fun LearningHubScreen(completedIds:Set<String>,onOpenCourse:(LearningCourse)->Unit) {
  var search by remember { mutableStateOf("") }
- val visible=learningCourses.filter{it.title.contains(search,true)||it.world.contains(search,true)||it.description.contains(search,true)}
+ var selectedWorld by remember { mutableStateOf("All") }
+ val worldFilters = listOf("All") + learningCourses.map { it.world }.distinct()
+ val visible=learningCourses.filter {
+  (selectedWorld=="All" || it.world==selectedWorld) &&
+   (it.title.contains(search,true)||it.world.contains(search,true)||it.description.contains(search,true))
+ }
  LazyColumn(Modifier.fillMaxSize().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-  item { Spacer(Modifier.height(8.dp));Text("Your learning universe",fontSize=26.sp,fontWeight=FontWeight.ExtraBold,color=LW);Text("Structured paths. Clear explanations. Real understanding.",color=LM,fontSize=12.sp);OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Search subjects and courses")});Text(visible.size.toString()+" learning paths",color=LT,fontSize=11.sp) }
+  item {
+   Spacer(Modifier.height(8.dp))
+   Text("Your learning universe",fontSize=26.sp,fontWeight=FontWeight.ExtraBold,color=LW)
+   Text("Structured paths. Clear explanations. Real understanding.",color=LM,fontSize=12.sp)
+   OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),singleLine=true,label={Text("Search subjects and courses")})
+   Text("EXPLORE BY WORLD",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold)
+   LazyRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+    items(worldFilters) { world ->
+     FilterChip(
+      selected=selectedWorld==world,
+      onClick={selectedWorld=world},
+      label={Text(world)}
+     )
+    }
+   }
+   Text(visible.size.toString()+" learning paths · "+visible.sumOf { it.lessons.size }+" lessons",color=LT,fontSize=11.sp)
+  }
   items(visible,key={it.id}) { course ->
    val done=course.lessons.count{completedIds.contains(it.id)}
    Card(Modifier.fillMaxWidth().clickable{onOpenCourse(course)},shape=RoundedCornerShape(20.dp),colors=CardDefaults.cardColors(containerColor=LP)) {
     Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
      Row { Text(course.world.uppercase(),color=LT,fontSize=9.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f));Text(course.level,color=LM,fontSize=10.sp) }
-     Text(course.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold);Text(course.description,color=LM,fontSize=12.sp)
+     Text(course.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+     Text(course.description,color=LM,fontSize=12.sp)
      LinearProgressIndicator(progress={done.toFloat()/course.lessons.size},modifier=Modifier.fillMaxWidth(),color=LL,trackColor=Color(0xFF34445A))
      Text(done.toString()+"/"+course.lessons.size+" lessons completed    Open path →",color=LL,fontSize=11.sp)
     }
