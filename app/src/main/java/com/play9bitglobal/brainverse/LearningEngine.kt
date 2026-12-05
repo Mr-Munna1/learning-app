@@ -216,9 +216,8 @@ private fun WorldMapExplorerCard(activity: LessonActivity) {
       val isCorrect=complete || (answered && region==missions[missionIndex.coerceAtMost(missions.lastIndex)].second)
       Button(onClick={
        if(!complete && !answered) {
-        if(region==missions[missionIndex].second) { score++;feedback="Correct! $region is the right region." }
-        else feedback="Not quite. Try another region on the map."
-        answered=true
+        if(region==missions[missionIndex].second) { score++;feedback="Correct! $region is the right region.";answered=true }
+        else { feedback="Not quite. Try another region on the map.";answered=false }
        }
       },modifier=Modifier.weight(1f).heightIn(min=54.dp),enabled=!complete && !answered,
        shape=RoundedCornerShape(10.dp),contentPadding=PaddingValues(horizontal=4.dp,vertical=7.dp),
