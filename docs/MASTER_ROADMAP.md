@@ -28,6 +28,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - +20 XP for a newly completed lesson.
 - Local level progression: level 1 starts at 0 XP, each level requires 100 XP; Profile shows current-level progress and XP remaining.
 - Local learning streaks: a newly completed lesson records one active day, consecutive local calendar days extend the streak, missed days restart the current streak, and the best streak is retained. Home and Profile show current streak; Profile also shows best streak.
+- Local smart-revision queue: wrong quiz answers schedule a lesson for the next day; successful revision extends the interval to 3, 7, 14 and 30 days, then clears the item after five successful reviews. The queue persists locally and Home opens a due/upcoming revision screen.
 - Completed lesson IDs and XP saved locally with SharedPreferences.
 - GitHub Actions workflow builds a debug APK, runs JVM tests, caches Gradle dependencies and publishes a release asset after a successful build.
 
@@ -35,7 +36,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Course catalogue is a small starter sample, not a complete school/college/professional curriculum.
 - Lesson content and quiz bank need expert review, more examples, diagrams, difficulty levels and much larger coverage.
 - Progress is local to one installation; there is no account, cloud sync, backup or cross-device sync.
-- No streak calendar/history view, mastery score, adaptive recommendations, spaced repetition or revision queue.
+- No streak calendar/history view, per-topic mastery score or adaptive difficulty/recommendations. Revision is currently lesson-level and local to this device.
 - Home world tiles still open the general learning hub rather than preselecting their matching world; learner personalization remains to be connected.
 - Code Studio, Arena and Profile are still foundation/placeholder experiences; no production editor, execution service, competitions or full learner passport yet.
 - No onboarding, learner age/grade/goal setup, accessibility audit, analytics/consent controls, crash reporting or settings screen.
@@ -62,7 +63,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 **Quality gate:** curriculum coverage matrix, content review checklist, offline tests, accessibility and navigation tests.
 
 ### Stage 3 — Learner intelligence and progress
-**Build:** mastery model per topic, streak calendar, XP/levels/badges, revision scheduler, spaced repetition, weak-topic detector, adaptive difficulty and next-best-lesson recommendations.  
+**Build:** mastery model per topic, streak calendar, XP/levels/badges, lesson-level spaced-revision scheduler (starter version implemented), weak-topic detector, adaptive difficulty and next-best-lesson recommendations.  
 **Experience:** dashboard explains what was learned, what needs revision and why the next lesson is recommended.  
 **Quality gate:** deterministic recommendation tests; no misleading mastery claims; progress export/restore.
 

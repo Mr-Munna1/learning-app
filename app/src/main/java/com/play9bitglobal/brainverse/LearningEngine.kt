@@ -138,7 +138,7 @@ fun CourseDetailScreen(course:LearningCourse,completedIds:Set<String>,onBack:()-
 }
 
 @Composable
-fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boolean,onBack:()->Unit,onComplete:()->Unit) {
+fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boolean,onBack:()->Unit,onAnswer:(Boolean)->Unit,onComplete:()->Unit) {
  var questionIndex by remember(lesson.id){mutableIntStateOf(0)}
  var selected by remember(lesson.id){mutableIntStateOf(-1)}
  var finished by remember(lesson.id){mutableStateOf(false)}
@@ -153,7 +153,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   items(question.choices.size){index->
    val chosen=selected==index;val isAnswer=question.answer==index
    val bg=if(selected>=0&&isAnswer)Color(0xFF244B3D) else if(chosen)Color(0xFF59343B) else LP
-   Card(Modifier.fillMaxWidth().clickable(enabled=selected==-1){selected=index},colors=CardDefaults.cardColors(containerColor=bg),shape=RoundedCornerShape(14.dp)){Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){Text(listOf("A","B","C","D")[index],color=LT,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(question.choices[index],color=LW,fontSize=13.sp)}}
+   Card(Modifier.fillMaxWidth().clickable(enabled=selected==-1){selected=index;onAnswer(index==question.answer)},colors=CardDefaults.cardColors(containerColor=bg),shape=RoundedCornerShape(14.dp)){Row(Modifier.padding(14.dp),verticalAlignment=Alignment.CenterVertically){Text(listOf("A","B","C","D")[index],color=LT,fontWeight=FontWeight.Bold);Spacer(Modifier.width(12.dp));Text(question.choices[index],color=LW,fontSize=13.sp)}}
   }
   item{
    if(selected>=0){Text((if(correct)"Correct! " else "Not quite. ")+question.explanation,color=if(correct)LL else Color(0xFFFFB4AB),fontSize=12.sp,lineHeight=18.sp)

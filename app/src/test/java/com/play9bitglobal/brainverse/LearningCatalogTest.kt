@@ -100,6 +100,53 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun wrongAnswerSchedulesLessonForTomorrow() {
+        val plan = RevisionPlan().recordAnswer("sci-cells", false, listOf(20261206, 20261208, 20261212, 20261219, 20270104))
+        val entry = plan.entries.getValue("sci-cells")
+        assertEquals(20261206, entry.dueDayKey)
+        assertEquals(1, entry.intervalDays)
+        assertEquals(0, entry.successfulReviews)
+        assertEquals(1, plan.dueEntries(20261206).size)
+    }
+
+    @Test
+    fun successfulReviewsIncreaseIntervalsAndEventuallyClearThePlan() {
+        var plan = RevisionPlan().recordAnswer("sci-cells", false, listOf(20261206, 20261208, 20261212, 20261219, 20270104))
+        plan = plan.recordAnswer("sci-cells", true, listOf(20261207, 20261209, 20261213, 20261220, 20270105))
+        assertEquals(3, plan.entries.getValue("sci-cells").intervalDays)
+        plan = plan.recordAnswer("sci-cells", true, listOf(20261210, 20261212, 20261216, 20261223, 20270108))
+        assertEquals(7, plan.entries.getValue("sci-cells").intervalDays)
+        plan = plan.recordAnswer("sci-cells", true, listOf(20261217, 20261219, 20261223, 20261230, 20270115))
+        assertEquals(14, plan.entries.getValue("sci-cells").intervalDays)
+        plan = plan.recordAnswer("sci-cells", true, listOf(20261231, 20270102, 20270106, 20270113, 20270129))
+        assertEquals(30, plan.entries.getValue("sci-cells").intervalDays)
+        plan = plan.recordAnswer("sci-cells", true, listOf(20270130, 20270201, 20270205, 20270212, 20270228))
+        assertTrue(plan.entries.isEmpty())
+    }
+
+    @Test
+    fun anotherWrongAnswerResetsTheRevisionInterval() {
+        val first = RevisionPlan().recordAnswer("math-place", false, listOf(20261206, 20261208, 20261212, 20261219, 20270104))
+        val advanced = first.recordAnswer("math-place", true, listOf(20261207, 20261209, 20261213, 20261220, 20270105))
+        val reset = advanced.recordAnswer("math-place", false, listOf(20261210, 20261212, 20261216, 20261223, 20270108))
+        assertEquals(1, reset.entries.getValue("math-place").intervalDays)
+        assertEquals(0, reset.entries.getValue("math-place").successfulReviews)
+    }
+
+    @Test
+    fun revisionPlanPersistsAndIgnoresMalformedEntries() {
+        val original = RevisionPlan().recordAnswer("geo-earth", false, listOf(20261206, 20261208, 20261212, 20261219, 20270104))
+        val restored = RevisionPlan.fromStoredValues(original.toStoredValues() + setOf("broken|data", "bad|0|999|20"))
+        assertEquals(original, restored)
+    }
+
+    @Test
+    fun correctAnswerWithoutExistingRevisionDoesNotCreateQueueItem() {
+        val plan = RevisionPlan().recordAnswer("english-vowels", true, listOf(20261206, 20261208, 20261212, 20261219, 20270104))
+        assertTrue(plan.entries.isEmpty())
+    }
+
+    @Test
     fun blankLessonIdDoesNotChangeProgress() {
         val initial = LearningProgress()
         assertEquals(initial, initial.completeLesson("  "))

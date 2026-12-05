@@ -92,6 +92,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private fun dayKeyAfter(days: Int): Int {
+    val calendar = Calendar.getInstance()
+    calendar.add(Calendar.DAY_OF_YEAR, days)
+    return calendar.get(Calendar.YEAR) * 1000 + calendar.get(Calendar.DAY_OF_YEAR)
+}
+
 private fun localDayKeys(): Pair<Int, Int> {
     val today = Calendar.getInstance()
     val todayKey = today.get(Calendar.YEAR) * 1000 + today.get(Calendar.DAY_OF_YEAR)
@@ -123,6 +129,10 @@ private fun BrainverseApp() {
         currentStreak = progressPrefs.getInt("current_streak", 0).coerceAtLeast(0),
         bestStreak = progressPrefs.getInt("best_streak", 0).coerceAtLeast(0)
     )) }
+    var revisionPlan by remember { mutableStateOf(RevisionPlan.fromStoredValues(
+        progressPrefs.getStringSet("revision_entries", emptySet())?.toSet() ?: emptySet()
+    )) }
+    var showRevision by remember { mutableStateOf(false) }
     val completedIds = progress.completedLessonIds
     val totalXp = progress.totalXp
     var selectedCourse by remember { mutableStateOf<LearningCourse?>(null) }
@@ -145,11 +155,32 @@ private fun BrainverseApp() {
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            when (selectedTab) {
+            if (showRevision) {
+                RevisionScreen(
+                    plan = revisionPlan,
+                    todayKey = localDayKeys().first,
+                    onBack = { showRevision = false },
+                    onOpenLesson = { lessonId ->
+                        val match = learningCourses.firstNotNullOfOrNull { course ->
+                            val index = course.lessons.indexOfFirst { it.id == lessonId }
+                            if (index >= 0) course to index else null
+                        }
+                        if (match != null) {
+                            selectedCourse = match.first
+                            selectedLessonIndex = match.second
+                            lessonOpen = true
+                            selectedTab = 1
+                            showRevision = false
+                        }
+                    }
+                )
+            } else when (selectedTab) {
                 0 -> HomeScreen(
                     totalXp = totalXp,
                     completedCount = completedIds.size,
                     currentStreak = activityStreak.currentStreak,
+                    revisionDueCount = revisionPlan.dueEntries(localDayKeys().first).size,
+                    onReview = { showRevision = true },
                     onLearn = { selectedTab = 1 },
                     onCode = { selectedTab = 2 },
                     onArena = { selectedTab = 3 }
@@ -163,6 +194,18 @@ private fun BrainverseApp() {
                             lesson = course.lessons[selectedLessonIndex],
                             isCompleted = completedIds.contains(course.lessons[selectedLessonIndex].id),
                             onBack = { lessonOpen = false },
+                            onAnswer = { isCorrect ->
+                                val dueDayKeys = listOf(1, 3, 7, 14, 30).map { dayKeyAfter(it) }
+                                val updatedPlan = revisionPlan.recordAnswer(
+                                    course.lessons[selectedLessonIndex].id,
+                                    isCorrect,
+                                    dueDayKeys
+                                )
+                                if (updatedPlan != revisionPlan) {
+                                    revisionPlan = updatedPlan
+                                    progressPrefs.edit().putStringSet("revision_entries", updatedPlan.toStoredValues()).apply()
+                                }
+                            },
                             onComplete = {
                                 val lessonId = course.lessons[selectedLessonIndex].id
                                 val updatedProgress = progress.completeLesson(lessonId)
@@ -202,8 +245,63 @@ private fun BrainverseApp() {
     }
 }
 
+
 @Composable
-private fun HomeScreen(totalXp: Int, completedCount: Int, currentStreak: Int, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
+private fun RevisionScreen(plan: RevisionPlan, todayKey: Int, onBack: () -> Unit, onOpenLesson: (String) -> Unit) {
+    val due = plan.dueEntries(todayKey)
+    val upcoming = plan.entries.values.filter { it.dueDayKey > todayKey }.sortedBy { it.dueDayKey }
+    LazyColumn(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            OutlinedButton(onClick = onBack) { Text("Back to Home") }
+            Text("Smart Revision", fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Short reviews at spaced intervals help strengthen long-term memory.", color = Muted, fontSize = 12.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                StatCard(due.size.toString(), "Due now", Modifier.weight(1f))
+                StatCard(plan.entries.size.toString(), "In revision plan", Modifier.weight(1f))
+            }
+        }
+        if (due.isEmpty()) {
+            item {
+                Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp)) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("You're all caught up!", color = Lime, fontWeight = FontWeight.Bold)
+                        Text("When you miss a quiz question, that lesson will appear here for a focused revision.", color = Muted, fontSize = 12.sp)
+                    }
+                }
+            }
+        } else {
+            item { Text("READY TO REVIEW", color = Teal, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+            items(due, key = { it.lessonId }) { entry ->
+                val lesson = learningCourses.asSequence().flatMap { it.lessons.asSequence() }.firstOrNull { it.id == entry.lessonId }
+                Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp)) {
+                    Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Text(lesson?.title ?: entry.lessonId, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                        Text("Due now · ${entry.successfulReviews} successful review(s) · ${entry.intervalDays}-day interval", color = Muted, fontSize = 11.sp)
+                        Button(onClick = { onOpenLesson(entry.lessonId) }, colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Night)) {
+                            Text("Start revision")
+                        }
+                    }
+                }
+            }
+        }
+        if (upcoming.isNotEmpty()) {
+            item { Text("COMING UP", color = Teal, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+            items(upcoming, key = { it.lessonId }) { entry ->
+                val lesson = learningCourses.asSequence().flatMap { it.lessons.asSequence() }.firstOrNull { it.id == entry.lessonId }
+                Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp)) {
+                    Column(Modifier.padding(14.dp)) {
+                        Text(lesson?.title ?: entry.lessonId, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Text("Scheduled · ${entry.intervalDays}-day interval", color = Muted, fontSize = 11.sp)
+                    }
+                }
+            }
+        }
+        item { Spacer(Modifier.height(20.dp)) }
+    }
+}
+
+@Composable
+private fun HomeScreen(totalXp: Int, completedCount: Int, currentStreak: Int, revisionDueCount: Int, onReview: () -> Unit, onLearn: () -> Unit, onCode: () -> Unit, onArena: () -> Unit) {
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
@@ -258,6 +356,22 @@ private fun HomeScreen(totalXp: Int, completedCount: Int, currentStreak: Int, on
         }
         item {
             StatCard("$currentStreak days", "Current learning streak", Modifier.fillMaxWidth())
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth().clickable(onClick = onReview),
+                colors = CardDefaults.cardColors(containerColor = Panel),
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("SMART REVISION", color = Teal, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text(if (revisionDueCount == 0) "Keep your knowledge fresh" else "$revisionDueCount topics ready to revise", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                        Text("Review at the right time to remember more", color = Muted, fontSize = 11.sp)
+                    }
+                    Text("OPEN  ›", color = Lime, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                }
+            }
         }
         item {
             SectionHeading("PICK UP A NEW SKILL", "Explore")
