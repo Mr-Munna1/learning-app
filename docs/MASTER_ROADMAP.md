@@ -20,20 +20,21 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 ### Implemented in the repository
 - Kotlin Android app shell and Jetpack Compose dark theme.
 - Five bottom tabs: Home, Learn, Code, Arena, Profile.
+- Learning Hub search plus selectable world filters, with live counts for matching paths and lessons.
 - Nine learning paths across six worlds: Science Foundations, Biology Foundations, Physics Foundations, Chemistry Foundations, Geography, English, Maths, Programming Fundamentals and General Knowledge.
 - Three short lessons per path (27 lessons total), each with concept text, key takeaways and two multiple-choice checks.
 - Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.
 - Completed lesson IDs and XP saved locally with SharedPreferences.
-- GitHub Actions workflow intended to build a debug APK and publish a release asset.
+- GitHub Actions workflow builds a debug APK, runs JVM tests, caches Gradle dependencies and publishes a release asset after a successful build.
 
 ### Known gaps — do not call these complete yet
 - Course catalogue is a small starter sample, not a complete school/college/professional curriculum.
 - Lesson content and quiz bank need expert review, more examples, diagrams, difficulty levels and much larger coverage.
 - Progress is local to one installation; there is no account, cloud sync, backup or cross-device sync.
 - No real streak calendar, mastery score, adaptive recommendations, spaced repetition or revision queue.
-- Home world tiles open the learning hub; direct filtering to a specific world and personalization remain to be connected.
+- Home world tiles still open the general learning hub rather than preselecting their matching world; learner personalization remains to be connected.
 - Code Studio, Arena and Profile are still foundation/placeholder experiences; no production editor, execution service, competitions or full learner passport yet.
 - No onboarding, learner age/grade/goal setup, accessibility audit, analytics/consent controls, crash reporting or settings screen.
 - Automated JVM unit tests cover catalogue integrity, quiz answer bounds and exactly-once XP rules. Compose UI tests, device compatibility matrix and on-device restart verification are still pending.
