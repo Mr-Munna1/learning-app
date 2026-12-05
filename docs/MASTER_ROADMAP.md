@@ -24,6 +24,7 @@ This is the delivery plan, not a claim that every item already exists. Each stag
 - Nine learning paths across six worlds: Science Foundations, Biology Foundations, Physics Foundations, Chemistry Foundations, Geography, English, Maths, Programming Fundamentals and General Knowledge.
 - Three short lessons per path (27 lessons total), each with concept text, key takeaways and two multiple-choice checks.
 - First hands-on lesson activity: an interactive photosynthesis model with adjustable sunlight and water, a live limiting-factor indicator and an explicit simulation disclaimer.
+- Second hands-on activity: a physics speed model with adjustable distance and time, live average-speed calculation and constant-speed assumption note.
 - Expanded science starter coverage: cells, photosynthesis, ecosystems, motion, forces, energy transfer, atoms, mixtures and chemical reactions.
 - Correct-answer feedback, explanation, retry, lesson completion.
 - +20 XP for a newly completed lesson.

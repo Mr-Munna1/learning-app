@@ -27,7 +27,7 @@ private val LW = Color(0xFFF4F7FB)
 private val LN = Color(0xFF0B1220)
 
 data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
-enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION }
+enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION }
 data class LessonActivity(val type:LearningActivityType,val title:String,val instruction:String)
 data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>,val activity:LessonActivity?=null)
 data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
@@ -70,7 +70,7 @@ LessonUnit("bio-photosynthesis","How plants make food","9 min","Photosynthesis u
 LessonUnit("bio-ecosystems","Food chains and ecosystems","9 min","An ecosystem includes living organisms and their physical environment. Food chains show how energy passes between organisms.",listOf("Producers make their own food.","Consumers obtain energy by eating organisms.","Decomposers recycle nutrients."),listOf(q("Which organism is usually a producer?","Grass","Tiger","Mushroom","Eagle",0,"Green plants make food using photosynthesis and are producers."),q("What do decomposers do?","Create sunlight","Recycle nutrients","Stop all energy flow","Make rocks",1,"Decomposers break down dead material and return nutrients to ecosystems.")))
 )),
 LearningCourse("physics","Science Station","Physics Foundations","Beginner","Motion, forces and energy in everyday life.",listOf(
-LessonUnit("phy-motion","Describing motion","8 min","Motion is a change in position over time. Speed describes distance travelled per unit of time.",listOf("Speed = distance ÷ time.","Displacement includes direction.","Use consistent units."),listOf(q("Speed is calculated as…","Time ÷ distance","Distance ÷ time","Mass × volume","Force ÷ area",1,"Speed is the distance travelled divided by the time taken."),q("Which is a unit of speed?","Metre","Second","Metre per second","Kilogram",2,"Metre per second (m/s) is a standard speed unit."))),
+LessonUnit("phy-motion","Describing motion","8 min","Motion is a change in position over time. Speed describes distance travelled per unit of time.",listOf("Speed = distance ÷ time.","Displacement includes direction.","Use consistent units."),listOf(q("Speed is calculated as…","Time ÷ distance","Distance ÷ time","Mass × volume","Force ÷ area",1,"Speed is the distance travelled divided by the time taken."),q("Which is a unit of speed?","Metre","Second","Metre per second","Kilogram",2,"Metre per second (m/s) is a standard speed unit.")),activity=LessonActivity(LearningActivityType.MOTION_SPEED_SIMULATION,"Speed test track","Change the distance and time. Watch how average speed changes, then predict what happens when time doubles.")),
 LessonUnit("phy-forces","Forces around us","9 min","A force is a push or pull that can change an object's motion or shape. Forces are measured in newtons.",listOf("Forces have magnitude and direction.","Balanced forces do not change motion.","Friction opposes relative motion."),listOf(q("The SI unit of force is…","Joule","Newton","Watt","Pascal",1,"Force is measured in newtons (N)."),q("Friction generally…","Opposes motion","Creates mass","Removes gravity","Stops time",0,"Friction acts against relative motion between surfaces."))),
 LessonUnit("phy-energy-transfer","Energy transfer","9 min","Energy can move between objects by heating, work or radiation. It can change form while the total energy is conserved in a closed system.",listOf("Energy is conserved.","Heating transfers energy due to temperature difference.","Insulation reduces unwanted heat transfer."),listOf(q("Energy cannot be…","Transferred","Stored","Created from nothing in a closed system","Changed in form",2,"The conservation principle says energy is not created or destroyed."),q("A good thermal insulator…","Transfers heat quickly","Slows heat transfer","Produces gravity","Has no particles",1,"Insulators reduce the rate of heat transfer.")))
 )),
@@ -140,6 +140,39 @@ fun CourseDetailScreen(course:LearningCourse,completedIds:Set<String>,onBack:()-
 }
 
 @Composable
+private fun MotionSpeedLabCard(activity: LessonActivity) {
+ var distance by remember { mutableFloatStateOf(100f) }
+ var time by remember { mutableFloatStateOf(10f) }
+ val speed = distance / time.coerceAtLeast(1f)
+ Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173B38)),shape=RoundedCornerShape(20.dp)) {
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text("VIRTUAL PHYSICS LAB · TRY IT YOURSELF",color=Color(0xFF75E6D2),fontSize=10.sp,fontWeight=FontWeight.Bold)
+   Text(activity.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+   Text(activity.instruction,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+   Surface(shape=RoundedCornerShape(16.dp),color=Color(0xFF24564B)) {
+    Column(Modifier.fillMaxWidth().padding(14.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+     Text("AVERAGE SPEED",color=Color(0xFFB7D1C9),fontSize=10.sp,fontWeight=FontWeight.Bold)
+     Text(String.format("%.1f m/s",speed),color=Color(0xFFB9F27C),fontSize=30.sp,fontWeight=FontWeight.ExtraBold)
+     Text("distance ÷ time",color=LW,fontSize=11.sp)
+    }
+   }
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Distance",color=LW,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+    Text("${distance.toInt()} metres",color=Color(0xFFB9F27C),fontSize=12.sp,fontWeight=FontWeight.Bold)
+   }
+   Slider(value=distance,onValueChange={distance=it},valueRange=10f..500f)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Time",color=LW,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+    Text("${time.toInt()} seconds",color=Color(0xFFB9F27C),fontSize=12.sp,fontWeight=FontWeight.Bold)
+   }
+   Slider(value=time,onValueChange={time=it},valueRange=1f..100f)
+   Text(when { speed>20f->"Fast journey: the same distance is covered in less time.";speed<2f->"Slow journey: more time is taken for each metre.";else->"Try doubling the time while keeping distance fixed." },color=LW,fontSize=12.sp,lineHeight=18.sp)
+   Text("Model assumes constant average speed. Real journeys may speed up or slow down.",color=Color(0xFFB7D1C9),fontSize=10.sp,lineHeight=15.sp)
+  }
+ }
+}
+
+@Composable
 private fun PhotosynthesisLabCard(activity: LessonActivity) {
  var light by remember { mutableFloatStateOf(65f) }
  var water by remember { mutableFloatStateOf(65f) }
@@ -191,7 +224,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   item{
    Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
    Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
-   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity)}}
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity)}}
    Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
   }
   items(question.choices.size){index->
