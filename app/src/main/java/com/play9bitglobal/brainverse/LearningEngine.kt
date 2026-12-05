@@ -27,7 +27,7 @@ private val LW = Color(0xFFF4F7FB)
 private val LN = Color(0xFF0B1220)
 
 data class QuizItem(val prompt:String,val choices:List<String>,val answer:Int,val explanation:String)
-enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION }
+enum class LearningActivityType { PHOTOSYNTHESIS_SIMULATION, MOTION_SPEED_SIMULATION, FRACTION_MODEL }
 data class LessonActivity(val type:LearningActivityType,val title:String,val instruction:String)
 data class LessonUnit(val id:String,val title:String,val duration:String,val overview:String,val points:List<String>,val questions:List<QuizItem>,val activity:LessonActivity?=null)
 data class LearningCourse(val id:String,val world:String,val title:String,val level:String,val description:String,val lessons:List<LessonUnit>)
@@ -51,7 +51,7 @@ LessonUnit("eng-grammar","Nouns and verbs","9 min","Nouns name people, places, t
 )),
 LearningCourse("maths","Math Mountain","Maths Essentials","Beginner","Number sense, fractions and algebra foundations.",listOf(
 LessonUnit("math-place","Place value","8 min","A digit's position determines its value. In base ten, each place is ten times the place to its right.",listOf("Position changes digit value.","Ten ones make one ten.","Zero can hold a place."),listOf(q("Value of 7 in 572?","7","70","700","7000",1,"The 7 is in the tens place, so its value is 70."),q("How many tens are in 340?","3","4","34","340",2,"340 contains 34 tens."))),
-LessonUnit("math-fractions","Understand fractions","10 min","A fraction represents part of a whole. The denominator counts equal parts; the numerator counts selected parts.",listOf("Denominator cannot be zero.","Equivalent fractions have equal value.","Common denominators help compare."),listOf(q("In 3/5, what does 5 represent?","Selected parts","Total equal parts","Whole number","Percentage",1,"The denominator tells how many equal parts make the whole."),q("Which equals 1/2?","2/3","2/4","3/5","1/3",1,"2/4 simplifies to 1/2."))),
+LessonUnit("math-fractions","Understand fractions","10 min","A fraction represents part of a whole. The denominator counts equal parts; the numerator counts selected parts.",listOf("Denominator cannot be zero.","Equivalent fractions have equal value.","Common denominators help compare."),listOf(q("In 3/5, what does 5 represent?","Selected parts","Total equal parts","Whole number","Percentage",1,"The denominator tells how many equal parts make the whole."),q("Which equals 1/2?","2/3","2/4","3/5","1/3",1,"2/4 simplifies to 1/2.")),activity=LessonActivity(LearningActivityType.FRACTION_MODEL,"Build a fraction","Change the number of equal parts and shade some of them. Observe how the numerator and denominator describe the same whole.")),
 LessonUnit("math-algebra","First steps in algebra","10 min","Algebra uses symbols to represent unknown values. Equations state that two expressions are equal.",listOf("A variable represents a value.","Keep equations balanced.","Use inverse operations."),listOf(q("If x + 3 = 8, x equals…","3","5","8","11",1,"Subtract 3 from both sides: x = 5."),q("Which symbol often represents an unknown?","=","÷","x","%",2,"Letters such as x are common variables.")))
 )),
 LearningCourse("coding","Code City","Programming Fundamentals","Beginner","Understand algorithms, variables and conditional logic.",listOf(
@@ -135,6 +135,41 @@ fun CourseDetailScreen(course:LearningCourse,completedIds:Set<String>,onBack:()-
    Card(Modifier.fillMaxWidth().clickable{onOpenLesson(index)},colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(18.dp)){
     Row(Modifier.padding(15.dp),verticalAlignment=Alignment.CenterVertically){Icon(if(complete)Icons.Filled.CheckCircle else Icons.Filled.MenuBook,null,tint=if(complete)LL else LT,modifier=Modifier.size(28.dp));Spacer(Modifier.width(12.dp));Column(Modifier.weight(1f)){Text("LESSON "+(index+1)+" · "+lesson.duration,color=LT,fontSize=9.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontWeight=FontWeight.Bold,fontSize=14.sp);Text(if(complete)"Completed · Review anytime" else "Read, understand and practise",color=LM,fontSize=10.sp)}}
    }
+  }
+ }
+}
+
+@Composable
+private fun FractionModelLabCard(activity: LessonActivity) {
+ var denominator by remember { mutableIntStateOf(5) }
+ var numerator by remember { mutableIntStateOf(3) }
+ val selected = numerator.coerceIn(0, denominator)
+ val portion = selected.toFloat() / denominator.toFloat()
+ Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF173B38)),shape=RoundedCornerShape(20.dp)) {
+  Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+   Text("MATHS LAB · BUILD IT YOURSELF",color=Color(0xFF75E6D2),fontSize=10.sp,fontWeight=FontWeight.Bold)
+   Text(activity.title,color=LW,fontSize=18.sp,fontWeight=FontWeight.Bold)
+   Text(activity.instruction,color=Color(0xFFD0E8E2),fontSize=12.sp,lineHeight=18.sp)
+   Surface(shape=RoundedCornerShape(16.dp),color=Color(0xFF24564B)) {
+    Column(Modifier.fillMaxWidth().padding(14.dp),horizontalAlignment=Alignment.CenterHorizontally) {
+     Text("$selected / $denominator",color=Color(0xFFB9F27C),fontSize=32.sp,fontWeight=FontWeight.ExtraBold)
+     Text("Numerator / Denominator",color=LW,fontSize=11.sp)
+     Spacer(Modifier.height(10.dp))
+     LinearProgressIndicator(progress={portion},modifier=Modifier.fillMaxWidth().height(12.dp),color=Color(0xFFB9F27C),trackColor=Color(0xFF315C52))
+     Text("${(portion*100).toInt()}% of the whole",color=Color(0xFFD0E8E2),fontSize=12.sp)
+    }
+   }
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Equal parts (denominator)",color=LW,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+    Text("$denominator",color=Color(0xFFB9F27C),fontSize=12.sp,fontWeight=FontWeight.Bold)
+   }
+   Slider(value=denominator.toFloat(),onValueChange={newValue->val newDen=newValue.toInt().coerceIn(2,12);denominator=newDen;numerator=numerator.coerceAtMost(newDen)},valueRange=2f..12f,steps=9)
+   Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
+    Text("Selected parts (numerator)",color=LW,fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+    Text("$selected",color=Color(0xFFB9F27C),fontSize=12.sp,fontWeight=FontWeight.Bold)
+   }
+   Slider(value=selected.toFloat(),onValueChange={newValue->numerator=newValue.toInt().coerceIn(0,denominator)},valueRange=0f..denominator.toFloat(),steps=(denominator-1).coerceAtLeast(0))
+   Text("Try keeping the selected parts the same while increasing the total parts. The fraction changes its numbers, but you can compare its value.",color=LW,fontSize=12.sp,lineHeight=18.sp)
   }
  }
 }
@@ -224,7 +259,7 @@ fun LessonPlayerScreen(course:LearningCourse,lesson:LessonUnit,isCompleted:Boole
   item{
    Spacer(Modifier.height(6.dp));OutlinedButton(onClick=onBack){Icon(Icons.Filled.ArrowBack,null);Spacer(Modifier.width(6.dp));Text("Back to course")}
    Text(course.title.uppercase(),color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.title,color=LW,fontSize=26.sp,fontWeight=FontWeight.ExtraBold)
-   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity)}}
+   Card(colors=CardDefaults.cardColors(containerColor=LP),shape=RoundedCornerShape(20.dp)){Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){Text("THE BIG IDEA",color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);Text(lesson.overview,color=LW,fontSize=14.sp,lineHeight=21.sp);Text("KEY TAKEAWAYS",color=LL,fontSize=10.sp,fontWeight=FontWeight.Bold);lesson.points.forEach{Text("•  "+it,color=LM,fontSize=12.sp,lineHeight=18.sp)}}};lesson.activity?.let{activity->when(activity.type){LearningActivityType.PHOTOSYNTHESIS_SIMULATION->PhotosynthesisLabCard(activity);LearningActivityType.MOTION_SPEED_SIMULATION->MotionSpeedLabCard(activity);LearningActivityType.FRACTION_MODEL->FractionModelLabCard(activity)}}
    Text("KNOWLEDGE CHECK · "+(questionIndex+1)+"/"+lesson.questions.size,color=LT,fontSize=10.sp,fontWeight=FontWeight.Bold);LinearProgressIndicator(progress={(questionIndex+1).toFloat()/lesson.questions.size},modifier=Modifier.fillMaxWidth(),color=LT);Text(question.prompt,color=LW,fontSize=17.sp,fontWeight=FontWeight.Bold)
   }
   items(question.choices.size){index->

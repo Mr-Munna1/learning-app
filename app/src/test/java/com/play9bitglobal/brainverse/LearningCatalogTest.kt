@@ -147,6 +147,13 @@ class LearningCatalogTest {
     }
 
     @Test
+    fun fractionsLessonIncludesInteractiveFractionModel() {
+        val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "math-fractions" }
+        assertEquals(LearningActivityType.FRACTION_MODEL, lesson.activity?.type)
+        assertTrue(lesson.activity?.instruction?.contains("denominator") == true)
+    }
+
+    @Test
     fun motionLessonIncludesInteractiveSpeedLab() {
         val lesson = learningCourses.flatMap { it.lessons }.first { it.id == "phy-motion" }
         assertEquals(LearningActivityType.MOTION_SPEED_SIMULATION, lesson.activity?.type)
