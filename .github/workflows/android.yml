@@ -26,7 +26,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-          cache-disabled: true
+          cache-disabled: false
 
       - name: Run unit tests and build debug APK
         run: gradle testDebugUnitTest assembleDebug --no-daemon --no-parallel --no-configuration-cache --max-workers=2
